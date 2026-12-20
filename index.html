@@ -12,7 +12,6 @@
       --text: #181a1f;
       --text-muted: #6b7280;
       --primary: #e11d48;
-      --primary-hover: #be123c;
       --primary-soft: #ffe4e6;
       --green: #10b981;
       --green-soft: #d1fae5;
@@ -28,7 +27,6 @@
       --text: #f3f4f6;
       --text-muted: #9ca3af;
       --primary: #f43f5e;
-      --primary-hover: #e11d48;
       --primary-soft: rgba(244, 63, 94, 0.16);
       --green: #10b981;
       --green-soft: rgba(16, 185, 129, 0.16);
@@ -57,11 +55,10 @@
       margin: 0 auto;
     }
 
-    /* Header */
     header {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 14px;
       margin-top: 8px;
       margin-bottom: 18px;
       box-shadow: var(--shadow);
@@ -72,25 +69,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .logo {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 20px;
+      gap: 6px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.3px;
+      white-space: nowrap;
     }
 
     .badge-pro {
       background: var(--primary);
       color: #fff;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2px 6px;
       border-radius: 999px;
       text-transform: uppercase;
     }
@@ -98,223 +96,164 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .theme-btn {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--card-soft);
       color: var(--text);
-      font-size: 16px;
+      font-size: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .fav-pill {
       background: var(--primary-soft);
       color: var(--primary);
       border: none;
-      padding: 7px 14px;
+      padding: 6px 10px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     nav {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 2px;
       scrollbar-width: none;
     }
 
-    nav::-webkit-scrollbar {
-      display: none;
-    }
+    nav::-webkit-scrollbar { display: none; }
 
     .nav-btn {
       background: transparent;
-      border: 1px solid transparent;
+      border: none;
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .nav-btn:hover {
-      background: var(--card-soft);
     }
 
     .nav-btn.active {
       background: var(--primary);
       color: #fff;
     }
-    /* Sections */
-    .section {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .section { display: none; animation: fadeIn 0.2s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
     }
 
-    h1 {
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
+    h1 { font-size: 24px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+    h2 { font-size: 19px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    p.muted { color: var(--text-muted); font-size: 14px; margin-bottom: 14px; }
 
-    h2 {
-      font-size: 21px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    p.muted {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 14px;
-    }
-
-    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, #f43f5e, #e11d48);
       color: #fff;
       border-radius: var(--radius);
-      padding: 24px 20px;
+      padding: 22px 18px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.25);
     }
 
-    .hero p {
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
+    .hero p { color: rgba(255, 255, 255, 0.92); font-size: 14px; margin-bottom: 16px; }
 
     .btn-white {
       background: #fff;
       color: var(--primary);
       border: none;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      margin-top: 12px;
     }
 
     .feature-box {
       background: var(--card-soft);
       border-radius: 16px;
-      padding: 14px 8px;
+      padding: 12px 6px;
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
     }
 
-    .feature-box span {
-      display: block;
-      font-size: 22px;
-      margin-bottom: 6px;
-    }
+    .feature-box span { display: block; font-size: 20px; margin-bottom: 4px; }
 
     .resource-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 13px 14px;
       background: var(--card-soft);
       border-radius: 16px;
       text-decoration: none;
       color: var(--text);
       font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
       border: 1px solid var(--border);
     }
 
-    /* Catalog & Recipes with Photos */
     .search-input {
       width: 100%;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 15px;
+      font-size: 14px;
       margin-bottom: 12px;
       outline: none;
     }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 
     .chip {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .chip.green-active {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip.green-active { background: var(--green); color: #fff; border-color: var(--green); }
 
     .recipe-card {
       background: var(--card);
@@ -325,183 +264,91 @@
       box-shadow: var(--shadow);
     }
 
-    .recipe-img-wrap {
-      position: relative;
-      width: 100%;
-      height: 195px;
-      background: var(--card-soft);
-    }
-
-    .recipe-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .recipe-img-wrap { position: relative; width: 100%; height: 185px; background: var(--card-soft); }
+    .recipe-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .kcal-badge {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       background: var(--green-soft);
       color: #065f46;
-      backdrop-filter: blur(6px);
       font-weight: 800;
-      font-size: 13px;
-      padding: 5px 12px;
+      font-size: 12px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
-    body.dark .kcal-badge {
-      background: rgba(16, 185, 129, 0.9);
-      color: #fff;
-    }
-
-    .recipe-body {
-      padding: 18px;
-    }
-
-    .recipe-macros {
-      display: flex;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .recipe-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .recipe-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .recipe-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    body.dark .kcal-badge { background: rgba(16, 185, 129, 0.9); color: #fff; }
+    .recipe-body { padding: 16px; }
+    .recipe-macros { display: flex; gap: 8px; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .recipe-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .recipe-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+    .recipe-actions { display: flex; align-items: center; gap: 8px; }
 
     .btn-outline {
       flex: 1;
-      padding: 11px 16px;
+      padding: 10px 14px;
       border-radius: 999px;
       border: 1.5px solid var(--primary);
       background: transparent;
       color: var(--primary);
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
     }
 
     .btn-heart {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--card-soft);
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .btn-heart.liked {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-    }
-
-    .recipe-ingredients {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-      font-size: 14px;
-    }
-
-    .recipe-ingredients.open {
-      display: block;
-    }
-
-    /* Calculator & Ingredients */
+    .btn-heart.liked { background: var(--primary-soft); border-color: var(--primary); }
+    .recipe-ingredients { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 13px; }
+    .recipe-ingredients.open { display: block; }
     .ing-item {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .ing-name {
-      font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 3px;
-    }
-
-    .ing-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .ing-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .ing-name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+    .ing-meta { font-size: 11px; color: var(--text-muted); }
+    .ing-controls { display: flex; align-items: center; gap: 6px; }
 
     .btn-qty {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       border: none;
       background: var(--primary);
       color: #fff;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .btn-qty.minus {
-      background: var(--card-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn-qty.minus { background: var(--card-soft); color: var(--text); border: 1px solid var(--border); }
+    .qty-val { font-weight: 800; font-size: 13px; min-width: 16px; text-align: center; }
 
-    .qty-val {
-      font-weight: 800;
-      font-size: 14px;
-      min-width: 18px;
-      text-align: center;
-    }
-    /* Blender Glass Box */
-    .glass-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
+    .glass-wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
     .glass-visual {
-      width: 64px;
-      height: 92px;
+      width: 58px;
+      height: 84px;
       border: 3px solid var(--text-muted);
       border-top: none;
-      border-radius: 6px 6px 18px 18px;
+      border-radius: 6px 6px 16px 16px;
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
@@ -510,51 +357,25 @@
 
     .glass-liquid {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       height: 0%;
-      background: linear-gradient(180deg, #f43f5e, #fb7185);
-      transition: height 0.35s ease, background 0.35s ease;
+      background: #f43f5e;
+      transition: height 0.3s ease, background 0.3s ease;
     }
 
-    .macros-box {
-      background: var(--card-soft);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .macros-top {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 800;
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-
-    .macros-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .save-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .macros-box { background: var(--card-soft); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .macros-top { display: flex; justify-content: space-between; font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+    .macros-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .save-row { display: flex; gap: 8px; margin-bottom: 10px; }
 
     .save-input {
       flex: 1;
-      padding: 11px 14px;
-      border-radius: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
       outline: none;
     }
 
@@ -562,10 +383,10 @@
       background: var(--green);
       color: #fff;
       border: none;
-      padding: 11px 16px;
-      border-radius: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -575,200 +396,65 @@
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 13px;
+      padding: 12px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
     }
 
-    /* Quiz */
-    .progress-bar {
-      width: 100%;
-      height: 6px;
-      background: var(--card-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      width: 10%;
-      transition: width 0.3s ease;
-    }
+    .progress-bar { width: 100%; height: 6px; background: var(--card-soft); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { height: 100%; background: var(--primary); width: 10%; transition: width 0.25s; }
 
     .quiz-option {
       width: 100%;
       text-align: left;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 8px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
-    .quiz-option:active {
-      transform: scale(0.98);
-      border-color: var(--primary);
-    }
+    .quiz-back { background: none; border: none; color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 4px; }
 
-    .quiz-back {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    /* FAQ Accordion */
-    .faq-item {
-      background: var(--card-soft);
-      border-radius: 16px;
-      margin-bottom: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
+    .faq-item { background: var(--card-soft); border-radius: 14px; margin-bottom: 8px; border: 1px solid var(--border); }
     .faq-q {
       width: 100%;
       text-align: left;
-      padding: 15px 16px;
+      padding: 14px;
       background: none;
       border: none;
       color: var(--text);
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .faq-plus {
-      color: var(--primary);
-      font-size: 20px;
-      font-weight: 800;
-      transition: transform 0.2s;
-    }
-
-    .faq-item.open .faq-plus {
-      transform: rotate(45deg);
-    }
-
-    .faq-a {
-      display: none;
-      padding: 0 16px 15px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .faq-item.open .faq-a {
-      display: block;
-    }
-
-    /* Mini Games */
-    .game-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .btn-game {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    #catchCanvas {
-      width: 100%;
-      height: 230px;
-      background: var(--primary-soft);
-      border-radius: 18px;
-      display: block;
-      touch-action: none;
-    }
-
-    .barista-order {
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 14px;
-      border-radius: 16px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 12px;
-    }
-
-    .barista-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 12px;
-    }
-
-    .barista-btn {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 8px;
-      font-size: 28px;
       cursor: pointer;
-      user-select: none;
-      transition: transform 0.1s;
     }
 
-    .barista-btn:active {
-      transform: scale(0.92);
-    }
+    .faq-plus { color: var(--primary); font-size: 18px; font-weight: 800; transition: transform 0.2s; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+    .faq-a { display: none; padding: 0 14px 14px; font-size: 13px; color: var(--text-muted); }
+    .faq-item.open .faq-a { display: block; }
 
-    /* Footer */
-    footer {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-top: 20px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
+    .game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; font-size: 13px; }
+    .btn-game { background: var(--primary); color: #fff; border: none; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    #catchCanvas { width: 100%; height: 220px; background: var(--primary-soft); border-radius: 16px; display: block; touch-action: none; }
 
-    .footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 12px;
-    }
+    .barista-order { background: var(--primary-soft); color: var(--primary); padding: 12px; border-radius: 14px; text-align: center; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+    .barista-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .barista-btn { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px 6px; font-size: 26px; cursor: pointer; user-select: none; }
 
-    .tg-link {
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-    }
+    footer { background: var(--card); border-radius: var(--radius); padding: 16px; margin-top: 18px; text-align: center; border: 1px solid var(--border); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+    .tg-link { background: var(--primary); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -791,7 +477,6 @@
       </nav>
     </header>
 
-    <!-- 1. ГЛАВНАЯ -->
     <section id="home" class="section active">
       <div class="hero">
         <h1>Твой идеальный смузи за 1 минуту 🥤</h1>
@@ -818,7 +503,6 @@
       </div>
     </section>
 
-    <!-- 2. РЕЦЕПТЫ -->
     <section id="recipes" class="section">
       <h1>Каталог реальных смузи</h1>
       <input type="text" class="search-input" id="recipeSearch" placeholder="🔍 Поиск по названию или составу..." oninput="renderRecipes()" />
@@ -833,7 +517,6 @@
       <div id="recipesList"></div>
     </section>
 
-    <!-- 3. КАЛЬКУЛЯТОР КБЖУ -->
     <section id="calc" class="section">
       <h1>Конструктор и калькулятор КБЖУ</h1>
       <p class="muted">Выберите из 100 ингредиентов по категориям и сохраните свой микс в каталог.</p>
@@ -878,19 +561,16 @@
       </div>
     </section>
 
-    <!-- 4. ТЕСТ-ПОДБОР (10 ВОПРОСОВ) -->
     <section id="quiz" class="section">
       <h1>Умный подбор смузи (10 вопросов)</h1>
       <div class="card" id="quizContainer"></div>
     </section>
 
-    <!-- 5. БАЗА ЗНАНИЙ -->
     <section id="wiki" class="section">
       <h1>База знаний нутрициолога</h1>
       <div class="card" id="faqContainer"></div>
     </section>
 
-    <!-- 6. МИНИ-ИГРЫ -->
     <section id="games" class="section">
       <h1>Игровая зона SmoothieLab</h1>
 
@@ -899,7 +579,7 @@
         <p class="muted">Двигайте стакан пальцем или мышкой. Ловите фрукты (+10), уворачивайтесь от чили (-1 жизнь)!</p>
         <div class="game-header">
           <span>Очки: <b id="catchScore">0</b> | ❤️ <b id="catchLives">3</b></span>
-          <button class="btn-game" id="catchStartBtn" onclick="startCatchGame()">Старт</button>
+          <button class="btn-game" onclick="startCatchGame()">Старт</button>
         </div>
         <canvas id="catchCanvas"></canvas>
       </div>
@@ -909,10 +589,10 @@
         <p class="muted">Соберите заказ клиента строго по порядку за 30 секунд!</p>
         <div class="game-header">
           <span>Счёт: <b id="baristaScore">0</b> | ⏱️ <b id="baristaTime">30</b>с</span>
-          <button class="btn-game" id="baristaStartBtn" onclick="startBaristaGame()">Играть</button>
+          <button class="btn-game" onclick="startBaristaGame()">Играть</button>
         </div>
         <div class="barista-order" id="baristaOrder">Нажмите «Играть», чтобы принять первый заказ!</div>
-        <div style="text-align: center; font-size: 14px; font-weight: 700;">В блендере: <span id="baristaBlender">пусто</span></div>
+        <div style="text-align: center; font-size: 13px; font-weight: 700;">В блендере: <span id="baristaBlender">пусто</span></div>
         <div class="barista-grid">
           <button class="barista-btn" onclick="addBaristaIng('🍓')">🍓</button>
           <button class="barista-btn" onclick="addBaristaIng('🍌')">🍌</button>
@@ -925,25 +605,22 @@
     </section>
 
     <footer>
-      <div style="font-size: 13px; color: var(--text-muted);">Контакт для связи с автором проекта:</div>
+      <div style="font-size: 12px; color: var(--text-muted);">Контакт для связи с автором проекта:</div>
       <div class="footer-row">
-        <span style="font-weight: 800; font-size: 15px;">@cmyzi176</span>
+        <span style="font-weight: 800; font-size: 14px;">@cmyzi176</span>
         <a class="tg-link" href="https://t.me" target="_blank" rel="noopener">✈️ Открыть профиль</a>
       </div>
     </footer>
   </div>
 
   <script>
-    // --- РЕАЛЬНЫЕ РЕЦЕПТЫ С ФОТОГРАФИЯМИ И КБЖУ ---
+
     const defaultRecipes = [
       {
         id: "r1",
         title: "Ягодный энерджайзер",
         category: "energy",
-        kcal: 240,
-        p: 6.5,
-        f: 3.2,
-        c: 46.0,
+        kcal: 240, p: 6.5, f: 3.2, c: 46.0,
         img: "https://unsplash.com",
         desc: "Мощный заряд антиоксидантов и быстрых углеводов для продуктивного утра.",
         ingredients: ["Клубника свежая — 120 г", "Банан спелый — 100 г", "Малина свежая — 60 г", "Овсяное молоко — 150 мл", "Семена чиа — 10 г"]
@@ -952,10 +629,7 @@
         id: "r2",
         title: "Изумрудный детокс",
         category: "detox",
-        kcal: 145,
-        p: 4.8,
-        f: 2.1,
-        c: 26.5,
+        kcal: 145, p: 4.8, f: 2.1, c: 26.5,
         img: "https://unsplash.com",
         desc: "Освежающий зелёный коктейль для лёгкости и запуска обмена веществ.",
         ingredients: ["Шпинат беби — 50 г", "Зелёное яблоко — 100 г", "Киви — 80 г", "Огурец свежий — 70 г", "Кокосовая вода — 150 мл"]
@@ -964,10 +638,7 @@
         id: "r3",
         title: "Матча Латте Смузи",
         category: "energy",
-        kcal: 195,
-        p: 6.2,
-        f: 5.4,
-        c: 29.0,
+        kcal: 195, p: 6.2, f: 5.4, c: 29.0,
         img: "https://unsplash.com",
         desc: "Мягкая и долгая энергия японского чая матча без скачков кофеина.",
         ingredients: ["Матча зелёный чай — 5 г", "Банан спелый — 90 г", "Миндальное молоко — 180 мл", "Финики — 20 г", "Кокосовая стружка — 10 г"]
@@ -976,10 +647,7 @@
         id: "r4",
         title: "Шоко-Арахис Масса",
         category: "protein",
-        kcal: 420,
-        p: 28.5,
-        f: 16.0,
-        c: 41.0,
+        kcal: 420, p: 28.5, f: 16.0, c: 41.0,
         img: "https://unsplash.com",
         desc: "Питательный белковый шейк из натуральных продуктов для набора качественной массы.",
         ingredients: ["Протеин сывороточный — 30 г", "Банан спелый — 110 г", "Арахисовая паста — 20 г", "Какао-бобы (порошок) — 15 г", "Молоко 2.5% — 200 мл"]
@@ -988,10 +656,7 @@
         id: "r5",
         title: "Тропик Протеин",
         category: "protein",
-        kcal: 310,
-        p: 24.0,
-        f: 4.5,
-        c: 43.0,
+        kcal: 310, p: 24.0, f: 4.5, c: 43.0,
         img: "https://unsplash.com",
         desc: "Идеальный белковый коктейль для восстановления мышц после силовой тренировки.",
         ingredients: ["Манго спелое — 120 г", "Ананас свежий — 80 г", "Греческий йогурт — 150 г", "Протеин сывороточный — 20 г", "Вода питьевая — 100 мл"]
@@ -1000,10 +665,7 @@
         id: "r6",
         title: "Спирулина Детокс",
         category: "detox",
-        kcal: 165,
-        p: 7.4,
-        f: 1.9,
-        c: 29.5,
+        kcal: 165, p: 7.4, f: 1.9, c: 29.5,
         img: "https://unsplash.com",
         desc: "Глубокое очищение и поддержка иммунитета с морскими водорослями.",
         ingredients: ["Спирулина порошок — 5 г", "Груша конференц — 110 г", "Сельдерей стебель — 50 г", "Лимонный сок — 15 мл", "Вода питьевая — 160 мл"]
@@ -1012,10 +674,7 @@
         id: "r7",
         title: "Кокосовый Баунти",
         category: "energy",
-        kcal: 365,
-        p: 6.8,
-        f: 24.5,
-        c: 30.0,
+        kcal: 365, p: 6.8, f: 24.5, c: 30.0,
         img: "https://unsplash.com",
         desc: "Нежный тропический десерт без сахара с насыщенным сливочным вкусом.",
         ingredients: ["Кокосовое молоко — 150 мл", "Банан замороженный — 100 г", "Кокосовая стружка — 15 г", "Какао-бобы (порошок) — 10 г", "Миндальное молоко — 80 мл"]
@@ -1024,10 +683,7 @@
         id: "r8",
         title: "Черничный Чизкейк",
         category: "protein",
-        kcal: 285,
-        p: 21.5,
-        f: 6.2,
-        c: 35.0,
+        kcal: 285, p: 21.5, f: 6.2, c: 35.0,
         img: "https://unsplash.com",
         desc: "Вкус любимого десерта в формате полезного белкового перекуса.",
         ingredients: ["Черника лесная — 100 г", "Творог мягкий 5% — 120 г", "Овсяные хлопья — 25 г", "Молоко 1.5% — 120 мл", "Мёд цветочный — 10 г"]
@@ -1036,19 +692,14 @@
         id: "r9",
         title: "Огуречный бриз",
         category: "detox",
-        kcal: 95,
-        p: 2.9,
-        f: 0.8,
-        c: 19.0,
+        kcal: 95, p: 2.9, f: 0.8, c: 19.0,
         img: "https://unsplash.com",
         desc: "Суперлёгкий увлажняющий микс с мятой и сельдереем для разгрузочного дня.",
         ingredients: ["Огурец свежий — 150 г", "Сельдерей стебель — 60 г", "Зелёное яблоко — 80 г", "Мята свежая — 15 г", "Вода питьевая — 120 мл"]
       }
     ];
 
-    // --- 100 ИНГРЕДИЕНТОВ (ЧАСТЬ 1: 20 ОСНОВ + 35 ФРУКТОВ/ЯГОД = 55) ---
     const ingredientsDB = [
-      // 1. ОСНОВА (20)
       { id: 1, cat: "base", name: "Вода питьевая", w: 150, kcal: 0, p: 0, f: 0, c: 0, color: "#93c5fd" },
       { id: 2, cat: "base", name: "Молоко 2.5%", w: 150, kcal: 78, p: 4.2, f: 3.8, c: 7.1, color: "#f8fafc" },
       { id: 3, cat: "base", name: "Молоко 1.5%", w: 150, kcal: 66, p: 4.4, f: 2.3, c: 7.2, color: "#f8fafc" },
@@ -1069,8 +720,6 @@
       { id: 18, cat: "base", name: "Яблочный сок прямой", w: 150, kcal: 69, p: 0.3, f: 0.2, c: 16.5, color: "#facc15" },
       { id: 19, cat: "base", name: "Гранатовый сок", w: 150, kcal: 81, p: 0.4, f: 0.2, c: 19.5, color: "#be123c" },
       { id: 20, cat: "base", name: "Зелёный чай холодный", w: 150, kcal: 2, p: 0.1, f: 0, c: 0.3, color: "#bef264" },
-
-      // 2. ФРУКТЫ И ЯГОДЫ (35)
       { id: 21, cat: "fruits", name: "Банан спелый", w: 100, kcal: 89, p: 1.1, f: 0.3, c: 22.8, color: "#fef08a" },
       { id: 22, cat: "fruits", name: "Клубника свежая", w: 100, kcal: 33, p: 0.7, f: 0.3, c: 7.7, color: "#f43f5e" },
       { id: 23, cat: "fruits", name: "Манго спелое", w: 100, kcal: 60, p: 0.8, f: 0.4, c: 15.0, color: "#f59e0b" },
@@ -1106,8 +755,6 @@
       { id: 53, cat: "fruits", name: "Маракуйя мякоть", w: 50, kcal: 49, p: 1.1, f: 0.4, c: 11.7, color: "#facc15" },
       { id: 54, cat: "fruits", name: "Финики без косточки", w: 25, kcal: 69, p: 0.5, f: 0.1, c: 18.7, color: "#92400e" },
       { id: 55, cat: "fruits", name: "Инжир свежий", w: 80, kcal: 59, p: 0.6, f: 0.2, c: 15.3, color: "#a855f7" },
-
-      // 3. ЗЕЛЕНЬ И ОВОЩИ (25)
       { id: 56, cat: "greens", name: "Шпинат беби", w: 50, kcal: 12, p: 1.4, f: 0.2, c: 1.8, color: "#16a34a" },
       { id: 57, cat: "greens", name: "Сельдерей стебель", w: 50, kcal: 8, p: 0.4, f: 0.1, c: 1.5, color: "#84cc16" },
       { id: 58, cat: "greens", name: "Мята свежая", w: 15, kcal: 7, p: 0.5, f: 0.1, c: 1.2, color: "#22c55e" },
@@ -1133,8 +780,6 @@
       { id: 78, cat: "greens", name: "Перец болгарский красный", w: 70, kcal: 22, p: 0.7, f: 0.2, c: 4.2, color: "#dc2626" },
       { id: 79, cat: "greens", name: "Брокколи соцветия", w: 60, kcal: 20, p: 1.7, f: 0.2, c: 4.0, color: "#16a34a" },
       { id: 80, cat: "greens", name: "Имбирь свежий корень", w: 10, kcal: 8, p: 0.2, f: 0.1, c: 1.8, color: "#fde047" },
-
-      // 4. СУПЕРФУДЫ И ДОБАВКИ (20) — ИТОГО 100!
       { id: 81, cat: "super", name: "Семена чиа", w: 15, kcal: 73, p: 2.5, f: 4.6, c: 6.3, color: "#475569" },
       { id: 82, cat: "super", name: "Протеин сывороточный", w: 25, kcal: 98, p: 20.0, f: 1.2, c: 1.8, color: "#fef3c7" },
       { id: 83, cat: "super", name: "Протеин гороховый", w: 25, kcal: 95, p: 19.5, f: 1.5, c: 1.2, color: "#fde68a" },
@@ -1156,124 +801,40 @@
       { id: 99, cat: "super", name: "Куркума молотая", w: 3, kcal: 10, p: 0.3, f: 0.1, c: 1.9, color: "#f59e0b" },
       { id: 100, cat: "super", name: "Мёд цветочный", w: 15, kcal: 49, p: 0.1, f: 0, c: 12.2, color: "#fbbf24" }
     ];
-    // --- ТЕСТ-ПОДБОР (10 ВОПРОСОВ) ---
     const quizQuestions = [
-      {
-        q: "1. Какая у вас главная цель на сегодня?",
-        options: [
-          { text: "🌿 Лёгкость, очищение и детокс", type: "detox" },
-          { text: "⚡ Мощный заряд энергии и бодрости", type: "energy" },
-          { text: "💪 Восстановление мышц и сытость", type: "protein" }
-        ]
-      },
-      {
-        q: "2. Какую основу вы предпочитаете?",
-        options: [
-          { text: "💧 Вода или кокосовая вода", type: "detox" },
-          { text: "🥛 Молоко, йогурт или творог", type: "protein" },
-          { text: "🍊 Свежий сок, чай матча или овсяное молоко", type: "energy" }
-        ]
-      },
-      {
-        q: "3. Насколько сладким должен быть напиток?",
-        options: [
-          { text: "🥒 Минимально сладкий, освежающий", type: "detox" },
-          { text: "🍓 Умеренная ягодная сладость", type: "energy" },
-          { text: "🍫 Насыщенный десертный вкус", type: "protein" }
-        ]
-      },
-      {
-        q: "4. Когда планируете пить смузи?",
-        options: [
-          { text: "🌅 Утром натощак или в разгрузочный день", type: "detox" },
-          { text: "💻 Днём вместо кофе для фокуса", type: "energy" },
-          { text: "🏋️ После тренировки или вместо ужина", type: "protein" }
-        ]
-      },
-      {
-        q: "5. Какая консистенция вам нравится больше?",
-        options: [
-          { text: "🥤 Лёгкая, питьевая и освежающая", type: "detox" },
-          { text: "🍨 Густая, кремовая, как молочный коктейль", type: "protein" },
-          { text: "🍹 Средняя, с яркой ягодной текстурой", type: "energy" }
-        ]
-      },
-      {
-        q: "6. Как вы относитесь к зелёным овощам в смузи?",
-        options: [
-          { text: "🥬 Обожаю шпинат, сельдерей и огурец", type: "detox" },
-          { text: "🍌 Предпочитаю только фрукты и ягоды", type: "energy" },
-          { text: "🥜 Главное — орехи, какао или протеин", type: "protein" }
-        ]
-      },
-      {
-        q: "7. Какая калорийность порции сейчас актуальна?",
-        options: [
-          { text: "🍃 До 170 ккал (максимально легко)", type: "detox" },
-          { text: "⚖️ 180–260 ккал (золотая середина)", type: "energy" },
-          { text: "🔥 280–420 ккал (полноценный приём пищи)", type: "protein" }
-        ]
-      },
-      {
-        q: "8. Какой суперфуд хотели бы добавить?",
-        options: [
-          { text: "🌊 Спирулина, мята или лимон", type: "detox" },
-          { text: "🍵 Японский чай матча или семена чиа", type: "energy" },
-          { text: "💪 Сывороточный протеин или арахисовая паста", type: "protein" }
-        ]
-      },
-      {
-        q: "9. Ваше текущее самочувствие и настроение?",
-        options: [
-          { text: "🧘 Хочу разгрузить организм после тяжёлой еды", type: "detox" },
-          { text: "🚀 Нужен быстрый дофамин и яркий вкус", type: "energy" },
-          { text: "🛡️ Чувствую голод, нужна долгая сытость", type: "protein" }
-        ]
-      },
-      {
-        q: "10. Какой аромат вызывает аппетит прямо сейчас?",
-        options: [
-          { text: "🍏 Свежее зелёное яблоко, огурец и мята", type: "detox" },
-          { text: "🍓 Спелая клубника, малина и кокос", type: "energy" },
-          { text: "🍫 Шоколад, арахис или черничный чизкейк", type: "protein" }
-        ]
-      }
+      { q: "1. Какая у вас главная цель на сегодня?", options: [{ text: "🌿 Лёгкость, очищение и детокс", type: "detox" }, { text: "⚡ Мощный заряд энергии и бодрости", type: "energy" }, { text: "💪 Восстановление мышц и сытость", type: "protein" }] },
+      { q: "2. Какую основу вы предпочитаете?", options: [{ text: "💧 Вода или кокосовая вода", type: "detox" }, { text: "🥛 Молоко, йогурт или творог", type: "protein" }, { text: "🍊 Свежий сок, чай матча или овсяное молоко", type: "energy" }] },
+      { q: "3. Насколько сладким должен быть напиток?", options: [{ text: "🥒 Минимально сладкий, освежающий", type: "detox" }, { text: "🍓 Умеренная ягодная сладость", type: "energy" }, { text: "🍫 Насыщенный десертный вкус", type: "protein" }] },
+      { q: "4. Когда планируете пить смузи?", options: [{ text: "🌅 Утром натощак или в разгрузочный день", type: "detox" }, { text: "💻 Днём вместо кофе для фокуса", type: "energy" }, { text: "🏋️ После тренировки или вместо ужина", type: "protein" }] },
+      { q: "5. Какая консистенция вам нравится больше?", options: [{ text: "🥤 Лёгкая, питьевая и освежающая", type: "detox" }, { text: "🍨 Густая, кремовая, как молочный коктейль", type: "protein" }, { text: "🍹 Средняя, с яркой ягодной текстурой", type: "energy" }] },
+      { q: "6. Как вы относитесь к зелёным овощам в смузи?", options: [{ text: "🥬 Обожаю шпинат, сельдерей и огурец", type: "detox" }, { text: "🍌 Предпочитаю только фрукты и ягоды", type: "energy" }, { text: "🥜 Главное — орехи, какао или протеин", type: "protein" }] },
+      { q: "7. Какая калорийность порции сейчас актуальна?", options: [{ text: "🍃 До 170 ккал (максимально легко)", type: "detox" }, { text: "⚖️ 180–260 ккал (золотая середина)", type: "energy" }, { text: "🔥 280–420 ккал (полноценный приём пищи)", type: "protein" }] },
+      { q: "8. Какой суперфуд хотели бы добавить?", options: [{ text: "🌊 Спирулина, мята или лимон", type: "detox" }, { text: "🍵 Японский чай матча или семена чиа", type: "energy" }, { text: "💪 Сывороточный протеин или арахисовая паста", type: "protein" }] },
+      { q: "9. Ваше текущее самочувствие и настроение?", options: [{ text: "🧘 Хочу разгрузить организм после тяжёлой еды", type: "detox" }, { text: "🚀 Нужен быстрый дофамин и яркий вкус", type: "energy" }, { text: "🛡️ Чувствую голод, нужна долгая сытость", type: "protein" }] },
+      { q: "10. Какой аромат вызывает аппетит прямо сейчас?", options: [{ text: "🍏 Свежее зелёное яблоко, огурец и мята", type: "detox" }, { text: "🍓 Спелая клубника, малина и кокос", type: "energy" }, { text: "🍫 Шоколад, арахис или черничный чизкейк", type: "protein" }] }
     ];
 
-    // --- БАЗА ЗНАНИЙ ---
     const faqData = [
-      {
-        q: "В каком порядке загружать продукты в блендер?",
-        a: "Сначала наливайте жидкость (воду, молоко, сок), затем добавляйте мягкие фрукты и зелень, а сверху — твёрдые или замороженные ингредиенты и лёд. Так ножи не заклинят, а текстура будет однородной."
-      },
-      {
-        q: "Как сделать смузи густым и кремовым без мороженого?",
-        a: "Используйте предварительно замороженный кусочками банан, 1/4 спелого авокадо, греческий йогурт или столовую ложку семян чиа, замоченных на 10 минут."
-      },
-      {
-        q: "Сколько можно хранить готовый смузи?",
-        a: "Лучше выпить напиток в течение 15–20 минут после приготовления, пока витамины не окислились. В герметичной бутылке в холодильнике смузи хранится до 24 часов (добавьте пару капель лимонного сока, чтобы он не потемнел)."
-      },
-      {
-        q: "Можно ли заменить обычный приём пищи смузи?",
-        a: "Да, если в составе есть баланс белков, жиров и сложных углеводов (например, протеин или творог + ореховая паста/авокадо + овсяные хлопья и ягоды)."
-      },
-      {
-        q: "Как убрать горечь шпината или кейла?",
-        a: "Сочетайте зелень со сладким бананом, манго, ананасом или яблоком и добавляйте немного сока лимона или лайма — кислота и сладость полностью нейтрализуют травянистый привкус."
-      }
+      { q: "В каком порядке загружать продукты в блендер?", a: "Сначала наливайте жидкость (воду, молоко, сок), затем добавляйте мягкие фрукты и зелень, а сверху — твёрдые или замороженные ингредиенты и лёд. Так ножи не заклинят, а текстура будет однородной." },
+      { q: "Как сделать смузи густым и кремовым без мороженого?", a: "Используйте предварительно замороженный кусочками банан, 1/4 спелого авокадо, греческий йогурт или столовую ложку семян чиа, замоченных на 10 минут." },
+      { q: "Сколько можно хранить готовый смузи?", a: "Лучше выпить напиток в течение 15–20 минут после приготовления, пока витамины не окислились. В герметичной бутылке в холодильнике смузи хранится до 24 часов." },
+      { q: "Можно ли заменить обычный приём пищи смузи?", a: "Да, если в составе есть баланс белков, жиров и сложных углеводов (например, протеин или творог + ореховая паста/авокадо + овсяные хлопья и ягоды)." },
+      { q: "Как убрать горечь шпината или кейла?", a: "Сочетайте зелень со сладким бананом, манго, ананасом или яблоком и добавляйте немного сока лимона или лайма — кислота и сладость нейтрализуют травянистый привкус." }
     ];
 
-    // --- СОСТОЯНИЕ ПРИЛОЖЕНИЯ ---
-    let customRecipes = JSON.parse(localStorage.getItem("sl_custom_recipes") || "[]");
-    let favorites = JSON.parse(localStorage.getItem("sl_favorites") || "[]");
+    let customRecipes = [];
+    let favorites = [];
+    try {
+      customRecipes = JSON.parse(localStorage.getItem("sl_custom_recipes") || "[]");
+      favorites = JSON.parse(localStorage.getItem("sl_favorites") || "[]");
+    } catch (e) {}
+
     let currentRecipeCat = "all";
     let currentIngCat = "base";
-    let blender = {}; // { id: count }
+    let blender = {};
     let quizStep = 0;
     let quizAnswers = [];
 
-    // --- НАВИГАЦИЯ И ТЕМА ---
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
@@ -1287,40 +848,36 @@
     }
 
     const themeBtn = document.getElementById("themeBtn");
-    if (localStorage.getItem("sl_theme") === "dark") {
-      document.body.classList.add("dark");
-      themeBtn.textContent = "☀️";
-    }
+    try {
+      if (localStorage.getItem("sl_theme") === "dark") {
+        document.body.classList.add("dark");
+        themeBtn.textContent = "☀️";
+      }
+    } catch (e) {}
+
     themeBtn.addEventListener("click", () => {
       document.body.classList.toggle("dark");
       const isDark = document.body.classList.contains("dark");
       themeBtn.textContent = isDark ? "☀️" : "🌙";
-      localStorage.setItem("sl_theme", isDark ? "dark" : "light");
+      try { localStorage.setItem("sl_theme", isDark ? "dark" : "light"); } catch (e) {}
     });
 
-    // --- ИЗБРАННОЕ ---
     function updateFavCount() {
       document.getElementById("favCount").textContent = favorites.length;
     }
 
     function toggleFavorite(id) {
-      if (favorites.includes(id)) {
-        favorites = favorites.filter(item => item !== id);
-      } else {
-        favorites.push(id);
-      }
-      localStorage.setItem("sl_favorites", JSON.stringify(favorites));
+      favorites = favorites.includes(id) ? favorites.filter(i => i !== id) : [...favorites, id];
+      try { localStorage.setItem("sl_favorites", JSON.stringify(favorites)); } catch (e) {}
       updateFavCount();
       renderRecipes();
     }
 
     function openFavorites() {
       switchTab("recipes");
-      const favBtn = document.querySelector('#recipeFilters .chip[data-cat="fav"]');
-      setRecipeFilter("fav", favBtn);
+      setRecipeFilter("fav", document.querySelector('#recipeFilters .chip[data-cat="fav"]'));
     }
 
-    // --- КАТАЛОГ РЕЦЕПТОВ С ФОТО ---
     function setRecipeFilter(cat, el) {
       currentRecipeCat = cat;
       document.querySelectorAll("#recipeFilters .chip").forEach(c => c.classList.remove("active"));
@@ -1332,52 +889,21 @@
       const query = document.getElementById("recipeSearch").value.toLowerCase().trim();
       const all = [...customRecipes, ...defaultRecipes];
       const filtered = all.filter(r => {
-        const matchCat =
-          currentRecipeCat === "all" ||
-          (currentRecipeCat === "fav" && favorites.includes(r.id)) ||
-          (currentRecipeCat === "custom" && r.isCustom) ||
-          r.category === currentRecipeCat;
-        const matchText =
-          !query ||
-          r.title.toLowerCase().includes(query) ||
-          r.desc.toLowerCase().includes(query) ||
-          r.ingredients.some(i => i.toLowerCase().includes(query));
+        const matchCat = currentRecipeCat === "all" || (currentRecipeCat === "fav" && favorites.includes(r.id)) || (currentRecipeCat === "custom" && r.isCustom) || r.category === currentRecipeCat;
+        const matchText = !query || r.title.toLowerCase().includes(query) || r.desc.toLowerCase().includes(query) || r.ingredients.some(i => i.toLowerCase().includes(query));
         return matchCat && matchText;
       });
 
       const list = document.getElementById("recipesList");
       if (!filtered.length) {
-        list.innerHTML = `<div class="card"><p class="muted" style="margin:0;text-align:center;">Рецепты не найдены. Попробуйте изменить фильтр или соберите свой смузи в калькуляторе!</p></div>`;
+        list.innerHTML = '<div class="card"><p class="muted" style="margin:0;text-align:center;">Рецепты не найдены. Попробуйте изменить фильтр!</p></div>';
         return;
       }
 
       list.innerHTML = filtered.map(r => {
         const isLiked = favorites.includes(r.id);
-        return `
-          <div class="recipe-card">
-            <div class="recipe-img-wrap">
-              <img class="recipe-img" src="${r.img}" alt="${r.title}" loading="lazy" />
-              <div class="kcal-badge">${r.kcal} ккал</div>
-            </div>
-            <div class="recipe-body">
-              <div class="recipe-macros">
-                <span>Б: ${r.p} г</span> • <span>Ж: ${r.f} г</span> • <span>У: ${r.c} г</span>
-              </div>
-              <div class="recipe-title">${r.title}</div>
-              <div class="recipe-desc">${r.desc}</div>
-              <div class="recipe-actions">
-                <button class="btn-outline" onclick="toggleRecipeIng('${r.id}')">Смотреть состав</button>
-                <button class="btn-heart ${isLiked ? "liked" : ""}" onclick="toggleFavorite('${r.id}')">${isLiked ? "❤️" : "🤍"}</button>
-              </div>
-              <div class="recipe-ingredients" id="ing-${r.id}">
-                <strong>Состав на порцию:</strong>
-                <ul style="margin-top:6px;padding-left:18px;">
-                  ${r.ingredients.map(i => `<li>${i}</li>`).join("")}
-                </ul>
-              </div>
-            </div>
-          </div>
-        `;
+        const ingLi = r.ingredients.map(i => '<li>' + i + '</li>').join("");
+        return '<div class="recipe-card"><div class="recipe-img-wrap"><img class="recipe-img" src="' + r.img + '" alt="' + r.title + '" loading="lazy" /><div class="kcal-badge">' + r.kcal + ' ккал</div></div><div class="recipe-body"><div class="recipe-macros"><span>Б: ' + r.p + ' г</span> • <span>Ж: ' + r.f + ' г</span> • <span>У: ' + r.c + ' г</span></div><div class="recipe-title">' + r.title + '</div><div class="recipe-desc">' + r.desc + '</div><div class="recipe-actions"><button class="btn-outline" onclick="toggleRecipeIng(\'' + r.id + '\')">Смотреть состав</button><button class="btn-heart ' + (isLiked ? 'liked' : '') + '" onclick="toggleFavorite(\'' + r.id + '\')">' + (isLiked ? '❤️' : '🤍') + '</button></div><div class="recipe-ingredients" id="ing-' + r.id + '"><strong>Состав на порцию:</strong><ul style="margin-top:6px;padding-left:18px;">' + ingLi + '</ul></div></div></div>';
       }).join("");
     }
 
@@ -1386,7 +912,6 @@
       if (el) el.classList.toggle("open");
     }
 
-    // --- КОНСТРУКТОР И КАЛЬКУЛЯТОР КБЖУ (100 ИНГРЕДИЕНТОВ) ---
     function setIngCat(cat, el) {
       currentIngCat = cat;
       document.querySelectorAll("#ingTabs .chip").forEach(c => c.classList.remove("green-active"));
@@ -1396,6 +921,221 @@
 
     function renderIngredients() {
       const q = document.getElementById("ingSearch").value.toLowerCase().trim();
+      const items = ingredientsDB.filter(item => {
+        if (q) return item.name.toLowerCase().includes(q);
+        return item.cat === currentIngCat;
+      });
+
+      const list = document.getElementById("ingredientsList");
+      list.innerHTML = items.map(item => {
+        const qty = blender[item.id] || 0;
+        const minusHtml = qty > 0
+          ? '<button class="btn-qty minus" onclick="changeIng(' + item.id + ', -1)">−</button><span class="qty-val">' + qty + '</span>'
+          : '';
+        return '<div class="ing-item"><div><div class="ing-name">' + item.name + '</div><div class="ing-meta">' + item.w + 'г • ' + item.kcal + ' ккал (Б: ' + item.p + 'г, Ж: ' + item.f + 'г, У: ' + item.c + 'г)</div></div><div class="ing-controls">' + minusHtml + '<button class="btn-qty" onclick="changeIng(' + item.id + ', 1)">+</button></div></div>';
+      }).join("");
+    }
+
+    function changeIng(id, delta) {
+      blender[id] = (blender[id] || 0) + delta;
+      if (blender[id] <= 0) delete blender[id];
+      renderIngredients();
+      updateGlass();
+    }
+
+    function updateGlass() {
+      let kcal = 0, p = 0, f = 0, c = 0, w = 0, lastColor = "#f43f5e";
+      const entries = Object.entries(blender);
+
+      entries.forEach(([id, count]) => {
+        const item = ingredientsDB.find(i => i.id == id);
+        if (item) {
+          kcal += item.kcal * count;
+          p += item.p * count;
+          f += item.f * count;
+          c += item.c * count;
+          w += item.w * count;
+          lastColor = item.color;
+        }
+      });
+
+      document.getElementById("totKcal").textContent = Math.round(kcal);
+      document.getElementById("totP").textContent = p.toFixed(1);
+      document.getElementById("totF").textContent = f.toFixed(1);
+      document.getElementById("totC").textContent = c.toFixed(1);
+      document.getElementById("totW").textContent = w;
+
+      const fillPct = Math.min(100, Math.round((w / 500) * 100));
+      const liquid = document.getElementById("glassLiquid");
+      liquid.style.height = fillPct + "%";
+      liquid.style.background = lastColor;
+
+      const totalCount = entries.reduce((acc, [, cnt]) => acc + cnt, 0);
+      document.getElementById("glassStatus").textContent = entries.length
+        ? "В блендере ингредиентов: " + totalCount + " порц."
+        : "Блендер пока пуст. Добавьте ингредиенты сверху!";
+    }
+
+    function clearBlender() {
+      blender = {};
+      renderIngredients();
+      updateGlass();
+    }
+
+    function saveCustomSmoothie() {
+      const entries = Object.entries(blender);
+      if (!entries.length) {
+        alert("Сначала добавьте хотя бы один ингредиент в блендер!");
+        return;
+      }
+      const nameInput = document.getElementById("customSmoothieName");
+      const title = nameInput.value.trim() || "Авторский микс #" + (customRecipes.length + 1);
+
+      let kcal = 0, p = 0, f = 0, c = 0;
+      const ingList = [];
+      entries.forEach(([id, count]) => {
+        const item = ingredientsDB.find(i => i.id == id);
+        if (item) {
+          kcal += item.kcal * count;
+          p += item.p * count;
+          f += item.f * count;
+          c += item.c * count;
+          ingList.push(item.name + " — " + (item.w * count) + " г");
+        }
+      });
+
+      const newRecipe = {
+        id: "custom_" + Date.now(),
+        title,
+        category: "custom",
+        isCustom: true,
+        kcal: Math.round(kcal),
+        p: Number(p.toFixed(1)),
+        f: Number(f.toFixed(1)),
+        c: Number(c.toFixed(1)),
+        img: "https://unsplash.com",
+        desc: "Ваш собственный сбалансированный рецепт из конструктора КБЖУ.",
+        ingredients: ingList
+      };
+
+      customRecipes.unshift(newRecipe);
+      try { localStorage.setItem("sl_custom_recipes", JSON.stringify(customRecipes)); } catch (e) {}
+      nameInput.value = "";
+      clearBlender();
+      switchTab("recipes");
+      setRecipeFilter("custom", document.querySelector('#recipeFilters .chip[data-cat="custom"]'));
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById("quizContainer");
+      if (quizStep >= quizQuestions.length) {
+        const counts = { detox: 0, energy: 0, protein: 0 };
+        quizAnswers.forEach(t => counts[t]++);
+        const winnerType = Object.keys(counts).reduce((a, b) => (counts[a] >= counts[b] ? a : b));
+        const matched = defaultRecipes.filter(r => r.category === winnerType);
+        const pick = matched[Math.floor(Math.random() * matched.length)] || defaultRecipes[0];
+
+        box.innerHTML = '<div style="font-size:18px;font-weight:800;margin-bottom:14px;">🎉 Ваш идеальный выбор по 10 параметрам:</div><div class="recipe-card" style="margin-bottom:14px;"><div class="recipe-img-wrap"><img class="recipe-img" src="' + pick.img + '" alt="' + pick.title + '" /><div class="kcal-badge">' + pick.kcal + ' ккал</div></div><div class="recipe-body"><div class="recipe-macros"><span>Б: ' + pick.p + ' г</span> • <span>Ж: ' + pick.f + ' г</span> • <span>У: ' + pick.c + ' г</span></div><div class="recipe-title">' + pick.title + '</div><div class="recipe-desc">' + pick.desc + '</div><div style="font-size:13px;color:var(--text-muted);"><strong>Состав:</strong> ' + pick.ingredients.join(", ") + '</div></div></div><button class="btn-outline" style="width:100%;" onclick="restartQuiz()">Пройти тест заново</button>';
+        return;
+      }
+
+      const current = quizQuestions[quizStep];
+      const pct = Math.round(((quizStep + 1) / quizQuestions.length) * 100);
+      const optsHtml = current.options.map(opt => '<button class="quiz-option" onclick="answerQuiz(\'' + opt.type + '\')">' + opt.text + '</button>').join("");
+      const backHtml = quizStep > 0 ? '<button class="quiz-back" onclick="prevQuizStep()">← Назад к предыдущему вопросу</button>' : "";
+
+      box.innerHTML = '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div><h2 style="margin-bottom:16px;">' + current.q + '</h2>' + optsHtml + backHtml;
+    }
+
+    function answerQuiz(type) { quizAnswers[quizStep] = type; quizStep++; renderQuiz(); }
+    function prevQuizStep() { if (quizStep > 0) { quizStep--; renderQuiz(); } }
+    function restartQuiz() { quizStep = 0; quizAnswers = []; renderQuiz(); }
+
+    function renderFaq() {
+      document.getElementById("faqContainer").innerHTML = faqData.map((item, idx) =>
+        '<div class="faq-item" id="faq-' + idx + '"><button class="faq-q" onclick="document.getElementById(\'faq-' + idx + '\').classList.toggle(\'open\')"><span>' + item.q + '</span><span class="faq-plus">+</span></button><div class="faq-a">' + item.a + '</div></div>'
+      ).join("");
+    }
+    // --- ИГРА 1: ПОЙМАЙ ИНГРЕДИЕНТ ---
+    const canvas = document.getElementById("catchCanvas");
+    const ctx = canvas.getContext("2d");
+    let catchRunning = false, catchScore = 0, catchLives = 3, cupX = 150, falling = [], catchAnim;
+
+    function resizeCanvas() {
+      canvas.width = canvas.clientWidth || 320;
+      canvas.height = 220;
+      cupX = canvas.width / 2;
+    }
+
+    function moveCup(clientX) {
+      const rect = canvas.getBoundingClientRect();
+      cupX = Math.max(24, Math.min(canvas.width - 24, clientX - rect.left));
+    }
+
+    canvas.addEventListener("mousemove", e => { if (catchRunning) moveCup(e.clientX); });
+    canvas.addEventListener("touchmove", e => {
+      if (catchRunning) {
+        e.preventDefault();
+        moveCup(e.touches[0].clientX);
+      }
+    }, { passive: false });
+
+    function startCatchGame() {
+      resizeCanvas();
+      catchScore = 0;
+      catchLives = 3;
+      falling = [];
+      catchRunning = true;
+      document.getElementById("catchScore").textContent = 0;
+      document.getElementById("catchLives").textContent = 3;
+      cancelAnimationFrame(catchAnim);
+      loopCatch();
+    }
+
+    function loopCatch() {
+      if (!catchRunning) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (Math.random() < 0.04) {
+        const items = ["🍓", "🍌", "🥝", "🥭", "🫐", "🌶️"];
+        const emoji = items[Math.floor(Math.random() * items.length)];
+        falling.push({ x: Math.random() * (canvas.width - 30) + 15, y: -20, emoji, speed: 2.3 + Math.random() * 1.8 });
+      }
+
+      ctx.font = "30px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("🥤", cupX, canvas.height - 16);
+
+      ctx.font = "24px sans-serif";
+      for (let i = falling.length - 1; i >= 0; i--) {
+        const obj = falling[i];
+        obj.y += obj.speed;
+        ctx.fillText(obj.emoji, obj.x, obj.y);
+
+        if (obj.y > canvas.height - 46 && obj.y < canvas.height - 10 && Math.abs(obj.x - cupX) < 30) {
+          if (obj.emoji === "🌶️") {
+            catchLives--;
+            document.getElementById("catchLives").textContent = catchLives;
+          } else {
+            catchScore += 10;
+            document.getElementById("catchScore").textContent = catchScore;
+          }
+          falling.splice(i, 1);
+          if (catchLives <= 0) {
+            catchRunning = false;
+            ctx.fillStyle = "#e11d48";
+            ctx.font = "bold 20px sans-serif";
+            ctx.fillText("Игра окончена! Счёт: " + catchScore, canvas.width / 2, canvas.height / 2);
+            return;
+          }
+        } else if (obj.y > canvas.height + 20) {
+          falling.splice(i, 1);
+        }
+      }
+      catchAnim = requestAnimationFrame(loopCatch);
+    }
+
+    // --- ИГРА 2: СМУЗИ-БАРИСТА НА ВРЕМЯ ---
     const baristaMenu = ["🍓", "🍌", "🥝", "🥭", "🥬", "🥥"];
     let baristaRunning = false, baristaScore = 0, baristaTime = 30, targetOrder = [], currentOrder = [], baristaTimer;
 
