@@ -129,7 +129,6 @@
       gap: 4px;
       white-space: nowrap;
     }
-
     nav {
       display: flex;
       gap: 6px;
@@ -156,6 +155,7 @@
       background: var(--primary);
       color: #fff;
     }
+
     .section { display: none; animation: fadeIn 0.2s ease; }
     .section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -264,13 +264,33 @@
       box-shadow: var(--shadow);
     }
 
-    .recipe-img-wrap { position: relative; width: 100%; height: 185px; background: var(--card-soft); }
-    .recipe-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .recipe-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
+    .recipe-fallback-emoji {
+      font-size: 64px;
+      user-select: none;
+    }
+
+    .recipe-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .kcal-badge {
       position: absolute;
       top: 10px;
       right: 10px;
+      z-index: 2;
       background: var(--green-soft);
       color: #065f46;
       font-weight: 800;
@@ -279,7 +299,7 @@
       border-radius: 999px;
     }
 
-    body.dark .kcal-badge { background: rgba(16, 185, 129, 0.9); color: #fff; }
+    body.dark .kcal-badge { background: rgba(16, 185, 129, 0.92); color: #fff; }
     .recipe-body { padding: 16px; }
     .recipe-macros { display: flex; gap: 8px; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
     .recipe-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
@@ -311,6 +331,7 @@
     .btn-heart.liked { background: var(--primary-soft); border-color: var(--primary); }
     .recipe-ingredients { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 13px; }
     .recipe-ingredients.open { display: block; }
+
     .ing-item {
       background: var(--card);
       border: 1px solid var(--border);
@@ -621,7 +642,9 @@
         title: "Ягодный энерджайзер",
         category: "energy",
         kcal: 240, p: 6.5, f: 3.2, c: 46.0,
-        img: "https://unsplash.com",
+        emoji: "🍓",
+        fallback: "linear-gradient(135deg,#fb7185,#e11d48)",
+        img: "https://wikimedia.org",
         desc: "Мощный заряд антиоксидантов и быстрых углеводов для продуктивного утра.",
         ingredients: ["Клубника свежая — 120 г", "Банан спелый — 100 г", "Малина свежая — 60 г", "Овсяное молоко — 150 мл", "Семена чиа — 10 г"]
       },
@@ -630,7 +653,9 @@
         title: "Изумрудный детокс",
         category: "detox",
         kcal: 145, p: 4.8, f: 2.1, c: 26.5,
-        img: "https://unsplash.com",
+        emoji: "🥬",
+        fallback: "linear-gradient(135deg,#4ade80,#16a34a)",
+        img: "https://wikimedia.org",
         desc: "Освежающий зелёный коктейль для лёгкости и запуска обмена веществ.",
         ingredients: ["Шпинат беби — 50 г", "Зелёное яблоко — 100 г", "Киви — 80 г", "Огурец свежий — 70 г", "Кокосовая вода — 150 мл"]
       },
@@ -639,7 +664,9 @@
         title: "Матча Латте Смузи",
         category: "energy",
         kcal: 195, p: 6.2, f: 5.4, c: 29.0,
-        img: "https://unsplash.com",
+        emoji: "🍵",
+        fallback: "linear-gradient(135deg,#a3e635,#65a30d)",
+        img: "https://wikimedia.org",
         desc: "Мягкая и долгая энергия японского чая матча без скачков кофеина.",
         ingredients: ["Матча зелёный чай — 5 г", "Банан спелый — 90 г", "Миндальное молоко — 180 мл", "Финики — 20 г", "Кокосовая стружка — 10 г"]
       },
@@ -648,7 +675,9 @@
         title: "Шоко-Арахис Масса",
         category: "protein",
         kcal: 420, p: 28.5, f: 16.0, c: 41.0,
-        img: "https://unsplash.com",
+        emoji: "🍫",
+        fallback: "linear-gradient(135deg,#b45309,#78350f)",
+        img: "https://wikimedia.org",
         desc: "Питательный белковый шейк из натуральных продуктов для набора качественной массы.",
         ingredients: ["Протеин сывороточный — 30 г", "Банан спелый — 110 г", "Арахисовая паста — 20 г", "Какао-бобы (порошок) — 15 г", "Молоко 2.5% — 200 мл"]
       },
@@ -657,7 +686,9 @@
         title: "Тропик Протеин",
         category: "protein",
         kcal: 310, p: 24.0, f: 4.5, c: 43.0,
-        img: "https://unsplash.com",
+        emoji: "🥭",
+        fallback: "linear-gradient(135deg,#fbbf24,#f59e0b)",
+        img: "https://wikimedia.org",
         desc: "Идеальный белковый коктейль для восстановления мышц после силовой тренировки.",
         ingredients: ["Манго спелое — 120 г", "Ананас свежий — 80 г", "Греческий йогурт — 150 г", "Протеин сывороточный — 20 г", "Вода питьевая — 100 мл"]
       },
@@ -666,7 +697,9 @@
         title: "Спирулина Детокс",
         category: "detox",
         kcal: 165, p: 7.4, f: 1.9, c: 29.5,
-        img: "https://unsplash.com",
+        emoji: "🌊",
+        fallback: "linear-gradient(135deg,#2dd4bf,#0d9488)",
+        img: "https://wikimedia.org",
         desc: "Глубокое очищение и поддержка иммунитета с морскими водорослями.",
         ingredients: ["Спирулина порошок — 5 г", "Груша конференц — 110 г", "Сельдерей стебель — 50 г", "Лимонный сок — 15 мл", "Вода питьевая — 160 мл"]
       },
@@ -675,7 +708,9 @@
         title: "Кокосовый Баунти",
         category: "energy",
         kcal: 365, p: 6.8, f: 24.5, c: 30.0,
-        img: "https://unsplash.com",
+        emoji: "🥥",
+        fallback: "linear-gradient(135deg,#cbd5e1,#64748b)",
+        img: "https://wikimedia.org",
         desc: "Нежный тропический десерт без сахара с насыщенным сливочным вкусом.",
         ingredients: ["Кокосовое молоко — 150 мл", "Банан замороженный — 100 г", "Кокосовая стружка — 15 г", "Какао-бобы (порошок) — 10 г", "Миндальное молоко — 80 мл"]
       },
@@ -684,7 +719,9 @@
         title: "Черничный Чизкейк",
         category: "protein",
         kcal: 285, p: 21.5, f: 6.2, c: 35.0,
-        img: "https://unsplash.com",
+        emoji: "🫐",
+        fallback: "linear-gradient(135deg,#818cf8,#4f46e5)",
+        img: "https://wikimedia.org",
         desc: "Вкус любимого десерта в формате полезного белкового перекуса.",
         ingredients: ["Черника лесная — 100 г", "Творог мягкий 5% — 120 г", "Овсяные хлопья — 25 г", "Молоко 1.5% — 120 мл", "Мёд цветочный — 10 г"]
       },
@@ -693,11 +730,14 @@
         title: "Огуречный бриз",
         category: "detox",
         kcal: 95, p: 2.9, f: 0.8, c: 19.0,
-        img: "https://unsplash.com",
+        emoji: "🥒",
+        fallback: "linear-gradient(135deg,#86efac,#22c55e)",
+        img: "https://wikimedia.org",
         desc: "Суперлёгкий увлажняющий микс с мятой и сельдереем для разгрузочного дня.",
         ingredients: ["Огурец свежий — 150 г", "Сельдерей стебель — 60 г", "Зелёное яблоко — 80 г", "Мята свежая — 15 г", "Вода питьевая — 120 мл"]
       }
     ];
+
 
     const ingredientsDB = [
       { id: 1, cat: "base", name: "Вода питьевая", w: 150, kcal: 0, p: 0, f: 0, c: 0, color: "#93c5fd" },
@@ -885,6 +925,18 @@
       renderRecipes();
     }
 
+    function buildRecipeCardHtml(r, showActions) {
+      const isLiked = favorites.includes(r.id);
+      const bg = r.fallback || "linear-gradient(135deg,#fb7185,#e11d48)";
+      const em = r.emoji || "🥤";
+      const ingLi = r.ingredients.map(i => '<li>' + i + '</li>').join("");
+      const actionsHtml = showActions
+        ? '<div class="recipe-actions"><button class="btn-outline" onclick="toggleRecipeIng(\'' + r.id + '\')">Смотреть состав</button><button class="btn-heart ' + (isLiked ? 'liked' : '') + '" onclick="toggleFavorite(\'' + r.id + '\')">' + (isLiked ? '❤️' : '🤍') + '</button></div><div class="recipe-ingredients" id="ing-' + r.id + '"><strong>Состав на порцию:</strong><ul style="margin-top:6px;padding-left:18px;">' + ingLi + '</ul></div>'
+        : '<div style="font-size:13px;color:var(--text-muted);"><strong>Состав:</strong> ' + r.ingredients.join(", ") + '</div>';
+
+      return '<div class="recipe-card"><div class="recipe-img-wrap" style="background:' + bg + '"><span class="recipe-fallback-emoji">' + em + '</span><img class="recipe-img" src="' + r.img + '" alt="' + r.title + '" onerror="this.style.display=\'none\'" /><div class="kcal-badge">' + r.kcal + ' ккал</div></div><div class="recipe-body"><div class="recipe-macros"><span>Б: ' + r.p + ' г</span> • <span>Ж: ' + r.f + ' г</span> • <span>У: ' + r.c + ' г</span></div><div class="recipe-title">' + r.title + '</div><div class="recipe-desc">' + r.desc + '</div>' + actionsHtml + '</div></div>';
+    }
+
     function renderRecipes() {
       const query = document.getElementById("recipeSearch").value.toLowerCase().trim();
       const all = [...customRecipes, ...defaultRecipes];
@@ -899,12 +951,7 @@
         list.innerHTML = '<div class="card"><p class="muted" style="margin:0;text-align:center;">Рецепты не найдены. Попробуйте изменить фильтр!</p></div>';
         return;
       }
-
-      list.innerHTML = filtered.map(r => {
-        const isLiked = favorites.includes(r.id);
-        const ingLi = r.ingredients.map(i => '<li>' + i + '</li>').join("");
-        return '<div class="recipe-card"><div class="recipe-img-wrap"><img class="recipe-img" src="' + r.img + '" alt="' + r.title + '" loading="lazy" /><div class="kcal-badge">' + r.kcal + ' ккал</div></div><div class="recipe-body"><div class="recipe-macros"><span>Б: ' + r.p + ' г</span> • <span>Ж: ' + r.f + ' г</span> • <span>У: ' + r.c + ' г</span></div><div class="recipe-title">' + r.title + '</div><div class="recipe-desc">' + r.desc + '</div><div class="recipe-actions"><button class="btn-outline" onclick="toggleRecipeIng(\'' + r.id + '\')">Смотреть состав</button><button class="btn-heart ' + (isLiked ? 'liked' : '') + '" onclick="toggleFavorite(\'' + r.id + '\')">' + (isLiked ? '❤️' : '🤍') + '</button></div><div class="recipe-ingredients" id="ing-' + r.id + '"><strong>Состав на порцию:</strong><ul style="margin-top:6px;padding-left:18px;">' + ingLi + '</ul></div></div></div>';
-      }).join("");
+      list.innerHTML = filtered.map(r => buildRecipeCardHtml(r, true)).join("");
     }
 
     function toggleRecipeIng(id) {
@@ -1013,7 +1060,9 @@
         p: Number(p.toFixed(1)),
         f: Number(f.toFixed(1)),
         c: Number(c.toFixed(1)),
-        img: "https://unsplash.com",
+        emoji: "🥤",
+        fallback: "linear-gradient(135deg,#f472b6,#db2777)",
+        img: "https://wikimedia.org",
         desc: "Ваш собственный сбалансированный рецепт из конструктора КБЖУ.",
         ingredients: ingList
       };
@@ -1035,7 +1084,7 @@
         const matched = defaultRecipes.filter(r => r.category === winnerType);
         const pick = matched[Math.floor(Math.random() * matched.length)] || defaultRecipes[0];
 
-        box.innerHTML = '<div style="font-size:18px;font-weight:800;margin-bottom:14px;">🎉 Ваш идеальный выбор по 10 параметрам:</div><div class="recipe-card" style="margin-bottom:14px;"><div class="recipe-img-wrap"><img class="recipe-img" src="' + pick.img + '" alt="' + pick.title + '" /><div class="kcal-badge">' + pick.kcal + ' ккал</div></div><div class="recipe-body"><div class="recipe-macros"><span>Б: ' + pick.p + ' г</span> • <span>Ж: ' + pick.f + ' г</span> • <span>У: ' + pick.c + ' г</span></div><div class="recipe-title">' + pick.title + '</div><div class="recipe-desc">' + pick.desc + '</div><div style="font-size:13px;color:var(--text-muted);"><strong>Состав:</strong> ' + pick.ingredients.join(", ") + '</div></div></div><button class="btn-outline" style="width:100%;" onclick="restartQuiz()">Пройти тест заново</button>';
+        box.innerHTML = '<div style="font-size:18px;font-weight:800;margin-bottom:14px;">🎉 Ваш идеальный выбор по 10 параметрам:</div>' + buildRecipeCardHtml(pick, false) + '<button class="btn-outline" style="width:100%;" onclick="restartQuiz()">Пройти тест заново</button>';
         return;
       }
 
