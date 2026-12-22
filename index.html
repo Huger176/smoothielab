@@ -921,3 +921,281 @@
   </script>
 </body>
 </html>
+<script id="sl-addon-part1">
+  (function () {
+    const svgNS = 'http:' + 'https://w3.org';
+    const tgHref = 'https:' + 'https://t.me';
+    const sources = [
+      ['📖 Википедия — История и виды смузи', 'https:' + 'https://wikipedia.org'],
+      ['✅ Роскачество — Обзоры соков, ягод и продуктов', 'https:' + 'https://rskrf.ru'],
+      ['💚 Так здорово (Минздрав РФ) — О пользе клетчатки', 'https:' + 'https://takzdorovo.ru'],
+      ['🍹 Еда.ру — Большая энциклопедия рецептов', 'https:' + 'https://eda.ru']
+    ];
+
+    function buildReliableCover(emoji, tag, idx) {
+      const [c1, c2] = (typeof PALETTE !== 'undefined' && PALETTE[tag]) || ['#f43f5e', '#e11d48'];
+      const x = 110 + ((idx * 41) % 180);
+      const y = 55 + ((idx * 29) % 90);
+      const svg = `<svg xmlns="${svgNS}" viewBox="0 0 400 220" width="400" height="220">` +
+        `<defs><linearGradient id="fix${idx}" x1="0" y1="0" x2="1" y2="1">` +
+        `<stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>` +
+        `</linearGradient></defs>` +
+        `<rect width="400" height="220" rx="18" fill="url(#fix${idx})"/>` +
+        `<circle cx="${x}" cy="${y}" r="74" fill="#ffffff" opacity="0.18"/>` +
+        `<circle cx="200" cy="110" r="54" fill="#ffffff" opacity="0.24"/>` +
+        `<text x="200" y="132" font-size="66" text-anchor="middle">${emoji}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    if (typeof RAW_50 !== 'undefined' && typeof BASE_RECIPES !== 'undefined') {
+      RAW_50.forEach((row, i) => {
+        if (BASE_RECIPES[i]) BASE_RECIPES[i].image = buildReliableCover(row[2], row[1], i + 1);
+      });
+      if (typeof renderRecipes === 'function') renderRecipes();
+    }
+
+    const home = document.getElementById('tab-home');
+    if (home) {
+      home.insertAdjacentHTML('beforeend', `
+        <div class="card">
+          <h2>📚 Полезные ресурсы про смузи и ЗОЖ</h2>
+          <p class="muted" style="margin-bottom:10px;">Проверенные статьи о пользе овощей, фруктов и качестве продуктов:</p>
+          <div class="ing-list">
+            ${sources.map(([label, url]) => `
+              <a class="ing-card" href="${url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+                <span class="ing-title">${label}</span>
+                <span style="color:var(--accent);font-weight:800;">↗</span>
+              </a>`).join('')}
+          </div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <div class="muted" style="font-size:12px;">Telegram-чат и связь с автором:</div>
+            <strong>@cmyzi176</strong>
+          </div>
+          <a class="btn btn-accent" href="${tgHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">✈️ Открыть @cmyzi176</a>
+        </div>
+      `);
+    }
+
+    const nav = document.getElementById('navTabs');
+    const app = document.querySelector('.app');
+    if (nav && app) {
+      nav.insertAdjacentHTML('beforeend', `
+        <button type="button" class="tab-btn" data-tab="water">Трекер воды</button>
+        <button type="button" class="tab-btn" data-tab="shop">Список покупок</button>
+      `);
+      app.insertAdjacentHTML('beforeend', `
+        <section id="tab-water" class="section">
+          <div class="card">
+            <h2>💧 Трекер воды и смузи</h2>
+            <p class="muted" style="margin-bottom:10px;">Дневная цель: <strong id="wGoal">2000</strong> мл. Выпито сегодня: <strong id="wNow">0</strong> мл.</p>
+            <div style="height:14px;background:var(--surface-soft);border-radius:999px;overflow:hidden;margin-bottom:12px;">
+              <div id="wBar" style="height:100%;width:0%;background:var(--green);transition:width .25s;"></div>
+            </div>
+            <div class="chips">
+              <button type="button" class="btn btn-green" data-wadd="200">+200 мл воды</button>
+              <button type="button" class="btn btn-accent" data-wadd="350">+350 мл смузи</button>
+              <button type="button" class="btn btn-soft" id="wReset">Сбросить день</button>
+            </div>
+          </div>
+        </section>
+        <section id="tab-shop" class="section">
+          <div class="card">
+            <h2>🛒 Список покупок</h2>
+            <p class="muted" style="margin-bottom:10px;">Добавляй продукты вручную и отмечай купленные галочкой.</p>
+            <form id="shopForm" class="save-row">
+              <input id="shopInput" class="input" placeholder="Например, клубника 500 г" required>
+              <button type="submit" class="btn btn-green">Добавить</button>
+            </form>
+            <div id="shopList" class="ing-list" style="margin-top:10px;"></div>
+            <button type="button" class="btn btn-soft btn-full" id="shopClearDone" style="margin-top:10px;">Убрать купленные</button>
+          </div>
+        </section>
+      `);
+      nav.querySelectorAll('[data-tab="water"], [data-tab="shop"]').forEach((btn) => {
+        btn.onclick = () => typeof switchTab === 'function' && switchTab(btn.dataset.tab);
+      });
+    }
+
+    let water = Number(localStorage.getItem('sl_water_ml') || 0);
+    const drawWater = () => {
+      document.getElementById('wNow').textContent = water;
+      document.getElementById('wBar').style.width = `${Math.min(100, Math.round((water / 2000) * 100))}%`;
+    };
+    document.querySelectorAll('[data-wadd]').forEach((b) => {
+      b.onclick = () => { water += Number(b.dataset.wadd); localStorage.setItem('sl_water_ml', water); drawWater(); };
+    });
+    document.getElementById('wReset').onclick = () => { water = 0; localStorage.setItem('sl_water_ml', 0); drawWater(); };
+    drawWater();
+
+    let shop = JSON.parse(localStorage.getItem('sl_shop_list') || '[]');
+    const saveShop = () => localStorage.setItem('sl_shop_list', JSON.stringify(shop));
+    const drawShop = () => {
+      const box = document.getElementById('shopList');
+      box.innerHTML = shop.map((it, i) => `
+        <div class="ing-card" data-sidx="${i}" style="cursor:pointer;opacity:${it.done ? 0.55 : 1};">
+          <span style="text-decoration:${it.done ? 'line-through' : 'none'};font-weight:600;">${it.done ? '✅' : '⬜'} ${it.text}</span>
+        </div>`).join('') || '<p class="muted">Список пока пуст.</p>';
+      box.querySelectorAll('[data-sidx]').forEach((el) => {
+        el.onclick = () => { shop[el.dataset.sidx].done = !shop[el.dataset.sidx].done; saveShop(); drawShop(); };
+      });
+    };
+    document.getElementById('shopForm').onsubmit = (e) => {
+      e.preventDefault();
+      const val = document.getElementById('shopInput').value.trim();
+      if (!val) return;
+      shop.unshift({ text: val, done: false });
+      document.getElementById('shopInput').value = '';
+      saveShop(); drawShop();
+    };
+    document.getElementById('shopClearDone').onclick = () => { shop = shop.filter((x) => !x.done); saveShop(); drawShop(); };
+    drawShop();
+  })();
+</script>
+<script id="sl-addon-part2">
+  (function () {
+    const gamesTab = document.getElementById('tab-games');
+    if (!gamesTab) return;
+    gamesTab.insertAdjacentHTML('beforeend', `
+      <div class="card">
+        <div class="blender-head">
+          <div>
+            <h2>⚡ Игра 2: Смузи-бариста на время</h2>
+            <p class="muted">Счёт: <strong id="g2Score">0</strong> | ⏱️ <strong id="g2Time">30</strong>с</p>
+          </div>
+          <button type="button" class="btn btn-accent" id="g2Start">Играть</button>
+        </div>
+        <p id="g2Order" class="muted" style="margin:10px 0;">Нажми «Играть», чтобы принять первый заказ!</p>
+        <div class="chips" id="g2Btns"></div>
+      </div>
+      <div class="card">
+        <h2>🎯 Игра 3: Угадай калорийность</h2>
+        <p class="muted" style="margin-bottom:8px;">Счёт: <strong id="g3Score">0</strong></p>
+        <div id="g3Question" style="font-weight:700;margin-bottom:8px;"></div>
+        <div class="chips" id="g3Opts"></div>
+        <p id="g3Msg" class="muted"></p>
+      </div>
+      <div class="card">
+        <div class="blender-head">
+          <div>
+            <h2>🧠 Игра 4: Собери пару (Мемори)</h2>
+            <p class="muted">Ходов: <strong id="g4Moves">0</strong></p>
+          </div>
+          <button type="button" class="btn btn-green" id="g4Reset">Заново</button>
+        </div>
+        <div id="g4Grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;"></div>
+      </div>
+      <div class="card">
+        <div class="blender-head">
+          <div>
+            <h2>🌀 Игра 5: Клик-блендер (10 сек)</h2>
+            <p class="muted">Взбито: <strong id="g5Count">0</strong> | ⏱️ <strong id="g5Time">10</strong>с</p>
+          </div>
+          <button type="button" class="btn btn-accent" id="g5Start">Старт</button>
+        </div>
+        <button type="button" class="btn btn-green btn-full" id="g5Tap" style="margin-top:10px;padding:18px;font-size:17px;" disabled>Взбить смузи! 🥤</button>
+        <p id="g5Best" class="muted" style="margin-top:8px;">Рекорд: 0 нажатий</p>
+      </div>
+    `);
+
+    const items = ['🍓', '🍌', '🥭', '🥝', '🫐', '🥬'];
+    let g2Order = [], g2Step = 0, g2Score = 0, g2Sec = 30, g2Timer = null;
+    const nextOrder = () => {
+      g2Order = Array.from({ length: 3 }, () => items[Math.floor(Math.random() * items.length)]);
+      g2Step = 0;
+      document.getElementById('g2Order').textContent = `Заказ по порядку: ${g2Order.join(' → ')}`;
+    };
+    document.getElementById('g2Btns').innerHTML = items.map((em) =>
+      `<button type="button" class="chip" data-g2="${em}" style="font-size:20px;">${em}</button>`).join('');
+    document.querySelectorAll('[data-g2]').forEach((b) => {
+      b.onclick = () => {
+        if (!g2Timer) return;
+        if (b.dataset.g2 === g2Order[g2Step]) {
+          g2Step++;
+          if (g2Step >= g2Order.length) { g2Score += 15; document.getElementById('g2Score').textContent = g2Score; nextOrder(); }
+        } else {
+          g2Step = 0;
+          document.getElementById('g2Order').textContent = `Ошибка! Повтори заказ: ${g2Order.join(' → ')}`;
+        }
+      };
+    });
+    document.getElementById('g2Start').onclick = () => {
+      clearInterval(g2Timer); g2Score = 0; g2Sec = 30;
+      document.getElementById('g2Score').textContent = 0;
+      document.getElementById('g2Time').textContent = 30;
+      nextOrder();
+      g2Timer = setInterval(() => {
+        g2Sec--; document.getElementById('g2Time').textContent = g2Sec;
+        if (g2Sec <= 0) { clearInterval(g2Timer); g2Timer = null; document.getElementById('g2Order').textContent = `Время вышло! Итог: ${g2Score} очков.`; }
+      }, 1000);
+    };
+
+    const quizPool = (typeof BASE_RECIPES !== 'undefined' && BASE_RECIPES.length)
+      ? BASE_RECIPES
+      : [{ title: 'Ягодный энерджайзер', kcal: 240 }, { title: 'Зелёный детокс', kcal: 145 }, { title: 'Манго-маракуйя', kcal: 215 }];
+    let g3Score = 0;
+    const loadG3 = () => {
+      const target = quizPool[Math.floor(Math.random() * quizPool.length)];
+      const opts = [...new Set([target.kcal, target.kcal + 45, Math.max(80, target.kcal - 40)])].sort(() => Math.random() - 0.5);
+      document.getElementById('g3Question').textContent = `Сколько ккал в смузи «${target.title}»?`;
+      document.getElementById('g3Opts').innerHTML = opts.map((v) =>
+        `<button type="button" class="chip" data-g3="${v}">${v} ккал</button>`).join('');
+      document.querySelectorAll('[data-g3]').forEach((b) => {
+        b.onclick = () => {
+          const ok = Number(b.dataset.g3) === target.kcal;
+          if (ok) g3Score += 10;
+          document.getElementById('g3Score').textContent = g3Score;
+          document.getElementById('g3Msg').textContent = ok ? 'Верно! +10 очков.' : `Неточно — в нём ${target.kcal} ккал.`;
+          setTimeout(loadG3, 700);
+        };
+      });
+    };
+    loadG3();
+
+    const pairs = ['🍓', '🍌', '🥭', '🥝', '🍓', '🍌', '🥭', '🥝'];
+    let deck = [], flipped = [], matched = [], moves = 0;
+    const drawG4 = () => {
+      document.getElementById('g4Moves').textContent = moves;
+      const grid = document.getElementById('g4Grid');
+      grid.innerHTML = deck.map((em, i) => {
+        const open = flipped.includes(i) || matched.includes(i);
+        return `<button type="button" class="btn btn-soft" data-m="${i}" style="height:54px;font-size:22px;">${open ? em : '❓'}</button>`;
+      }).join('');
+      grid.querySelectorAll('[data-m]').forEach((b) => {
+        b.onclick = () => {
+          const idx = Number(b.dataset.m);
+          if (flipped.length === 2 || flipped.includes(idx) || matched.includes(idx)) return;
+          flipped.push(idx); drawG4();
+          if (flipped.length === 2) {
+            moves++;
+            const [a, c] = flipped;
+            if (deck[a] === deck[c]) { matched.push(a, c); flipped = []; drawG4(); }
+            else setTimeout(() => { flipped = []; drawG4(); }, 550);
+          }
+        };
+      });
+    };
+    const initG4 = () => { deck = [...pairs].sort(() => Math.random() - 0.5); flipped = []; matched = []; moves = 0; drawG4(); };
+    document.getElementById('g4Reset').onclick = initG4;
+    initG4();
+
+    let g5Count = 0, g5Sec = 10, g5Timer = null, g5Best = Number(localStorage.getItem('sl_g5_best') || 0);
+    document.getElementById('g5Best').textContent = `Рекорд: ${g5Best} нажатий`;
+    document.getElementById('g5Tap').onclick = () => { g5Count++; document.getElementById('g5Count').textContent = g5Count; };
+    document.getElementById('g5Start').onclick = () => {
+      clearInterval(g5Timer); g5Count = 0; g5Sec = 10;
+      document.getElementById('g5Count').textContent = 0;
+      document.getElementById('g5Time').textContent = 10;
+      document.getElementById('g5Tap').disabled = false;
+      g5Timer = setInterval(() => {
+        g5Sec--; document.getElementById('g5Time').textContent = g5Sec;
+        if (g5Sec <= 0) {
+          clearInterval(g5Timer); document.getElementById('g5Tap').disabled = true;
+          if (g5Count > g5Best) { g5Best = g5Count; localStorage.setItem('sl_g5_best', g5Best); }
+          document.getElementById('g5Best').textContent = `Рекорд: ${g5Best} нажатий`;
+        }
+      }, 1000);
+    };
+  })();
+</script>
