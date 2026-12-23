@@ -5067,3 +5067,1083 @@
   </script>
 </body>
 </html>
+<!-- ==================== SMOOTHIESEARCH ULTRA MODULE ==================== -->
+<style>
+  .ss-hero {
+    background: linear-gradient(135deg, #e11d48 0%, #be123c 55%, #881337 100%);
+    color: #ffffff;
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ss-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+
+  .ss-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 6px 8px 6px 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+    margin-top: 12px;
+  }
+
+  .ss-search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: #171a21;
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    padding: 8px 0;
+  }
+
+  .ss-icon-action {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.18s ease, transform 0.12s ease;
+  }
+
+  .ss-icon-action:hover {
+    background: #e2e8f0;
+  }
+
+  .ss-icon-action.recording {
+    background: #ffe4e6;
+    color: #e11d48;
+    animation: ssPulse 1.1s infinite;
+  }
+
+  @keyframes ssPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .ss-submit-btn {
+    border: none;
+    background: #e11d48;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.18s ease;
+  }
+
+  .ss-submit-btn:hover {
+    background: #be123c;
+  }
+
+  .ss-hero .chip {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.25);
+    font-size: 12px;
+  }
+
+  .ss-hero .chip:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .ss-instant-card {
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+  }
+
+  .ss-instant-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .ss-instant-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .ss-instant-body {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .ss-instant-thumb {
+    width: 84px;
+    height: 84px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+
+  .ss-instant-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.55;
+    margin: 6px 0 10px;
+  }
+
+  .ss-related-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .ss-engines-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .ss-engine-btn {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 9px 12px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.18s ease, transform 0.12s ease;
+  }
+
+  .ss-engine-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .ss-result-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 14px;
+    transition: border-color 0.18s ease;
+  }
+
+  .ss-result-card:hover {
+    border-color: var(--accent);
+  }
+
+  .ss-result-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .ss-result-source {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--green);
+  }
+
+  .ss-result-link {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    margin-bottom: 4px;
+    line-height: 1.35;
+  }
+
+  .ss-result-link:hover {
+    text-decoration: underline;
+  }
+
+  .ss-result-snippet {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  .ss-result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+  }
+
+  .ss-skeleton {
+    height: 76px;
+    border-radius: 16px;
+    background: linear-gradient(90deg, var(--surface-soft) 25%, var(--surface-alt) 50%, var(--surface-soft) 75%);
+    background-size: 200% 100%;
+    animation: ssShimmer 1.2s infinite;
+  }
+
+  @keyframes ssShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+</style>
+
+<script>
+(() => {
+  const nav = document.getElementById('mainNavTabs');
+  const app = document.querySelector('.app');
+  if (!nav || !app || document.getElementById('tab-websearch')) return;
+
+  const SS_STORAGE = {
+    history: 'smoothiesearch_ultra_history_v1',
+    pinned: 'smoothiesearch_ultra_pinned_v1'
+  };
+
+  const ssRead = (key, fallback) => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  };
+
+  const ssWrite = (key, val) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {}
+  };
+
+  const ssState = {
+    history: ssRead(SS_STORAGE.history, []),
+    pinned: ssRead(SS_STORAGE.pinned, []),
+    results: [],
+    filter: 'all',
+    visibleCount: 12,
+    lastQuery: ''
+  };
+
+  // Добавляем вкладку в верхнюю навигацию
+  const navBtn = document.createElement('button');
+  navBtn.type = 'button';
+  navBtn.className = 'tab-btn';
+  navBtn.dataset.tab = 'websearch';
+  navBtn.textContent = 'Умный поиск 🌐';
+  nav.appendChild(navBtn);
+
+  navBtn.addEventListener('click', () => {
+    document.querySelectorAll('#mainNavTabs .tab-btn').forEach((b) => {
+      b.classList.toggle('active', b === navBtn);
+    });
+    document.querySelectorAll('.section').forEach((sec) => {
+      sec.classList.toggle('active', sec.id === 'tab-websearch');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Создаём экран поисковика
+  const section = document.createElement('section');
+  section.id = 'tab-websearch';
+  section.className = 'section';
+  section.innerHTML = `
+    <div class="card ss-hero">
+      <div class="ss-hero-badge">⚡ ИНТЕЛЛЕКТУАЛЬНЫЙ ПОИСК И АССИСТЕНТ</div>
+      <h1>SmoothieSearch ULTRA 🌐</h1>
+      <p>Понимает вопросы, даёт точные ответы из энциклопедии, считает КБЖУ, конвертирует меры и ищет по интернету.</p>
+      <form id="ssForm" class="ss-search-bar">
+        <input id="ssInput" class="ss-search-input" type="search" list="ssDatalist" placeholder="Спроси: что такое спирулина, смузи до 200 ккал, 250*4..." autocomplete="off" required>
+        <datalist id="ssDatalist"></datalist>
+        <button type="button" class="ss-icon-action" id="ssVoiceBtn" title="Голосовой поиск" aria-label="Голосовой поиск">🎙️</button>
+        <button type="button" class="ss-icon-action" id="ssClearInputBtn" title="Очистить" aria-label="Очистить" style="display:none;">✕</button>
+        <button type="submit" class="ss-submit-btn">Найти</button>
+      </form>
+      <div class="chips-row" style="margin-bottom:0;">
+        <button type="button" class="chip" data-ss-preset="Что такое смузи">🥤 Что такое смузи</button>
+        <button type="button" class="chip" data-ss-preset="Смузи до 180 ккал">🔥 До 180 ккал</button>
+        <button type="button" class="chip" data-ss-preset="Польза спирулины">🌊 Польза спирулины</button>
+        <button type="button" class="chip" data-ss-preset="250 г в стаканах">⚖️ 250 г в стаканах</button>
+      </div>
+    </div>
+
+    <div id="ssInstantSlot"></div>
+
+    <div class="card" id="ssEnginesCard" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>🌍 Открыть полный поиск в вебе</h3>
+        <span class="small-note">Прямой переход</span>
+      </div>
+      <div class="ss-engines-grid" id="ssEnginesGrid"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 id="ssResultsHeading">Результаты поиска</h2>
+        <span class="small-note" id="ssResultsMeta">Ожидание запроса</span>
+      </div>
+      <div class="chips-row" id="ssFilterChips" style="display:none;">
+        <button type="button" class="chip active-accent" data-ss-filter="all">Все источники</button>
+        <button type="button" class="chip" data-ss-filter="local">В SmoothieLab</button>
+        <button type="button" class="chip" data-ss-filter="wiki">Энциклопедия</button>
+        <button type="button" class="chip" data-ss-filter="dict">Словарь</button>
+        <button type="button" class="chip" data-ss-filter="food">Продукты КБЖУ</button>
+        <button type="button" class="chip" data-ss-filter="science">Наука</button>
+      </div>
+      <div class="list-stack" id="ssResultsList" style="margin-top:12px;">
+        <p class="muted">Введите любой вопрос, название ингредиента, математический пример или команду (например: <em>«высокобелковый смузи»</em>).</p>
+      </div>
+    </div>
+
+    <div class="card" id="ssHistoryCard" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h3>🕒 История и закреплённые запросы</h3>
+        <button type="button" class="pill-btn" id="ssClearHistoryBtn">Очистить</button>
+      </div>
+      <div class="chips-row" id="ssHistoryChips" style="margin:0;"></div>
+    </div>
+  `;
+  app.appendChild(section);
+  const $ = (id) => document.getElementById(id);
+
+  const ssEscape = (str) => String(str).replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+
+  const ssStripHtml = (html) => {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  };
+
+  function ssNotify(msg) {
+    if (typeof showToast === 'function') {
+      showToast(msg);
+      return;
+    }
+    const banner = document.getElementById('toastBanner');
+    if (banner) {
+      banner.textContent = msg;
+      banner.classList.add('show');
+      setTimeout(() => banner.classList.remove('show'), 2200);
+    }
+  }
+
+  // ==================== 1. АНАЛИЗАТОР ЗАПРОСА (NLP) ====================
+  function parseUserIntent(rawQuery) {
+    const original = rawQuery.trim();
+    const lower = original.toLowerCase();
+
+    // Проверка на математику
+    const mathClean = original.replace(/,/g, '.').replace(/\s+/g, '');
+    const isMath = /^[0-9+\-*/().%^]+$/.test(mathClean) && /[+\-*/%^]/.test(mathClean);
+
+    // Проверка на кухонный или энергетический конвертер
+    const convMatch = lower.match(/^(\d+(?:[.,]\d+)?)\s*(г|гр|грамм|мл|л|литр|литров|стакан|стакана|стаканов|ст\.?\s*л|ч\.?\s*л|ккал|кал|кдж)\s+(?:в|to|=)\s+(г|гр|грамм|мл|л|литр|литров|стакан|стакана|стаканов|ст\.?\s*л|ч\.?\s*л|ккал|кал|кдж)$/i);
+
+    // Проверка на фильтр калорий ("до 200 ккал", "меньше 150 калорий")
+    const maxKcalMatch = lower.match(/(?:до|меньше|менее|<)\s*(\d+)\s*(?:ккал|калор)/i);
+    const minProteinMatch = lower.match(/(?:от|больше|более|>)\s*(\d+)\s*(?:г|гр)?\s*белк/i);
+
+    // Определение категории рецептов по смыслу
+    let detectedTag = null;
+    if (/детокс|очищ|зелен|лёгк|легк/.test(lower)) detectedTag = 'detox';
+    else if (/энерг|бодр|утро|тонус/.test(lower)) detectedTag = 'energy';
+    else if (/белк|протеин|мышц|спорт|после тренир/.test(lower)) detectedTag = 'protein';
+    else if (/ягод|клубник|малин|черник|вишн/.test(lower)) detectedTag = 'berry';
+    else if (/тропик|манго|ананас|кокос|экзот/.test(lower)) detectedTag = 'tropics';
+
+    // Очистка вопроса для точного поиска в энциклопедии
+    const coreTopic = original
+      .replace(/^(что такое|кто такой|кто такая|что значит|определение|значение слова|чем полезен|чем полезна|чем полезны|польза|вред|свойства|калорийность|кбжу|состав|рецепт|рецепты|как приготовить|расскажи про|найди|поиск)\s+/i, '')
+      .replace(/[?!.]+$/g, '')
+      .trim() || original;
+
+    return {
+      original,
+      lower,
+      coreTopic,
+      isMath,
+      mathClean,
+      convMatch,
+      maxKcal: maxKcalMatch ? Number(maxKcalMatch[1]) : null,
+      minProtein: minProteinMatch ? Number(minProteinMatch[1]) : null,
+      detectedTag
+    };
+  }
+
+  // ==================== 2. КАЛЬКУЛЯТОР И КОНВЕРТЕР ====================
+  function evaluateInstantTools(intent) {
+    // Безопасный математический вычислитель
+    if (intent.isMath) {
+      try {
+        const expr = intent.mathClean.replace(/\^/g, '**');
+        const val = Function('"use strict"; return (' + expr + ')')();
+        if (Number.isFinite(val)) {
+          const rounded = Number(val.toFixed(6));
+          return {
+            tag: '🧮 МАТЕМАТИЧЕСКИЙ КАЛЬКУЛЯТОР',
+            title: `${intent.original} = ${rounded}`,
+            text: `Точный результат вычисления: ${rounded}. Можно использовать скобки, дроби, умножение (*) и деление (/).`,
+            linkUrl: null,
+            linkLabel: null
+          };
+        }
+      } catch (e) {}
+    }
+
+    // Кухонный и энергетический конвертер
+    if (intent.convMatch) {
+      const amount = parseFloat(intent.convMatch[1].replace(',', '.'));
+      const fromUnit = intent.convMatch[2].toLowerCase();
+      const toUnit = intent.convMatch[3].toLowerCase();
+
+      const normUnit = (u) => {
+        if (/^(г|гр|грамм|мл)$/.test(u)) return 'ml_g';
+        if (/^(л|литр|литров)$/.test(u)) return 'l';
+        if (/^стакан/.test(u)) return 'cup';
+        if (/^ст/.test(u)) return 'tbsp';
+        if (/^ч/.test(u)) return 'tsp';
+        if (/^(ккал|кал)$/.test(u)) return 'kcal';
+        if (/^кдж$/.test(u)) return 'kj';
+        return u;
+      };
+
+      const u1 = normUnit(fromUnit);
+      const u2 = normUnit(toUnit);
+      const toBaseVolume = { ml_g: 1, l: 1000, cup: 250, tbsp: 15, tsp: 5 };
+
+      if (toBaseVolume[u1] && toBaseVolume[u2]) {
+        const inMl = amount * toBaseVolume[u1];
+        const res = Number((inMl / toBaseVolume[u2]).toFixed(2));
+        return {
+          tag: '⚖️ КУХОННЫЙ КОНВЕРТЕР',
+          title: `${amount} ${fromUnit} = ${res} ${toUnit}`,
+          text: 'Расчёт выполнен по стандартной кулинарной шкале (1 стакан = 250 мл/г, 1 ст. л. = 15 мл, 1 ч. л. = 5 мл).',
+          linkUrl: null,
+          linkLabel: null
+        };
+      }
+
+      if ((u1 === 'kcal' && u2 === 'kj') || (u1 === 'kj' && u2 === 'kcal')) {
+        const res = u1 === 'kcal'
+          ? Number((amount * 4.184).toFixed(1))
+          : Number((amount / 4.184).toFixed(1));
+        return {
+          tag: '🔥 КОНВЕРТЕР ЭНЕРГИИ',
+          title: `${amount} ${fromUnit} = ${res} ${toUnit}`,
+          text: 'Соотношение энергетической ценности: 1 ккал = 4.184 кДж.',
+          linkUrl: null,
+          linkLabel: null
+        };
+      }
+    }
+
+    return null;
+  }
+
+  // ==================== 3. ПОИСК ПО БАЗЕ SMOOTHIELAB ====================
+  function searchLocalDatabase(intent) {
+    const out = [];
+    const topicLow = intent.coreTopic.toLowerCase();
+    const keywords = topicLow.split(/\s+/).filter((w) => w.length > 2);
+
+    // Поиск по рецептам (включая пользовательские)
+    const allRecs = (typeof getAllRecipes === 'function')
+      ? getAllRecipes()
+      : (typeof RECIPES_50 !== 'undefined' ? RECIPES_50 : []);
+
+    if (allRecs.length) {
+      const matchedRecs = allRecs.filter((rec) => {
+        if (intent.maxKcal !== null && rec.kcal > intent.maxKcal) return false;
+        if (intent.minProtein !== null && rec.protein < intent.minProtein) return false;
+        if (intent.detectedTag && rec.tag === intent.detectedTag) return true;
+
+        const hay = `${rec.title} ${rec.items.join(' ')}`.toLowerCase();
+        if (hay.includes(topicLow)) return true;
+        return keywords.some((kw) => hay.includes(kw));
+      });
+
+      matchedRecs.slice(0, 6).forEach((rec) => {
+        out.push({
+          type: 'local',
+          source: '🥤 Рецепт SmoothieLab',
+          title: `${rec.title} — ${rec.kcal} ккал`,
+          snippet: `Б: ${rec.protein} г • Ж: ${rec.fat} г • У: ${rec.carb} г | Состав: ${rec.items.join(', ')}`,
+          actionType: 'tab',
+          actionValue: 'recipes',
+          actionLabel: 'Открыть в каталоге →'
+        });
+      });
+    }
+
+    // Поиск по 1000 ингредиентов конструктора
+    const allIngs = (typeof getAllIngredients === 'function')
+      ? getAllIngredients()
+      : (typeof CATALOG_1000 !== 'undefined' ? CATALOG_1000 : []);
+
+    if (allIngs.length) {
+      const matchedIngs = allIngs.filter((ing) => {
+        const nameLow = ing.name.toLowerCase();
+        if (nameLow.includes(topicLow)) return true;
+        return keywords.some((kw) => nameLow.includes(kw));
+      });
+
+      matchedIngs.slice(0, 6).forEach((ing) => {
+        out.push({
+          type: 'local',
+          source: '🧬 Ингредиент конструктора КБЖУ',
+          title: `${ing.name} (${ing.grams} г • ${ing.kcal} ккал)`,
+          snippet: `Белки: ${ing.protein} г • Жиры: ${ing.fat} г • Углеводы: ${ing.carb} г`,
+          actionType: 'addBlender',
+          ingredientObj: ing,
+          actionLabel: '+ В стакан блендера'
+        });
+      });
+    }
+
+    return out;
+  }
+
+  // ==================== 4. СЕТЕВОЙ ДВИЖОК (ВЕБ-ИСТОЧНИКИ) ====================
+  const NET_PROTO = 'https://';
+  const HOSTS = {
+    wikiRu: NET_PROTO + 'ru.wikipedia.org',
+    wikiEn: NET_PROTO + 'en.wikipedia.org',
+    wiktRu: NET_PROTO + 'ru.wiktionary.org',
+    foodOrg: NET_PROTO + 'world.openfoodfacts.org',
+    openAlex: NET_PROTO + 'api.openalex.org',
+    yandex: NET_PROTO + 'ya.ru',
+    google: NET_PROTO + 'https://google.com',
+    youtube: NET_PROTO + 'https://youtube.com',
+    yaImg: NET_PROTO + 'yandex.ru'
+  };
+
+  async function fetchWikiWithSummary(topic) {
+    const enc = encodeURIComponent(topic);
+    const searchEndpoint = `${HOSTS.wikiRu}/w/api.php?action=query&list=search&format=json&origin=*&srlimit=6&srsearch=${enc}`;
+    const enEndpoint = `${HOSTS.wikiEn}/w/api.php?action=query&list=search&format=json&origin=*&srlimit=3&srsearch=${enc}`;
+
+    const [ruData, enData] = await Promise.all([
+      fetch(searchEndpoint).then((r) => r.json()).catch(() => ({})),
+      fetch(enEndpoint).then((r) => r.json()).catch(() => ({}))
+    ]);
+
+    const ruHits = (ruData.query && ruData.query.search) || [];
+    const enHits = (enData.query && enData.query.search) || [];
+    let summaryCard = null;
+    const articles = [];
+
+    if (ruHits.length > 0) {
+      const topTitle = ruHits[0].title;
+      const sumEndpoint = `${HOSTS.wikiRu}/api/rest_v1/page/summary/${encodeURIComponent(topTitle)}`;
+      const sumJson = await fetch(sumEndpoint).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+
+      if (sumJson && sumJson.extract) {
+        const pageLink = (sumJson.content_urls && sumJson.content_urls.desktop && sumJson.content_urls.desktop.page)
+          || `${HOSTS.wikiRu}/wiki/${encodeURIComponent(topTitle.replace(/ /g, '_'))}`;
+
+        summaryCard = {
+          tag: '⚡ ЭНЦИКЛОПЕДИЧЕСКАЯ СПРАВКА',
+          title: sumJson.title || topTitle,
+          text: sumJson.extract,
+          thumb: (sumJson.thumbnail && sumJson.thumbnail.source) || null,
+          linkUrl: pageLink,
+          linkLabel: 'Открыть статью полностью ↗',
+          related: ruHits.slice(1, 5).map((h) => h.title)
+        };
+      }
+
+      ruHits.forEach((hit) => {
+        articles.push({
+          type: 'wiki',
+          source: '📖 Википедия (RU)',
+          title: hit.title,
+          url: `${HOSTS.wikiRu}/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`,
+          snippet: ssStripHtml(hit.snippet) + '...'
+        });
+      });
+    }
+
+    // Если в русской Википедии мало результатов, дополняем международными статьями
+    if (ruHits.length < 2 && enHits.length > 0) {
+      enHits.forEach((hit) => {
+        articles.push({
+          type: 'wiki',
+          source: '🌍 Wikipedia (EN)',
+          title: hit.title,
+          url: `${HOSTS.wikiEn}/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`,
+          snippet: ssStripHtml(hit.snippet) + '...'
+        });
+      });
+    }
+
+    return { summaryCard, articles };
+  }
+
+  async function fetchWiktionary(topic) {
+    const word = topic.split(/\s+/)[0].toLowerCase();
+    if (word.length < 3) return [];
+    const url = `${HOSTS.wiktRu}/w/api.php?action=query&list=search&format=json&origin=*&srlimit=3&srsearch=${encodeURIComponent(word)}`;
+    const data = await fetch(url).then((r) => r.json()).catch(() => ({}));
+    const hits = (data.query && data.query.search) || [];
+    return hits.map((h) => ({
+      type: 'dict',
+      source: '📚 Викисловарь (Значение слова)',
+      title: h.title,
+      url: `${HOSTS.wiktRu}/wiki/${encodeURIComponent(h.title.replace(/ /g, '_'))}`,
+      snippet: ssStripHtml(h.snippet) + '...'
+    }));
+  }
+
+  async function fetchFoodProducts(topic) {
+    const url = `${HOSTS.foodOrg}/cgi/search.pl?search_terms=${encodeURIComponent(topic)}&search_simple=1&action=process&json=1&page_size=5`;
+    const data = await fetch(url).then((r) => r.json()).catch(() => ({}));
+    const products = data.products || [];
+
+    return products
+      .filter((p) => p.product_name && p.product_name.trim().length > 1)
+      .map((p) => {
+        const n = p.nutriments || {};
+        const kcal = Math.round(Number(n['energy-kcal_100g']) || 0);
+        const prot = +(Number(n.proteins_100g) || 0).toFixed(1);
+        const fat = +(Number(n.fat_100g) || 0).toFixed(1);
+        const carb = +(Number(n.carbohydrates_100g) || 0).toFixed(1);
+
+        const kbjuText = kcal > 0
+          ? `На 100 г: ${kcal} ккал • Б: ${prot} г • Ж: ${fat} г • У: ${carb} г`
+          : 'Пищевая ценность в базе не заполнена';
+
+        return {
+          type: 'food',
+          source: '🥗 База продуктов OpenFoodFacts',
+          title: `${p.product_name.trim()}${p.brands ? ` (${p.brands.split(',')[0].trim()})` : ''}`,
+          url: p.url || `${HOSTS.foodOrg}/product/${p.code || ''}`,
+          snippet: kbjuText,
+          canImportFood: kcal > 0,
+          foodPayload: {
+            name: p.product_name.trim().slice(0, 48),
+            kcal,
+            protein: prot,
+            fat,
+            carb
+          }
+        };
+      });
+  }
+
+  async function fetchScientificPapers(topic) {
+    const url = `${HOSTS.openAlex}/works?search=${encodeURIComponent(topic)}&per-page=4`;
+    const data = await fetch(url).then((r) => r.json()).catch(() => ({}));
+    const works = data.results || [];
+    return works.map((w) => ({
+      type: 'science',
+      source: `🔬 Научная публикация (${w.publication_year || 'н/д'})`,
+      title: w.title || 'Научная статья',
+      url: w.doi || w.id,
+      snippet: `Цитирований: ${w.cited_by_count || 0} • Индекс OpenAlex`
+    }));
+  }
+
+  // ==================== 5. АВТОДОПОЛНЕНИЕ И ГОЛОСОВОЙ ВВОД ====================
+  let suggestDebounce = null;
+  $('ssInput').addEventListener('input', (e) => {
+    const rawVal = e.target.value;
+    $('ssClearInputBtn').style.display = rawVal.length ? 'inline-flex' : 'none';
+
+    clearTimeout(suggestDebounce);
+    const intent = parseUserIntent(rawVal);
+    if (intent.coreTopic.length < 2) return;
+
+    suggestDebounce = setTimeout(async () => {
+      try {
+        const sugUrl = `${HOSTS.wikiRu}/w/api.php?action=opensearch&limit=6&format=json&origin=*&search=${encodeURIComponent(intent.coreTopic)}`;
+        const json = await fetch(sugUrl).then((r) => r.json());
+        const list = Array.isArray(json[1]) ? json[1] : [];
+        $('ssDatalist').innerHTML = list.map((item) => `<option value="${ssEscape(item)}">`).join('');
+      } catch (err) {}
+    }, 240);
+  });
+
+  $('ssClearInputBtn').addEventListener('click', () => {
+    $('ssInput').value = '';
+    $('ssClearInputBtn').style.display = 'none';
+    $('ssInput').focus();
+  });
+
+  // Голосовой ввод через Web Speech API
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRec) {
+    const recognizer = new SpeechRec();
+    recognizer.lang = 'ru-RU';
+    recognizer.interimResults = false;
+
+    $('ssVoiceBtn').addEventListener('click', () => {
+      try {
+        $('ssVoiceBtn').classList.add('recording');
+        recognizer.start();
+        ssNotify('Говорите ваш запрос...');
+      } catch (err) {
+        $('ssVoiceBtn').classList.remove('recording');
+      }
+    });
+
+    recognizer.onresult = (event) => {
+      const spoken = event.results[0][0].transcript;
+      $('ssInput').value = spoken;
+      $('ssClearInputBtn').style.display = 'inline-flex';
+      runUltraSearch(spoken);
+    };
+
+    recognizer.onend = () => $('ssVoiceBtn').classList.remove('recording');
+    recognizer.onerror = () => {
+      $('ssVoiceBtn').classList.remove('recording');
+      ssNotify('Не удалось распознать речь');
+    };
+  } else {
+    $('ssVoiceBtn').style.display = 'none';
+  }
+  // ==================== 6. ОТРИСОВКА КАРТОЧКИ БЫСТРОГО ОТВЕТА ====================
+  function renderInstantCard(data) {
+    const slot = $('ssInstantSlot');
+    if (!data) {
+      slot.innerHTML = '';
+      return;
+    }
+
+    const thumbHtml = data.thumb
+      ? `<img class="ss-instant-thumb" src="${ssEscape(data.thumb)}" alt="">`
+      : '';
+
+    const linkHtml = data.linkUrl
+      ? `<a class="btn btn-soft btn-sm" href="${ssEscape(data.linkUrl)}" target="_blank" rel="noopener noreferrer">${ssEscape(data.linkLabel || 'Подробнее ↗')}</a>`
+      : '';
+
+    const relatedHtml = Array.isArray(data.related) && data.related.length
+      ? `<div class="ss-related-pills">
+           <span class="small-note" style="align-self:center;font-weight:700;">Похожие темы:</span>
+           ${data.related.map((topic) => `<button type="button" class="tag-pill" data-ss-rel="${ssEscape(topic)}">${ssEscape(topic)}</button>`).join('')}
+         </div>`
+      : '';
+
+    slot.innerHTML = `
+      <div class="card ss-instant-card">
+        <div class="ss-instant-header">
+          <span class="ss-instant-tag">${ssEscape(data.tag)}</span>
+        </div>
+        <div class="ss-instant-body">
+          ${thumbHtml}
+          <div style="flex:1;min-width:0;">
+            <h2 style="margin-bottom:4px;">${ssEscape(data.title)}</h2>
+            <p class="ss-instant-text">${ssEscape(data.text)}</p>
+            ${linkHtml}
+          </div>
+        </div>
+        ${relatedHtml}
+      </div>
+    `;
+
+    slot.querySelectorAll('[data-ss-rel]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('ssInput').value = btn.dataset.ssRel;
+        $('ssClearInputBtn').style.display = 'inline-flex';
+        runUltraSearch(btn.dataset.ssRel);
+      });
+    });
+  }
+
+  // ==================== 7. ОТРИСОВКА ЕДИНОЙ ВЫДАЧИ ====================
+  function renderResultsFeed() {
+    const listEl = $('ssResultsList');
+    const filtered = ssState.filter === 'all'
+      ? ssState.results
+      : ssState.results.filter((item) => item.type === ssState.filter);
+
+    if (!filtered.length) {
+      listEl.innerHTML = `
+        <p class="muted">
+          В этой вкладке результатов нет. Переключите фильтр выше или воспользуйтесь кнопками <strong>Яндекс</strong> и <strong>Google</strong> для поиска по всему вебу.
+        </p>
+      `;
+      return;
+    }
+
+    const visible = filtered.slice(0, ssState.visibleCount);
+
+    listEl.innerHTML = visible.map((item, idx) => {
+      let actionsHtml = '';
+
+      if (item.actionType === 'tab') {
+        actionsHtml = `
+          <div class="ss-result-actions">
+            <button type="button" class="btn btn-soft btn-sm" data-ss-tab="${ssEscape(item.actionValue)}">
+              ${ssEscape(item.actionLabel)}
+            </button>
+          </div>
+        `;
+      } else if (item.actionType === 'addBlender') {
+        actionsHtml = `
+          <div class="ss-result-actions">
+            <button type="button" class="btn btn-green btn-sm" data-ss-blender="${idx}">
+              ${ssEscape(item.actionLabel)}
+            </button>
+          </div>
+        `;
+      } else if (item.canImportFood) {
+        actionsHtml = `
+          <div class="ss-result-actions">
+            <button type="button" class="btn btn-soft btn-sm" data-ss-import="${idx}">
+              + Сохранить в конструктор КБЖУ
+            </button>
+          </div>
+        `;
+      }
+
+      const titleHtml = item.url
+        ? `<a class="ss-result-link" href="${ssEscape(item.url)}" target="_blank" rel="noopener noreferrer">${ssEscape(item.title)} ↗</a>`
+        : `<div class="ss-result-link" style="cursor:default;text-decoration:none;">${ssEscape(item.title)}</div>`;
+
+      return `
+        <article class="ss-result-card">
+          <div class="ss-result-top">
+            <span class="ss-result-source">${ssEscape(item.source)}</span>
+          </div>
+          ${titleHtml}
+          <p class="ss-result-snippet">${ssEscape(item.snippet)}</p>
+          ${actionsHtml}
+        </article>
+      `;
+    }).join('');
+
+    if (filtered.length > ssState.visibleCount) {
+      const moreCount = filtered.length - ssState.visibleCount;
+      listEl.insertAdjacentHTML(
+        'beforeend',
+        `<button type="button" class="btn btn-soft btn-full" id="ssLoadMoreBtn">Показать ещё (${moreCount})</button>`
+      );
+      $('ssLoadMoreBtn').addEventListener('click', () => {
+        ssState.visibleCount += 10;
+        renderResultsFeed();
+      });
+    }
+
+    // Обработчик перехода во вкладку приложения
+    listEl.querySelectorAll('[data-ss-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetTab = document.querySelector(`#mainNavTabs .tab-btn[data-tab="${btn.dataset.ssTab}"]`);
+        if (targetTab) targetTab.click();
+      });
+    });
+
+    // Обработчик добавления ингредиента прямо в стакан
+    listEl.querySelectorAll('[data-ss-blender]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = visible[Number(btn.dataset.ssBlender)];
+        if (!item || !item.ingredientObj) return;
+        if (typeof appState !== 'undefined' && typeof writeStorage === 'function' && typeof renderBlender === 'function') {
+          appState.blender.push(item.ingredientObj);
+          writeStorage('smoothielab_v3_blender', appState.blender);
+          renderBlender();
+          ssNotify(`Добавлено в стакан: ${item.ingredientObj.name}`);
+        } else {
+          ssNotify('Перейдите во вкладку «Конструктор», чтобы собрать смузи');
+        }
+      });
+    });
+
+    // Обработчик импорта продукта с КБЖУ из OpenFoodFacts
+    listEl.querySelectorAll('[data-ss-import]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = visible[Number(btn.dataset.ssImport)];
+        if (!item || !item.foodPayload) return;
+        if (typeof appState !== 'undefined' && typeof writeStorage === 'function' && typeof renderIngredients === 'function') {
+          const newIng = {
+            id: `custom_web_${Date.now()}`,
+            category: 'fruits',
+            baseName: item.foodPayload.name,
+            name: `${item.foodPayload.name} (из веб-поиска)`,
+            grams: 100,
+            kcal: item.foodPayload.kcal,
+            protein: item.foodPayload.protein,
+            fat: item.foodPayload.fat,
+            carb: item.foodPayload.carb,
+            custom: true
+          };
+          appState.customIngredients.unshift(newIng);
+          writeStorage('smoothielab_v3_custom_ingredients', appState.customIngredients);
+          renderIngredients();
+          btn.disabled = true;
+          btn.textContent = '✓ Сохранено в конструктор';
+          ssNotify(`Продукт «${item.foodPayload.name}» добавлен в конструктор`);
+        }
+      });
+    });
+  }
+
+  // ==================== 8. ИСТОРИЯ ЗАПРОСОВ И ВНЕШНИЕ ПОИСКОВИКИ ====================
+  function renderHistoryBox() {
+    const card = $('ssHistoryCard');
+    const box = $('ssHistoryChips');
+    if (!ssState.history.length) {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = 'block';
+    box.innerHTML = ssState.history.map((q) => (
+      `<button type="button" class="chip" data-ss-hist="${ssEscape(q)}">${ssEscape(q)}</button>`
+    )).join('');
+
+    box.querySelectorAll('[data-ss-hist]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('ssInput').value = btn.dataset.ssHist;
+        $('ssClearInputBtn').style.display = 'inline-flex';
+        runUltraSearch(btn.dataset.ssHist);
+      });
+    });
+  }
+
+  $('ssClearHistoryBtn').addEventListener('click', () => {
+    ssState.history = [];
+    ssWrite(SS_STORAGE.history, []);
+    renderHistoryBox();
+  });
+
+  function renderWebEnginesBar(query) {
+    const enc = encodeURIComponent(query);
+    const engines = [
+      { name: 'Яндекс ↗', url: `${HOSTS.yandex}/search/?text=${enc}` },
+      { name: 'Google ↗', url: `https://google.com{enc}` },
+      { name: 'YouTube ↗', url: `https://youtube.com{enc}` },
+      { name: 'Картинки ↗', url: `${HOSTS.yaImg}/images/search?text=${enc}` }
+    ];
+    $('ssEnginesCard').style.display = 'block';
+    $('ssEnginesGrid').innerHTML = engines.map((eng) => `
+      <a class="ss-engine-btn" href="${eng.url}" target="_blank" rel="noopener noreferrer">
+        <span>${eng.name}</span>
+        <span style="color:var(--accent);">→</span>
+      </a>
+    `).join('');
+  }
+
+  // ==================== 9. ГЛАВНЫЙ КОНТРОЛЛЕР ПОИСКА ====================
+  async function runUltraSearch(rawQuery) {
+    const clean = rawQuery.trim();
+    if (!clean) return;
+
+    ssState.lastQuery = clean;
+    ssState.visibleCount = 12;
+
+    ssState.history = [clean, ...ssState.history.filter((h) => h.toLowerCase() !== clean.toLowerCase())].slice(0, 12);
+    ssWrite(SS_STORAGE.history, ssState.history);
+    renderHistoryBox();
+    renderWebEnginesBar(clean);
+
+    const intent = parseUserIntent(clean);
+    $('ssResultsHeading').textContent = `Результаты: «${clean}»`;
+    $('ssResultsMeta').textContent = '⏳ Опрашиваем источники...';
+    $('ssResultsList').innerHTML = '<div class="ss-skeleton"></div><div class="ss-skeleton"></div>';
+
+    // 1. Мгновенные локальные инструменты (калькулятор / конвертер)
+    const toolAnswer = evaluateInstantTools(intent);
+    renderInstantCard(toolAnswer);
+
+    // 2. Поиск по внутренней базе приложения
+    const localMatches = searchLocalDatabase(intent);
+
+    // 3. Параллельный опрос веб-источников
+    const [wikiRes, dictRes, foodRes, sciRes] = await Promise.all([
+      fetchWikiWithSummary(intent.coreTopic),
+      fetchWiktionary(intent.coreTopic),
+      fetchFoodProducts(intent.coreTopic),
+      fetchScientificPapers(intent.coreTopic)
+    ]);
+
+    // Если калькулятор/конвертер не сработал, показываем энциклопедическую карточку
+    if (!toolAnswer && wikiRes.summaryCard) {
+      renderInstantCard(wikiRes.summaryCard);
+    }
+
+        ssState.results = [
+      ...localMatches,
+      ...wikiRes.articles,
+      ...dictRes,
+      ...foodRes,
+      ...sciRes
+    ];
+
+    ssState.filter = 'all';
+    const filterRow = $('ssFilterChips');
+    filterRow.style.display = ssState.results.length ? 'flex' : 'none';
+    filterRow.querySelectorAll('.chip').forEach((c) => {
+      c.classList.toggle('active-accent', c.dataset.ssFilter === 'all');
+    });
+
+    $('ssResultsMeta').textContent = ssState.results.length
+      ? `Найдено материалов: ${ssState.results.length}`
+      : 'Готово';
+
+    renderResultsFeed();
+  }
+
+  // ==================== 10. СОБЫТИЯ И ИНИЦИАЛИЗАЦИЯ ====================
+  $('ssForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    runUltraSearch($('ssInput').value);
+  });
+
+  section.querySelectorAll('[data-ss-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = btn.dataset.ssPreset;
+      $('ssInput').value = preset;
+      $('ssClearInputBtn').style.display = 'inline-flex';
+      runUltraSearch(preset);
+    });
+  });
+
+  $('ssFilterChips').querySelectorAll('.chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      ssState.filter = chip.dataset.ssFilter;
+      ssState.visibleCount = 12;
+      $('ssFilterChips').querySelectorAll('.chip').forEach((c) => {
+        c.classList.toggle('active-accent', c === chip);
+      });
+      renderResultsFeed();
+    });
+  });
+
+  renderHistoryBox();
+})();
+</script>
