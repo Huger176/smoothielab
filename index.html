@@ -145,7 +145,6 @@
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
-
     .nav-tabs::-webkit-scrollbar {
       display: none;
     }
@@ -291,7 +290,6 @@
       padding: 8px 13px;
       font-size: 13px;
     }
-
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -360,6 +358,7 @@
       color: #ffffff;
       border-color: transparent;
     }
+
     .custom-details {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -443,7 +442,6 @@
       align-items: center;
       justify-content: center;
     }
-
     .icon-btn-add {
       background: var(--accent);
       color: #ffffff;
@@ -484,6 +482,7 @@
       background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
       transition: height 0.25s ease;
     }
+
     .kbju-panel {
       background: var(--surface-soft);
       border-radius: var(--radius-md);
@@ -612,6 +611,7 @@
       overflow: hidden;
       margin: 10px 0 14px;
     }
+
     .progress-fill {
       height: 100%;
       width: 0%;
@@ -833,9 +833,9 @@
       <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
         <div>
           <div class="small-note">Сообщество и обратная связь в Telegram:</div>
-          <h3>Чат SmoothieLab — @cmyzi176</h3>
+          <h3>Чат SmoothieLab — @smyzi176</h3>
         </div>
-        <a class="btn btn-accent" href="https://t.me" target="_blank" rel="noopener noreferrer">✈️ Открыть @cmyzi176</a>
+        <a class="btn btn-accent" href="https://t.me/smyzi176" target="_blank" rel="noopener noreferrer">✈️ Открыть @smyzi176</a>
       </div>
     </section>
 
@@ -1007,6 +1007,7 @@
         <p class="muted" id="g2OrderText" style="margin:10px 0;">Нажмите «Играть», чтобы получить первый заказ.</p>
         <div class="chips-row" id="g2Buttons"></div>
       </div>
+
       <div class="card">
         <h2>3. Угадай калорийность смузи</h2>
         <p class="muted" style="margin-bottom:8px;">Текущий счёт: <strong id="g3Score">0</strong></p>
@@ -1128,6 +1129,7 @@
       const d = String(now.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
     }
+
     const BASE_PRODUCTS_LIST = [
       {
         category: 'base',
@@ -1957,7 +1959,6 @@
         carb: 10.6,
         grams: 120
       },
-
       {
         category: 'fruits',
         baseName: 'Абрикос',
@@ -2309,7 +2310,6 @@
         carb: 9.9,
         grams: 80
       },
-
       {
         category: 'fruits',
         baseName: 'Юдзу',
@@ -3641,7 +3641,8 @@
           'Добавьте нарезанный персик и семена льна.',
           'Взбивайте 50 секунд до густой однородной массы.'
         ]
-      },
+      }
+      ,
       {
         title: 'Облепиховый иммунитет',
         tag: 'tropics',
@@ -4351,6 +4352,7 @@
       quizStep: 0,
       quizScores: { detox: 0, energy: 0, protein: 0, berry: 0, tropics: 0 }
     };
+
     const byId = (id) => document.getElementById(id);
 
     function escapeHtml(value) {
@@ -4391,7 +4393,6 @@
     document.querySelectorAll('[data-goto]').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.goto));
     });
-
     if (readStorage(STORAGE_KEYS.theme, 'light') === 'dark') {
       document.body.classList.add('dark');
       byId('themeToggleBtn').textContent = '☀️';
@@ -4474,6 +4475,7 @@
         });
       });
     }
+
     function renderBlender() {
       const totals = appState.blender.reduce((acc, item) => ({
         kcal: acc.kcal + Number(item.kcal || 0),
@@ -4546,7 +4548,6 @@
         carb: +((Number(formData.get('carb')) || 0) * scale).toFixed(1),
         custom: true
       };
-
       appState.customIngredients.unshift(customItem);
       writeStorage(STORAGE_KEYS.customIngredients, appState.customIngredients);
       event.target.reset();
@@ -4601,6 +4602,7 @@
       switchTab('recipes');
       showToast(`Рецепт «${title}» добавлен в каталог`);
     });
+
     function renderRecipes() {
       const query = appState.recipeQuery.trim().toLowerCase();
       const filtered = getAllRecipes().filter((recipe) => {
@@ -4723,6 +4725,7 @@
         byId('favModal').classList.remove('open');
       }
     });
+
     function renderQuiz() {
       const box = byId('quizQuestionBox');
       const total = QUIZ_QUESTIONS_10.length;
@@ -4906,14 +4909,22 @@
     }
 
     let g1Spawn = null, g1Score = 0, g1Lives = 3, g1CupX = 50;
+    const g1FallTimers = new Set();
     const g1Stage = byId('g1Stage'), g1Cup = byId('g1Cup');
+    function stopG1() {
+      clearInterval(g1Spawn);
+      g1Spawn = null;
+      g1FallTimers.forEach((id) => clearInterval(id));
+      g1FallTimers.clear();
+      g1Stage.querySelectorAll('.falling-token').forEach((node) => node.remove());
+    }
     g1Stage.addEventListener('pointermove', (event) => {
       const rect = g1Stage.getBoundingClientRect();
       g1CupX = Math.max(8, Math.min(92, ((event.clientX - rect.left) / rect.width) * 100));
       g1Cup.style.left = `${g1CupX}%`;
     });
     byId('g1StartBtn').addEventListener('click', () => {
-      clearInterval(g1Spawn);
+      stopG1();
       g1Score = 0; g1Lives = 3;
       byId('g1Score').textContent = 0; byId('g1Lives').textContent = 3;
       byId('g1Hint').style.display = 'none'; g1Cup.style.display = 'block';
@@ -4930,16 +4941,19 @@
         const fall = setInterval(() => {
           posY += 5; token.style.top = `${posY}px`;
           if (posY >= 180 && Math.abs(posX - g1CupX) < 12) {
-            clearInterval(fall); token.remove();
+            clearInterval(fall); g1FallTimers.delete(fall); token.remove();
             if (isBad) g1Lives -= 1; else { g1Score += 10; updateRecord('catch', g1Score); }
             byId('g1Score').textContent = g1Score; byId('g1Lives').textContent = g1Lives;
             if (g1Lives <= 0) {
-              clearInterval(g1Spawn);
+              stopG1();
               byId('g1Hint').style.display = 'block';
               byId('g1Hint').textContent = `Игра завершена. Ваш результат: ${g1Score} очков.`;
             }
-          } else if (posY > 230) { clearInterval(fall); token.remove(); }
+          } else if (posY > 230) {
+            clearInterval(fall); g1FallTimers.delete(fall); token.remove();
+          }
         }, 30);
+        g1FallTimers.add(fall);
       }, 850);
     });
 
@@ -4991,7 +5005,7 @@
     }
 
     const memPairs = ['🍓', '🍌', '🥭', '🥝', '🍓', '🍌', '🥭', '🥝'];
-    let memDeck = [], memOpen = [], memDone = [], memMoves = 0;
+    let memDeck = [], memOpen = [], memDone = [], memMoves = 0, memLocked = false;
     function drawMemoryBoard() {
       byId('g4Moves').textContent = memMoves;
       const board = byId('g4Board');
@@ -4999,7 +5013,7 @@
       board.querySelectorAll('[data-mem-idx]').forEach((tile) => {
         tile.addEventListener('click', () => {
           const idx = Number(tile.dataset.memIdx);
-          if (memOpen.length === 2 || memOpen.includes(idx) || memDone.includes(idx)) return;
+          if (memLocked || memOpen.length === 2 || memOpen.includes(idx) || memDone.includes(idx)) return;
           memOpen.push(idx); drawMemoryBoard();
           if (memOpen.length === 2) {
             memMoves += 1;
@@ -5007,22 +5021,38 @@
             if (memDeck[a] === memDeck[b]) {
               memDone.push(a, b); memOpen = []; drawMemoryBoard();
               if (memDone.length === memDeck.length) updateRecord('memoryMoves', memMoves, true);
-            } else setTimeout(() => { memOpen = []; drawMemoryBoard(); }, 550);
+            } else {
+              memLocked = true;
+              setTimeout(() => { memOpen = []; memLocked = false; drawMemoryBoard(); }, 550);
+            }
           }
         });
       });
     }
-    const resetMemory = () => { memDeck = [...memPairs].sort(() => Math.random() - 0.5); memOpen = []; memDone = []; memMoves = 0; drawMemoryBoard(); };
+    const resetMemory = () => {
+      memDeck = [...memPairs].sort(() => Math.random() - 0.5);
+      memOpen = []; memDone = []; memMoves = 0; memLocked = false;
+      drawMemoryBoard();
+    };
     byId('g4ResetBtn').addEventListener('click', resetMemory);
 
     let g5Count = 0, g5Sec = 10, g5Timer = null;
-    byId('g5TapBtn').addEventListener('click', () => { g5Count += 1; byId('g5Count').textContent = g5Count; });
+    byId('g5TapBtn').addEventListener('click', () => {
+      if (!g5Timer) return;
+      g5Count += 1;
+      byId('g5Count').textContent = g5Count;
+    });
     byId('g5StartBtn').addEventListener('click', () => {
       clearInterval(g5Timer); g5Count = 0; g5Sec = 10;
       byId('g5Count').textContent = 0; byId('g5Time').textContent = 10; byId('g5TapBtn').disabled = false;
       g5Timer = setInterval(() => {
         g5Sec -= 1; byId('g5Time').textContent = g5Sec;
-        if (g5Sec <= 0) { clearInterval(g5Timer); byId('g5TapBtn').disabled = true; updateRecord('clicker', g5Count); showToast(`Готово! Нажатий за 10 сек: ${g5Count}`); }
+        if (g5Sec <= 0) {
+          clearInterval(g5Timer); g5Timer = null;
+          byId('g5TapBtn').disabled = true;
+          updateRecord('clicker', g5Count);
+          showToast(`Готово! Нажатий за 10 сек: ${g5Count}`);
+        }
       }, 1000);
     });
 
