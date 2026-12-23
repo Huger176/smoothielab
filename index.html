@@ -6147,3 +6147,429 @@
   renderHistoryBox();
 })();
 </script>
+<!-- ==================== SMOOTHIE-AI CODER ==================== -->
+<style>
+  .ai-hero {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #e11d48 100%);
+    color: #ffffff;
+    border: none;
+  }
+  .ai-cfg {
+    background: rgba(15, 23, 42, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 10px;
+    margin-top: 10px;
+    display: none;
+  }
+  .ai-cfg.open {
+    display: block;
+  }
+  .ai-cfg input {
+    width: 100%;
+    background: #ffffff;
+    color: #171a21;
+    border: none;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .ai-win {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 440px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .ai-m {
+    border-radius: 16px;
+    padding: 11px 13px;
+    font-size: 14px;
+    line-height: 1.48;
+    word-wrap: break-word;
+  }
+  .ai-u {
+    align-self: flex-end;
+    background: var(--accent);
+    color: #ffffff;
+    max-width: 85%;
+    border-bottom-right-radius: 4px;
+  }
+  .ai-b {
+    align-self: flex-start;
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+    width: 100%;
+    border-bottom-left-radius: 4px;
+  }
+  .ai-cbox {
+    margin-top: 8px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #334155;
+  }
+  .ai-chead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+  }
+  .ai-cbtn {
+    background: #334155;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 5px;
+  }
+  .ai-cbtn.run {
+    background: #059669;
+  }
+  .ai-pre {
+    padding: 10px;
+    overflow-x: auto;
+    font-family: monospace;
+    font-size: 12px;
+    margin: 0;
+    white-space: pre;
+  }
+  .ai-frame {
+    width: 100%;
+    min-height: 170px;
+    border: none;
+    border-top: 1px solid #334155;
+    background: #ffffff;
+    display: block;
+  }
+  .ai-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ai-ta {
+    flex: 1;
+    min-height: 42px;
+    max-height: 110px;
+    resize: vertical;
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 9px 11px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+</style>
+<script>
+(() => {
+  const nav = document.getElementById('mainNavTabs');
+  const app = document.querySelector('.app');
+  if (!nav || !app || document.getElementById('tab-aistudio')) return;
+
+  const KEY = 'sm_ai_cfg_v3';
+  const DEFAULT_URL = 'https://' + 'openrouter.ai/api/v1/chat/completions';
+  let cfg = { url: DEFAULT_URL, key: '', model: 'qwen/qwen-2.5-coder-32b-instruct:free' };
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.url && s.url.includes('/chat/completions')) cfg = { ...cfg, ...s };
+  } catch (e) {}
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'tab-btn';
+  btn.dataset.tab = 'aistudio';
+  btn.textContent = 'ИИ-Кодер 🤖';
+  nav.appendChild(btn);
+
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#mainNavTabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.section').forEach((s) => s.classList.toggle('active', s.id === 'tab-aistudio'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const sec = document.createElement('section');
+  sec.id = 'tab-aistudio';
+  sec.className = 'section';
+  sec.innerHTML = `
+    <div class="card ai-hero">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:11px;font-weight:800;background:rgba(255,255,255,.2);padding:3px 9px;border-radius:999px;" id="aiBadge">🟢 Локальный ИИ + Песочница</span>
+        <button type="button" class="pill-btn" id="aiCfgBtn" style="background:rgba(255,255,255,.2);color:#fff;border:none;">⚙️ API-ключ</button>
+      </div>
+      <h1>SmoothieAI Coder 🤖</h1>
+      <p>Пишет рабочий код с живым запуском в песочнице и собирает рецепты смузи с КБЖУ.</p>
+      <div class="ai-cfg" id="aiCfgBox">
+        <input id="aiUrl" type="text" placeholder="API URL" value="${cfg.url}">
+        <input id="aiMod" type="text" placeholder="Модель" value="${cfg.model}">
+        <input id="aiKey" type="password" placeholder="Вставьте API-ключ (необязательно)" value="${cfg.key}">
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button type="button" class="btn btn-white btn-sm" id="aiSave">Сохранить</button>
+          <button type="button" class="btn btn-soft btn-sm" id="aiDrop">Локальный режим</button>
+        </div>
+      </div>
+      <div class="chips-row" style="margin-bottom:0;">
+        <button type="button" class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.28);" data-ap="Напиши таймер для блендера">⏱️ Код: Таймер</button>
+        <button type="button" class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.28);" data-ap="Напиши калькулятор ИМТ и воды">🧮 Код: Калькулятор</button>
+        <button type="button" class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.28);" data-ap="Напиши поисковик на Python">🐍 Код: Python</button>
+        <button type="button" class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.28);" data-ap="Придумай смузи до 200 ккал без банана">🥤 Придумай смузи</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2>Чат с ИИ</h2>
+        <button type="button" class="pill-btn" id="aiClr">Очистить</button>
+      </div>
+      <div class="ai-win" id="aiWin"></div>
+      <form id="aiForm" class="ai-bar">
+        <textarea id="aiIn" class="ai-ta" rows="1" placeholder="Опишите код или рецепт смузи..." required></textarea>
+        <button type="submit" class="btn btn-accent">Отправить</button>
+      </form>
+    </div>
+  `;
+  app.appendChild(sec);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function syncBadge() {
+    $('aiBadge').textContent = cfg.key ? '🟣 Внешняя LLM подключена' : '🟢 Локальный ИИ + Песочница';
+  }
+  syncBadge();
+
+  $('aiCfgBtn').addEventListener('click', () => $('aiCfgBox').classList.toggle('open'));
+  $('aiSave').addEventListener('click', () => {
+    cfg.url = $('aiUrl').value.trim() || DEFAULT_URL;
+    cfg.model = $('aiMod').value.trim() || 'qwen/qwen-2.5-coder-32b-instruct:free';
+    cfg.key = $('aiKey').value.trim();
+    localStorage.setItem(KEY, JSON.stringify(cfg));
+    syncBadge();
+    $('aiCfgBox').classList.remove('open');
+    addBot('Настройки API сохранены!');
+  });
+  $('aiDrop').addEventListener('click', () => {
+    cfg.key = '';
+    $('aiKey').value = '';
+    localStorage.setItem(KEY, JSON.stringify(cfg));
+    syncBadge();
+    $('aiCfgBox').classList.remove('open');
+    addBot('Включён локальный ИИ-движок.');
+  });
+
+  function buildCode(q) {
+    const l = q.toLowerCase();
+    if (/таймер|блендер|секунд/.test(l)) {
+      const html = [
+        '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>',
+        'body{font-family:sans-serif;text-align:center;padding:16px;background:#f8fafc;margin:0}',
+        '.t{font-size:42px;font-weight:800;color:#e11d48;margin:8px 0}',
+        'button{border:none;border-radius:99px;padding:8px 16px;font-weight:700;background:#e11d48;color:#fff;cursor:pointer}',
+        '</style></head><body><div>🥤 Таймер блендера</div><div class="t" id="t">45 сек</div>',
+        '<button onclick="go()">Старт / Пауза</button><' + 'script>',
+        'let s=45,iv=null;function go(){if(iv){clearInterval(iv);iv=null;return}if(s<=0)s=45;',
+        'iv=setInterval(()=>{s--;document.getElementById("t").textContent=s+" сек";if(s<=0){clearInterval(iv);iv=null}},1000)}',
+        '</' + 'script></body></html>'
+      ].join('\n');
+      return { text: 'Готовый интерактивный таймер для блендера:', lang: 'html', run: true, code: html };
+    }
+    if (/имт|калькулятор|вод/.test(l)) {
+      const bmiHtml = [
+        '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>',
+        'body{font-family:sans-serif;padding:14px;background:#f8fafc;margin:0}',
+        '.row{display:flex;gap:6px;margin:8px 0}input{flex:1;padding:8px;border:1px solid #cbd5e1;border-radius:8px}',
+        'button{width:100%;background:#059669;color:#fff;border:none;border-radius:99px;padding:9px;font-weight:700;cursor:pointer}',
+        '</style></head><body><strong>⚖️ Калькулятор ИМТ и нормы воды</strong>',
+        '<div class="row"><input id="w" type="number" value="68" placeholder="Вес кг"><input id="h" type="number" value="172" placeholder="Рост см"></div>',
+        '<button onclick="c()">Рассчитать</button><div id="r" style="margin-top:8px;font-weight:700;color:#065f46"></div><' + 'script>',
+        'function c(){const w=+document.getElementById("w").value,h=+document.getElementById("h").value/100;if(!w||!h)return;',
+        'document.getElementById("r").textContent="ИМТ: "+(w/(h*h)).toFixed(1)+" | Вода: "+Math.round(w*30)+" мл/день"}',
+        '</' + 'script></body></html>'
+      ].join('\n');
+      return { text: 'Готовый калькулятор ИМТ и дневной нормы воды:', lang: 'html', run: true, code: bmiHtml };
+    }
+    if (/python|питон|поиск/.test(l)) {
+      const py = [
+        'def search_docs(query: str, docs: list[str]) -> list[str]:',
+        '    words = query.lower().split()',
+        '    return [d for d in docs if all(w in d.lower() for w in words)]',
+        '',
+        'recipes = ["Ягодный смузи с чиа", "Зелёный детокс со шпинатом", "Банановый шейк"]',
+        'print(search_docs("смузи чиа", recipes))'
+      ].join('\n');
+      return { text: 'Компактный поисковый фильтр на Python:', lang: 'python', run: false, code: py };
+    }
+    const gen = [
+      '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>',
+      'body{font-family:sans-serif;padding:14px;background:#f8fafc;margin:0}',
+      '.row{display:flex;gap:6px}input{flex:1;padding:8px;border:1px solid #cbd5e1;border-radius:8px}',
+      'button{background:#4f46e5;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}',
+      'li{margin-top:6px;background:#fff;padding:7px 10px;border-radius:8px;border:1px solid #e2e8f0}',
+      '</style></head><body><strong>⚡ ' + esc(q.slice(0, 32)) + '</strong>',
+      '<div class="row" style="margin-top:8px"><input id="i" placeholder="Текст..."><button onclick="add()">OK</button></div>',
+      '<ul id="u" style="padding:0;list-style:none"></ul><' + 'script>',
+      'function add(){const v=document.getElementById("i").value.trim();if(!v)return;',
+      'document.getElementById("u").insertAdjacentHTML("afterbegin","<li>"+v+"</li>");document.getElementById("i").value=""}',
+      '</' + 'script></body></html>'
+    ].join('\n');
+    return { text: 'Собрал рабочий HTML/JS-виджет под ваш запрос:', lang: 'html', run: true, code: gen };
+  }
+
+  function buildSmoothie(q) {
+    const pool = typeof CATALOG_1000 !== 'undefined' ? CATALOG_1000 : [];
+    if (!pool.length) return { text: 'База ингредиентов загружается, попробуйте через секунду.' };
+    const noBanana = /без банан/i.test(q);
+    const pick = (cat, fn) => {
+      const list = pool.filter((x) => x.category === cat && (!fn || fn(x)));
+      return list.length ? list[Math.floor(Math.random() * list.length)] : null;
+    };
+    const items = [
+      pick('base', (x) => x.kcal <= 75),
+      pick('fruits', (x) => (!noBanana || !/банан/i.test(x.name)) && x.kcal <= 105),
+      pick('greens'),
+      pick('superfoods')
+    ].filter(Boolean);
+    const kcal = Math.round(items.reduce((a, x) => a + x.kcal, 0));
+    const lines = items.map((x) => `• ${x.name} (${x.grams} г, ${x.kcal} ккал)`).join('\n');
+    return { text: `Собрал рецепт смузи (~${kcal} ккал):\n${lines}`, bundle: items };
+  }
+  function addUser(t) {
+    const d = document.createElement('div');
+    d.className = 'ai-m ai-u';
+    d.textContent = t;
+    $('aiWin').appendChild(d);
+    $('aiWin').scrollTop = $('aiWin').scrollHeight;
+  }
+
+  function addBot(payload) {
+    const d = typeof payload === 'string' ? { text: payload } : payload;
+    const box = document.createElement('div');
+    box.className = 'ai-m ai-b';
+
+    const codeHtml = d.code ? `
+      <div class="ai-cbox">
+        <div class="ai-chead">
+          <span>${esc((d.lang || 'code').toUpperCase())}</span>
+          <div>
+            ${d.run ? '<button type="button" class="ai-cbtn run" data-run="1">▶ Запустить</button>' : ''}
+            <button type="button" class="ai-cbtn" data-cp="1">📋 Копировать</button>
+          </div>
+        </div>
+        <pre class="ai-pre">${esc(d.code)}</pre>
+        <div class="ai-slot"></div>
+      </div>` : '';
+
+    const cupBtn = d.bundle
+      ? '<button type="button" class="btn btn-green btn-sm" style="margin-top:8px;" data-cup="1">🥤 Загрузить в стакан</button>'
+      : '';
+
+    box.innerHTML = `<div>${esc(d.text).replace(/\n/g, '<br>')}</div>${cupBtn}${codeHtml}`;
+    $('aiWin').appendChild(box);
+    $('aiWin').scrollTop = $('aiWin').scrollHeight;
+
+    const cp = box.querySelector('[data-cp]');
+    if (cp) cp.addEventListener('click', () => {
+      navigator.clipboard.writeText(d.code);
+      cp.textContent = '✓ Готово';
+      setTimeout(() => { cp.textContent = '📋 Копировать'; }, 1500);
+    });
+
+    const rn = box.querySelector('[data-run]');
+    if (rn) rn.addEventListener('click', () => {
+      const sl = box.querySelector('.ai-slot');
+      if (sl.innerHTML) {
+        sl.innerHTML = '';
+        rn.textContent = '▶ Запустить';
+        return;
+      }
+      const fr = document.createElement('iframe');
+      fr.className = 'ai-frame';
+      fr.setAttribute('sandbox', 'allow-scripts');
+      fr.srcdoc = d.code;
+      sl.appendChild(fr);
+      rn.textContent = '⏹ Закрыть';
+    });
+
+    const cb = box.querySelector('[data-cup]');
+    if (cb) cb.addEventListener('click', () => {
+      if (typeof appState !== 'undefined' && typeof writeStorage === 'function' && typeof renderBlender === 'function') {
+        appState.blender = [...d.bundle];
+        writeStorage('smoothielab_v3_blender', appState.blender);
+        renderBlender();
+        cb.disabled = true;
+        cb.textContent = '✓ В стакане';
+      }
+    });
+  }
+
+  async function onSend(raw) {
+    const q = raw.trim();
+    if (!q) return;
+    addUser(q);
+    $('aiIn').value = '';
+
+    if (cfg.key) {
+      try {
+        const res = await fetch(cfg.url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + cfg.key
+          },
+          body: JSON.stringify({
+            model: cfg.model,
+            messages: [
+              { role: 'system', content: 'Ты ИИ-разработчик и нутрициолог SmoothieLab PRO. Отвечай кратко на русском.' },
+              { role: 'user', content: q }
+            ]
+          })
+        });
+        const j = await res.json();
+        const txt = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || 'Нет ответа от модели.';
+        addBot(txt);
+        return;
+      } catch (e) {
+        addBot('Ошибка API, переключаюсь на локальный режим...');
+      }
+    }
+
+    const isCode = /код|напиши|сделай|создай|таймер|калькулятор|python|html|js|виджет/i.test(q)
+      && !/смузи|рецепт/i.test(q);
+    addBot(isCode ? buildCode(q) : buildSmoothie(q));
+  }
+
+  $('aiForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    onSend($('aiIn').value);
+  });
+
+  $('aiIn').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      onSend($('aiIn').value);
+    }
+  });
+
+  sec.querySelectorAll('[data-ap]').forEach((b) => {
+    b.addEventListener('click', () => onSend(b.dataset.ap));
+  });
+
+  $('aiClr').addEventListener('click', () => {
+    $('aiWin').innerHTML = '';
+    addBot('Чат очищен! Напишите, какой код сгенерировать или какой смузи собрать.');
+  });
+
+  addBot('Привет! Я SmoothieAI Coder 🤖 Напишу рабочий код с запуском в песочнице или соберу новый рецепт смузи.');
+})();
+</script>
+<!-- ==================== END SMOOTHIE-AI CODER ==================== -->
