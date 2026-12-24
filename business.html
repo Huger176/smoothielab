@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmoothieLab PRO — Коммерческое отделение и B2B</title>
+  <script>
+    try {
+      if (JSON.parse(localStorage.getItem('smoothielab_v3_theme')) === 'dark') {
+        document.documentElement.classList.add('dark-init');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f3f8;
+      --text: #171a21;
+      --muted: #616977;
+      --border: #e2e6ef;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e6;
+      --green: #059669;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    html.dark-init body,
+    body.dark {
+      --bg: #0e1016;
+      --surface: #171a23;
+      --surface-soft: #212634;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2c3244;
+      --accent: #fb7185;
+      --accent-soft: rgba(251, 113, 133, 0.16);
+      --green: #10b981;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .app { max-width: 600px; margin: 0 auto; padding: 12px; }
+
+    .topbar {
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 16px; }
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .actions { display: flex; align-items: center; gap: 8px; }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #be123c 100%);
+      color: #fff;
+      border: none;
+    }
+
+    .hero h1 { font-size: 24px; line-height: 1.24; margin-bottom: 8px; }
+    .hero p { font-size: 14px; opacity: 0.94; }
+
+    h2 { font-size: 19px; margin-bottom: 8px; }
+    h3 { font-size: 15px; margin-bottom: 4px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .note { color: var(--muted); font-size: 12px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .full { grid-column: 1 / -1; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .kpi {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .kpi strong { display: block; font-size: 15px; }
+    .kpi span { font-size: 11px; color: var(--muted); }
+
+    .offer {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .price { font-weight: 800; color: var(--accent); white-space: nowrap; font-size: 14px; }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 100%;
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">🥤 SmoothieLab <span class="badge">B2B</span></div>
+      <div class="actions">
+        <button type="button" class="pill" id="bizThemeBtn" aria-label="Сменить тему">🌙</button>
+        <a class="pill" href="./index.html">← На главную</a>
+      </div>
+    </header>
+
+    <section class="card hero">
+      <h1>Коммерческое отделение SmoothieLab</h1>
+      <p>Поставки смузи-наборов, выездной витаминный бар для мероприятий, корпоративные подписки для офисов и фитнес-клубов.</p>
+    </section>
+
+    <section class="card">
+      <h2>Форматы сотрудничества</h2>
+      <div class="offer">
+        <div>
+          <h3>Офисная подписка</h3>
+          <p class="note">Свежие бутылочки 350 мл по графику 2–5 раз в неделю</p>
+        </div>
+        <span class="price">от 190 ₽ / шт</span>
+      </div>
+      <div class="offer">
+        <div>
+          <h3>Фитнес-бар и студии</h3>
+          <p class="note">Протеиновые и изотонические линейки с готовым КБЖУ</p>
+        </div>
+        <span class="price">от 210 ₽ / шт</span>
+      </div>
+      <div class="offer">
+        <div>
+          <h3>Выездной смузи-бар</h3>
+          <p class="note">Блендеры, бармен, расходники и 5 вкусов на ивент</p>
+        </div>
+        <span class="price">от 18 000 ₽</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Калькулятор партии и маржи</h2>
+      <p class="muted">Посчитайте бюджет закупки или прибыль точки продаж и перенесите объём в общий список покупок основного сайта.</p>
+      <div class="grid-2">
+        <label class="note">Линейка напитков
+          <select id="bizLine" class="select">
+            <option value="115">Детокс и зелень (себест. 115 ₽)</option>
+            <option value="130" selected>Ягодная классика (себест. 130 ₽)</option>
+            <option value="165">Протеин PRO (себест. 165 ₽)</option>
+            <option value="150">Тропический микс (себест. 150 ₽)</option>
+          </select>
+        </label>
+        <label class="note">Порций в заказе (350 мл)
+          <input id="bizQty" class="input" type="number" min="10" max="5000" step="10" value="60">
+        </label>
+        <label class="note full">Цена продажи одной порции, ₽
+          <input id="bizSell" class="input" type="number" min="100" max="1500" step="10" value="290">
+        </label>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><strong id="kpiCost">0 ₽</strong><span>Закупка / себест.</span></div>
+        <div class="kpi"><strong id="kpiRev">0 ₽</strong><span>Выручка</span></div>
+        <div class="kpi"><strong id="kpiProfit">0 ₽</strong><span>Прибыль</span></div>
+      </div>
+      <p class="note" id="kpiWeight" style="margin-bottom:10px;"></p>
+
+      <button type="button" class="btn btn-green" id="bizPushShopBtn">
+        Перенести партию в «Список покупок» на главной
+      </button>
+    </section>
+
+    <section class="card">
+      <h2>Оставить коммерческую заявку</h2>
+      <form id="bizLeadForm" class="grid-2">
+        <input class="input" name="company" placeholder="Компания или имя" required>
+        <input class="input" name="contact" placeholder="Телефон или @telegram" required>
+        <textarea class="textarea full" name="comment" rows="2" placeholder="Город, формат и желаемый объём"></textarea>
+        <button type="submit" class="btn btn-accent full">Сохранить заявку</button>
+      </form>
+      <a class="btn btn-soft" href="https://t.me/smyzi176" target="_blank" rel="noopener noreferrer">
+        Написать напрямую в @smyzi176 ↗
+      </a>
+      <div id="bizLeadsBox" style="margin-top:12px;"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="bizToast" role="status" aria-live="polite"></div>
+
+  <script>
+    const THEME_KEY = 'smoothielab_v3_theme';
+    const SHOP_KEY = 'smoothielab_v3_shop';
+    const LEADS_KEY = 'smoothielab_v3_b2b_leads';
+
+    const readJson = (key, fallback) => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    };
+
+    const writeJson = (key, value) => {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    };
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+
+    const toastEl = document.getElementById('bizToast');
+    let toastTimer = null;
+    function notify(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    const themeBtn = document.getElementById('bizThemeBtn');
+    if (readJson(THEME_KEY, 'light') === 'dark') {
+      document.body.classList.add('dark');
+      themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', () => {
+      const dark = document.body.classList.toggle('dark');
+      document.documentElement.classList.toggle('dark-init', dark);
+      themeBtn.textContent = dark ? '☀️' : '🌙';
+      writeJson(THEME_KEY, dark ? 'dark' : 'light');
+    });
+
+    const fmt = (n) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
+    const lineEl = document.getElementById('bizLine');
+    const qtyEl = document.getElementById('bizQty');
+    const sellEl = document.getElementById('bizSell');
+
+    function calcDeal() {
+      const unitCost = Number(lineEl.value) || 0;
+      const qty = Math.max(1, Number(qtyEl.value) || 1);
+      const sell = Math.max(0, Number(sellEl.value) || 0);
+      const totalCost = unitCost * qty;
+      const totalRev = sell * qty;
+      const profit = totalRev - totalCost;
+      const margin = totalRev > 0 ? Math.round((profit / totalRev) * 100) : 0;
+
+      document.getElementById('kpiCost').textContent = fmt(totalCost);
+      document.getElementById('kpiRev').textContent = fmt(totalRev);
+      document.getElementById('kpiProfit').textContent = `${fmt(profit)} (${margin}%)`;
+      document.getElementById('kpiWeight').textContent =
+        `Общий объём сырья: ${((qty * 350) / 1000).toFixed(1)} кг (${qty} порций по 350 мл).`;
+    }
+
+    [lineEl, qtyEl, sellEl].forEach((el) => el.addEventListener('input', calcDeal));
+    calcDeal();
+
+    document.getElementById('bizPushShopBtn').addEventListener('click', () => {
+      const label = lineEl.options[lineEl.selectedIndex].text.split(' (')[0];
+      const qty = Math.max(1, Number(qtyEl.value) || 1);
+      const kg = ((qty * 350) / 1000).toFixed(1);
+      const shop = readJson(SHOP_KEY, []);
+      shop.unshift({ text: `B2B-партия: ${label} — ${qty} шт (${kg} кг)`, done: false });
+      writeJson(SHOP_KEY, shop);
+      notify('Партия добавлена в общий список покупок');
+    });
+
+    function renderLeads() {
+      const leads = readJson(LEADS_KEY, []);
+      const box = document.getElementById('bizLeadsBox');
+      if (!leads.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = '<p class="note" style="margin-bottom:6px;">Сохранённые заявки:</p>' +
+        leads.slice(0, 5).map((item) => `
+          <div class="offer">
+            <div>
+              <h3>${esc(item.company)}</h3>
+              <p class="note">${esc(item.contact)}${item.comment ? ' • ' + esc(item.comment) : ''}</p>
+            </div>
+            <span class="note">${esc(item.date)}</span>
+          </div>
+        `).join('');
+    }
+
+    document.getElementById('bizLeadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const leads = readJson(LEADS_KEY, []);
+      leads.unshift({
+        company: String(fd.get('company') || '').trim(),
+        contact: String(fd.get('contact') || '').trim(),
+        comment: String(fd.get('comment') || '').trim(),
+        date: new Date().toLocaleDateString('ru-RU')
+      });
+      writeJson(LEADS_KEY, leads);
+      e.target.reset();
+      renderLeads();
+      notify('Заявка сохранена в браузере');
+    });
+
+    renderLeads();
+  </script>
+</body>
+</html>
