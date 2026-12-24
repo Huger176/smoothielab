@@ -5647,8 +5647,8 @@
     foodOrg: NET_PROTO + 'world.openfoodfacts.org',
     openAlex: NET_PROTO + 'api.openalex.org',
     yandex: NET_PROTO + 'ya.ru',
-    google: NET_PROTO + 'https://google.com',
-    youtube: NET_PROTO + 'https://youtube.com',
+        google: NET_PROTO + 'www.' + 'google.com',
+    youtube: NET_PROTO + 'www.' + 'youtube.com',
     yaImg: NET_PROTO + 'yandex.ru'
   };
 
@@ -6045,8 +6045,9 @@
     const enc = encodeURIComponent(query);
     const engines = [
       { name: 'Яндекс ↗', url: `${HOSTS.yandex}/search/?text=${enc}` },
-      { name: 'Google ↗', url: `https://google.com{enc}` },
-      { name: 'YouTube ↗', url: `https://youtube.com{enc}` },
+         { name: 'Google ↗', url: HOSTS.google + '/search?q=' + enc },
+    { name: 'YouTube ↗', url: HOSTS.youtube + '/results?search_query=' + enc },
+
       { name: 'Картинки ↗', url: `${HOSTS.yaImg}/images/search?text=${enc}` }
     ];
     $('ssEnginesCard').style.display = 'block';
