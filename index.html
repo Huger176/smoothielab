@@ -6613,3 +6613,157 @@ const $l = (id) => document.getElementById(id);
 })();
 </script>
 <!-- ==================== END REAL LLM ASSISTANT ==================== -->
+<!-- ==================== PYTHON OPTIMIZER MODULE ==================== -->
+<script>
+(() => {
+  const nav = document.getElementById('mainNavTabs');
+  const app = document.querySelector('.app');
+  if (!nav || !app || document.getElementById('tab-pyopt')) return;
+
+  const navBtn = document.createElement('button');
+  navBtn.type = 'button';
+  navBtn.className = 'tab-btn';
+  navBtn.dataset.tab = 'pyopt';
+  navBtn.textContent = 'Python-подбор 🐍';
+  nav.appendChild(navBtn);
+
+  navBtn.addEventListener('click', () => {
+    document.querySelectorAll('#mainNavTabs .tab-btn').forEach((b) => {
+      b.classList.toggle('active', b === navBtn);
+    });
+    document.querySelectorAll('.section').forEach((sec) => {
+      sec.classList.toggle('active', sec.id === 'tab-pyopt');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const section = document.createElement('section');
+  section.id = 'tab-pyopt';
+  section.className = 'section';
+  section.innerHTML = `
+    <div class="card">
+      <h2>🐍 Подбор граммовок на Python (optimizer.py)</h2>
+      <p class="muted" style="margin-bottom:12px;">
+        Задай целевые калории, белок и исключения — внешний скрипт <code>optimizer.py</code> переберёт базу продуктов и посчитает точные граммовки.
+      </p>
+      <div class="form-grid">
+        <label class="small-note">Цель по ккал
+          <input id="pyTargetKcal" class="input" type="number" min="80" max="900" value="280">
+        </label>
+        <label class="small-note">Цель по белку, г
+          <input id="pyTargetProt" class="input" type="number" min="2" max="60" value="22">
+        </label>
+        <label class="small-note grid-full">Исключить слова через запятую (аллергены / вкусы)
+          <input id="pyExclude" class="input" type="text" placeholder="Например: орех, соевое, сельдерей">
+        </label>
+        <button type="button" id="pyRunBtn" class="btn btn-green grid-full">
+          Рассчитать состав через optimizer.py
+        </button>
+      </div>
+      <p class="small-note" id="pyStatus" style="margin-top:10px;"></p>
+    </div>
+    <div id="pyResultBox"></div>
+  `;
+  app.appendChild(section);
+
+  const $p = (id) => document.getElementById(id);
+  let pyEngine = null;
+  let pyCodeCache = null;
+
+  function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      if (window.loadPyodide) return resolve();
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error('Не удалось загрузить Pyodide с CDN'));
+      document.head.appendChild(s);
+    });
+  }
+
+  $p('pyRunBtn').addEventListener('click', async () => {
+    const btn = $p('pyRunBtn');
+    const status = $p('pyStatus');
+    const box = $p('pyResultBox');
+    btn.disabled = true;
+
+    try {
+      if (!pyEngine) {
+        status.textContent = 'Загружаю движок Python (Pyodide)... при первом запуске это занимает несколько секунд.';
+        const cdnBase = 'https://' + 'cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+        await loadScriptOnce(cdnBase + 'pyodide.js');
+        pyEngine = await window.loadPyodide({ indexURL: cdnBase });
+      }
+
+      if (!pyCodeCache) {
+        status.textContent = 'Читаю внешний файл ./optimizer.py...';
+        const resp = await fetch('./optimizer.py');
+        if (!resp.ok) {
+          throw new Error('Файл optimizer.py не найден рядом с index.html');
+        }
+        pyCodeCache = await resp.text();
+        await pyEngine.runPythonAsync(pyCodeCache);
+      }
+
+      const pool = (typeof getAllIngredients === 'function')
+        ? getAllIngredients()
+        : (typeof CATALOG_1000 !== 'undefined' ? CATALOG_1000 : []);
+
+      pyEngine.globals.set('items_json', JSON.stringify(pool));
+      pyEngine.globals.set('t_kcal', Number($p('pyTargetKcal').value) || 280);
+      pyEngine.globals.set('t_prot', Number($p('pyTargetProt').value) || 22);
+      pyEngine.globals.set('excl_str', $p('pyExclude').value || '');
+
+      const rawOut = await pyEngine.runPythonAsync(
+        'optimize_smoothie(items_json, t_kcal, t_prot, 450, excl_str)'
+      );
+      const data = JSON.parse(rawOut);
+
+      if (data.error) {
+        status.textContent = data.error;
+        box.innerHTML = '';
+        return;
+      }
+
+      const t = data.totals;
+      status.textContent = 'Готово: состав рассчитан в Python.';
+      box.innerHTML = `
+        <div class="card">
+          <h3>Итог: ${t.kcal} ккал • ${t.grams} г</h3>
+          <p class="muted" style="margin-bottom:10px;">
+            Белки: ${t.protein} г • Жиры: ${t.fat} г • Углеводы: ${t.carb} г
+          </p>
+          <div class="list-stack" style="margin-bottom:12px;">
+            ${data.items.map((item) => `
+              <div class="item-row">
+                <div>
+                  <div class="item-title">${item.baseName}</div>
+                  <div class="item-meta">${item.grams} г • ${item.kcal} ккал (Б: ${item.protein}, Ж: ${item.fat}, У: ${item.carb})</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <button type="button" id="pyApplyBlenderBtn" class="btn btn-accent btn-full">
+            Перенести в стакан конструктора
+          </button>
+        </div>
+      `;
+
+      $p('pyApplyBlenderBtn').addEventListener('click', () => {
+        if (typeof appState !== 'undefined' && typeof writeStorage === 'function' && typeof renderBlender === 'function') {
+          appState.blender = data.items;
+          writeStorage('smoothielab_v3_blender', appState.blender);
+          renderBlender();
+          if (typeof switchTab === 'function') switchTab('calc');
+          if (typeof showToast === 'function') showToast('Python-состав перенесён в стакан');
+        }
+      });
+    } catch (err) {
+      status.textContent = 'Ошибка: ' + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+<!-- ==================== END PYTHON OPTIMIZER MODULE ==================== -->
