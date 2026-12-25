@@ -7210,3 +7210,280 @@ const $l = (id) => document.getElementById(id);
 })();
 </script>
 <!-- ==================== END LAYER BLENDER TIMER MODULE ==================== -->
+<!-- ==================== GLSL GPU SHADER MODULE ==================== -->
+<script>
+(() => {
+  const nav = document.getElementById('mainNavTabs');
+  const app = document.querySelector('.app');
+  if (!nav || !app || document.getElementById('tab-glsl')) return;
+
+  const MAX_LAYERS = 10;
+
+  const navBtn = document.createElement('button');
+  navBtn.type = 'button';
+  navBtn.className = 'tab-btn';
+  navBtn.dataset.tab = 'glsl';
+  navBtn.textContent = 'Шейдер GPU ✨';
+  nav.appendChild(navBtn);
+
+  const section = document.createElement('section');
+  section.id = 'tab-glsl';
+  section.className = 'section';
+  section.innerHTML = `
+    <div class="card">
+      <h2>✨ Живой смузи на видеокарте (GLSL, до 10 слоёв)</h2>
+      <p class="muted" id="glslInfo" style="margin-bottom:10px;">
+        Каждый пиксель рассчитывается параллельно на GPU: до 10 ингредиентов из «Конструктора» смешиваются с учётом граммовки.
+      </p>
+      <canvas id="glslCanvas" width="560" height="320" style="width:100%;height:auto;border-radius:18px;display:block;border:1px solid var(--border);margin-bottom:12px;"></canvas>
+      <label class="small-note" style="display:block;margin-bottom:10px;">
+        Степень взбивания (смешивание слоёв): <strong id="glslMixVal">45%</strong>
+        <input id="glslMixRange" type="range" min="0" max="100" value="45" style="width:100%;margin-top:6px;">
+      </label>
+      <button type="button" class="btn btn-accent btn-full" id="glslPulseBtn">Встряхнуть стакан 🌀</button>
+    </div>
+  `;
+  app.appendChild(section);
+
+  const canvas = document.getElementById('glslCanvas');
+  const infoEl = document.getElementById('glslInfo');
+  const mixRange = document.getElementById('glslMixRange');
+  const mixVal = document.getElementById('glslMixVal');
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+  let active = false;
+  let swirl = 0.0;
+  const startTime = performance.now();
+
+  const VERT_GLSL = `
+    attribute vec2 a_pos;
+    varying vec2 v_uv;
+    void main() {
+      v_uv = a_pos * 0.5 + 0.5;
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+    }
+  `;
+
+  const FRAG_GLSL = `
+    precision mediump float;
+    varying vec2 v_uv;
+    uniform float u_time;
+    uniform float u_mix;
+    uniform float u_swirl;
+    uniform float u_fill;
+    uniform int u_count;
+    uniform vec3 u_colors[10];
+    uniform float u_weights[10];
+
+    float wave(vec2 p, float t, float freq, float amp) {
+      return sin(p.x * freq + t * 2.2) * amp + cos(p.x * (freq * 0.6) - t * 1.5) * (amp * 0.6);
+    }
+
+    void main() {
+      vec2 uv = v_uv;
+      vec3 bg = mix(vec3(0.08, 0.09, 0.14), vec3(0.16, 0.18, 0.26), uv.y);
+
+      float topLine = clamp(u_fill, 0.22, 0.88) + wave(uv, u_time, 7.0 + u_swirl * 5.0, 0.02 + u_swirl * 0.03);
+      if (uv.y > topLine) {
+        gl_FragColor = vec4(bg, 1.0);
+        return;
+      }
+
+      float h = clamp(uv.y / max(topLine, 0.05), 0.0, 1.0);
+      float distort = wave(uv.yx, u_time * 1.3, 6.0 + u_swirl * 8.0, 0.06 + u_mix * 0.14);
+      float pos = clamp(h + distort, 0.0, 1.0);
+
+      vec3 blended = vec3(0.0);
+      vec3 layered = u_colors[0];
+      float totalW = 0.0;
+      float acc = 0.0;
+      float feather = 0.03 + u_mix * 0.12;
+
+      for (int i = 0; i < 10; i++) {
+        if (i >= u_count) break;
+        float w = u_weights[i];
+        blended += u_colors[i] * w;
+        totalW += w;
+        float nextAcc = acc + w;
+        if (i > 0) {
+          float blendEdge = smoothstep(acc - feather, acc + feather, pos);
+          layered = mix(layered, u_colors[i], blendEdge);
+        }
+        acc = nextAcc;
+      }
+
+      blended = blended / max(totalW, 0.001);
+      vec3 drink = mix(layered, blended, u_mix);
+
+      float foam = smoothstep(topLine - 0.038, topLine, uv.y);
+      drink = mix(drink, vec3(0.98, 0.96, 0.97), foam * 0.68);
+
+      float shine = exp(-pow((uv.x - 0.18) / 0.045, 2.0)) * 0.14;
+      drink += shine;
+
+      gl_FragColor = vec4(clamp(drink, 0.0, 1.0), 1.0);
+    }
+  `;
+
+  const PIGMENT_RULES = [
+    [/черник|голубик|ежевик|асаи/, [0.27, 0.19, 0.44]],
+    [/смородин.*чёрн|виноград.*чёрн/, [0.34, 0.14, 0.30]],
+    [/клубник|земляник/, [0.88, 0.19, 0.31]],
+    [/малин|вишн|черешн|клюкв|брусник|гранат|арбуз/, [0.78, 0.13, 0.27]],
+    [/манго|облепих|абрикос|персик|тыкв|морков|хурм/, [0.96, 0.61, 0.14]],
+    [/ананас|лимон|дын/, [0.95, 0.84, 0.34]],
+    [/апельсин|мандарин|грейпфрут/, [0.95, 0.49, 0.16]],
+    [/банан/, [0.95, 0.90, 0.68]],
+    [/шпинат|кейл|руккол|сельдерей|петрушк|укроп|кинз|мят|базилик|брокколи|спирулин|хлорелл|матча/, [0.14, 0.54, 0.25]],
+    [/киви|авокадо|огурец|лайм|фейхоа|яблок.*зел/, [0.42, 0.69, 0.28]],
+    [/свёкл/, [0.58, 0.10, 0.28]],
+    [/какао|кэроб|шоколад/, [0.34, 0.21, 0.14]],
+    [/лён|льна|чиа|кунжут|орех|миндал|кешью|фундук|арахис|гречк|овсян|кориц/, [0.46, 0.37, 0.28]],
+    [/молок|кефир|йогурт|скир|творог|ряженк|сыворотк/, [0.96, 0.94, 0.90]],
+    [/вода/, [0.84, 0.92, 0.96]]
+  ];
+
+  const CATEGORY_FALLBACK = {
+    base: [0.96, 0.94, 0.90],
+    fruits: [0.88, 0.22, 0.36],
+    greens: [0.14, 0.56, 0.26],
+    superfoods: [0.44, 0.35, 0.26]
+  };
+
+  function getItemColor(item) {
+    const low = String(item.name || item.baseName || '').toLowerCase();
+    for (const [pattern, rgb] of PIGMENT_RULES) {
+      if (pattern.test(low)) return rgb;
+    }
+    return CATEGORY_FALLBACK[item.category] || CATEGORY_FALLBACK.fruits;
+  }
+
+  function buildShaderUniforms() {
+    const rawCup = (typeof appState !== 'undefined' && Array.isArray(appState.blender))
+      ? appState.blender
+      : [];
+
+    const source = rawCup.length
+      ? rawCup.slice(0, MAX_LAYERS)
+      : [
+          { name: 'Клубника (свежая)', category: 'fruits', grams: 100 },
+          { name: 'Манго спелое (свежее)', category: 'fruits', grams: 100 },
+          { name: 'Шпинат (свежий)', category: 'greens', grams: 50 },
+          { name: 'Молоко коровье 1.5%', category: 'base', grams: 150 }
+        ];
+
+    const colorsFlat = new Float32Array(MAX_LAYERS * 3);
+    const weights = new Float32Array(MAX_LAYERS);
+    const gramsList = source.map((item) => Math.max(5, Number(item.grams) || 50));
+    const sumGrams = gramsList.reduce((acc, g) => acc + g, 0);
+
+    source.forEach((item, idx) => {
+      const rgb = getItemColor(item);
+      colorsFlat[idx * 3] = rgb[0];
+      colorsFlat[idx * 3 + 1] = rgb[1];
+      colorsFlat[idx * 3 + 2] = rgb[2];
+      weights[idx] = gramsList[idx] / Math.max(sumGrams, 1);
+    });
+
+    if (!rawCup.length) {
+      infoEl.textContent = 'Стакан пока пуст — показан демо-микс (клубника, манго, шпинат, молоко). Поддерживается до 10 ингредиентов.';
+    } else {
+      const clipped = rawCup.length > MAX_LAYERS ? ` (показаны первые ${MAX_LAYERS})` : '';
+      infoEl.textContent = `Синхронизировано со стаканом: ${source.length} из ${MAX_LAYERS} слоёв, ${sumGrams} г${clipped}.`;
+    }
+
+    return {
+      count: source.length,
+      fill: Math.min(0.86, Math.max(0.28, sumGrams / 450)),
+      colorsFlat,
+      weights
+    };
+  }
+
+  let program = null;
+  let locs = null;
+
+  if (gl) {
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return sh;
+    };
+    program = gl.createProgram();
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, VERT_GLSL));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAG_GLSL));
+    gl.linkProgram(program);
+    gl.useProgram(program);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    const posLoc = gl.getAttribLocation(program, 'a_pos');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    locs = {
+      time: gl.getUniformLocation(program, 'u_time'),
+      mix: gl.getUniformLocation(program, 'u_mix'),
+      swirl: gl.getUniformLocation(program, 'u_swirl'),
+      fill: gl.getUniformLocation(program, 'u_fill'),
+      count: gl.getUniformLocation(program, 'u_count'),
+      colors: gl.getUniformLocation(program, 'u_colors[0]'),
+      weights: gl.getUniformLocation(program, 'u_weights[0]')
+    };
+  } else {
+    infoEl.textContent = 'WebGL недоступен в этом браузере.';
+  }
+
+  function renderFrame(now) {
+    if (!active || !gl || !program) return;
+    const t = (now - startTime) * 0.001;
+    swirl *= 0.96;
+    const u = buildShaderUniforms();
+
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.useProgram(program);
+    gl.uniform1f(locs.time, t);
+    gl.uniform1f(locs.mix, Number(mixRange.value) / 100);
+    gl.uniform1f(locs.swirl, swirl);
+    gl.uniform1f(locs.fill, u.fill);
+    gl.uniform1i(locs.count, u.count);
+    gl.uniform3fv(locs.colors, u.colorsFlat);
+    gl.uniform1fv(locs.weights, u.weights);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  mixRange.addEventListener('input', () => {
+    mixVal.textContent = `${mixRange.value}%`;
+  });
+
+  document.getElementById('glslPulseBtn').addEventListener('click', () => {
+    swirl = 1.6;
+  });
+
+  navBtn.addEventListener('click', () => {
+    document.querySelectorAll('#mainNavTabs .tab-btn').forEach((b) => {
+      b.classList.toggle('active', b === navBtn);
+    });
+    document.querySelectorAll('.section').forEach((sec) => {
+      sec.classList.toggle('active', sec.id === 'tab-glsl');
+    });
+    if (!active) {
+      active = true;
+      requestAnimationFrame(renderFrame);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.querySelectorAll('#mainNavTabs .tab-btn').forEach((b) => {
+    if (b !== navBtn) {
+      b.addEventListener('click', () => { active = false; });
+    }
+  });
+})();
+</script>
+<!-- ==================== END GLSL GPU SHADER MODULE ==================== -->
