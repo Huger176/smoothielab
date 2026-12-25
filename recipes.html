@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmoothieLab PRO — Рецепты (50)</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --soft: #f1f3f6;
+      --text: #1c1e21;
+      --muted: #6c727f;
+      --border: #e5e7eb;
+      --blue: #3b82f6;
+      --blue-hover: #2563eb;
+      --link: #2f6fde;
+      --dark: #1f1f1f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      padding-bottom: 48px;
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 54px;
+      padding: 0 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 18px;
+      text-decoration: none;
+      color: #111827;
+    }
+
+    .logo-dot {
+      color: var(--blue);
+      font-style: normal;
+    }
+
+    .h-acts {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ico {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .ico:hover {
+      background: var(--soft);
+    }
+
+    .ava {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #111827;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .dd {
+      display: none;
+      position: sticky;
+      top: 54px;
+      z-index: 39;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 18px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    .dd.open {
+      display: block;
+    }
+
+    .dd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .dd-g h4 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .dd-l {
+      font-size: 13px;
+      color: var(--link);
+      line-height: 1.55;
+    }
+
+    .dd-l a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 18px 14px 20px;
+      background:
+        radial-gradient(circle at 80% 22%, rgba(251, 191, 36, 0.28), transparent 46%),
+        linear-gradient(155deg, #27272a 0%, #3f3f46 54%, #18181b 100%);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--link);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 999px;
+    }
+
+    .pill span {
+      color: #6b7280;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .pill.active {
+      background: var(--dark);
+      color: #ffffff;
+    }
+
+    .pill.active span {
+      color: #d1d5db;
+    }
+
+    .body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .c-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .b-ava {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fee2e2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .c-msg {
+      font-size: 14px;
+      margin-bottom: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-blue {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px;
+      cursor: pointer;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tbtn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--link);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      border: none;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--link);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 11px;
+      cursor: pointer;
+    }
+
+    .tag.active {
+      background: var(--dark);
+      color: #ffffff;
+    }
+
+    .sw-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .in {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .in:focus {
+      border-color: var(--blue);
+    }
+
+    .recipe-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .cover-wrap {
+      position: relative;
+      background: var(--soft);
+    }
+
+    .cover-img {
+      width: 100%;
+      aspect-ratio: 400 / 210;
+      display: block;
+      object-fit: cover;
+    }
+
+    .kcal-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .rc-body {
+      padding: 14px;
+    }
+
+    .rc-macros {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rc-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .rc-steps {
+      margin: 6px 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .rc-steps li {
+      margin-bottom: 4px;
+    }
+
+    .rc-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .fav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      height: 78vh;
+      background: var(--surface);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .m-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg);
+    }
+
+    .msg {
+      max-width: 90%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .msg.u {
+      align-self: flex-end;
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .msg.b {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .m-form {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .send {
+      border: none;
+      border-radius: 10px;
+      background: var(--dark);
+      color: #ffffff;
+      padding: 0 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+      {
+        title: 'Черничный бархат',
+        tag: 'berry',
+        emoji: '🫐',
+        kcal: 225,
+        protein: 7.8,
+        fat: 4.1,
+        carb: 39.0,
+        items: ['Черника 100 г', 'Йогурт греческий 100 г', 'Молоко овсяное 100 мл', 'Мёд цветочный 10 г'],
+        steps: [
+          'Соедините овсяное молоко и греческий йогурт.',
+          'Добавьте чернику и ложку цветочного мёда.',
+          'Пробейте блендером 45 секунд до гладкого оттенка.'
+        ]
+      },
+      {
+        title: 'Киви-сельдерей фреш',
+        tag: 'detox',
+        emoji: '🥝',
+        kcal: 130,
+        protein: 2.9,
+        fat: 0.9,
+        carb: 27.0,
+        items: ['Киви зелёный 100 г', 'Сельдерей стебель 80 г', 'Мята перечная 10 г', 'Вода питьевая 150 мл'],
+        steps: [
+          'Нарежьте сельдерей тонкими ломтиками поперёк волокон.',
+          'Добавьте очищенное киви, листья мяты и воду.',
+          'Взбивайте 50 секунд на высокой скорости.'
+        ]
+      },
+      {
+        title: 'Шоколад-арахис',
+        tag: 'protein',
+        emoji: '🍫',
+        kcal: 390,
+        protein: 24.5,
+        fat: 16.8,
+        carb: 35.0,
+        items: ['Молоко овсяное 180 мл', 'Какао-порошок 15 г', 'Арахисовая паста 20 г', 'Банан спелый 100 г'],
+        steps: [
+          'Влейте овсяное молоко и добавьте какао-порошок.',
+          'Положите арахисовую пасту и кусочки банана.',
+          'Взбивайте 45 секунд до густой шоколадной пены.'
+        ]
+      },
+      {
+        title: 'Малиновый закат',
+        tag: 'berry',
+        emoji: '🍇',
+        kcal: 195,
+        protein: 4.0,
+        fat: 1.6,
+        carb: 41.0,
+        items: ['Малина 100 г', 'Смородина красная 70 г', 'Сок яблочный 150 мл'],
+        steps: [
+          'Сложите малину и красную смородину в блендер.',
+          'Добавьте охлаждённый яблочный сок.',
+          'Взбивайте 40 секунд и при желании процедите от косточек.'
+        ]
+      },
+      {
+        title: 'Ананас-имбирь буст',
+        tag: 'tropics',
+        emoji: '🍍',
+        kcal: 185,
+        protein: 2.2,
+        fat: 0.6,
+        carb: 43.0,
+        items: ['Ананас свежий 130 г', 'Имбирь корень 8 г', 'Лимон 15 мл', 'Чай зелёный охлаждённый 150 мл'],
+        steps: [
+          'Очистите небольшой кусочек свежего корня имбиря.',
+          'Соедините ананас, имбирь, лимонный сок и зелёный чай.',
+          'Взбивайте 45 секунд до лёгкой воздушной пены.'
+        ]
+      },
+      {
+        title: 'Авокадо-шпинат крем',
+        tag: 'detox',
+        emoji: '🥑',
+        kcal: 270,
+        protein: 5.6,
+        fat: 17.5,
+        carb: 22.0,
+        items: ['Авокадо 70 г', 'Шпинат свежий 50 г', 'Лайм 15 мл', 'Молоко миндальное 150 мл'],
+        steps: [
+          'Налейте миндальное молоко и добавьте листья шпината.',
+          'Положите мякоть спелого авокадо и сок лайма.',
+          'Взбивайте 45 секунд до шелковистой кремовой текстуры.'
+        ]
+      },
+      {
+        title: 'Вишнёвый эспрессо',
+        tag: 'energy',
+        emoji: '🍒',
+        kcal: 210,
+        protein: 4.5,
+        fat: 1.9,
+        carb: 44.0,
+        items: ['Вишня без косточки 110 г', 'Какао-порошок 10 г', 'Молоко овсяное 150 мл', 'Корица цейлонская 2 г'],
+        steps: [
+          'Влейте охлаждённое овсяное молоко в чашу блендера.',
+          'Добавьте вишню, какао-порошок и щепотку корицы.',
+          'Взбивайте 45 секунд до ровного бархатного цвета.'
+        ]
+      },
+      {
+        title: 'Творожно-персиковый',
+        tag: 'protein',
+        emoji: '🍑',
+        kcal: 295,
+        protein: 25.0,
+        fat: 4.8,
+        carb: 36.0,
+        items: ['Творог мягкий 120 г', 'Персик спелый 120 г', 'Кефир 1% 100 мл', 'Семена льна 10 г'],
+        steps: [
+          'Соедините кефир и мягкий творог в чаше блендера.',
+          'Добавьте нарезанный персик и семена льна.',
+          'Взбивайте 50 секунд до густой однородной массы.'
+        ]
+      },
+      {
+        title: 'Облепиховый иммунитет',
+        tag: 'tropics',
+        emoji: '🍊',
+        kcal: 190,
+        protein: 2.8,
+        fat: 4.4,
+        carb: 34.0,
+        items: ['Облепиха 80 г', 'Апельсин 120 г', 'Мёд цветочный 12 г', 'Имбирь корень 6 г'],
+        steps: [
+          'Очистите апельсин от кожуры и белых волокон.',
+          'Добавьте облепиху, тёртый имбирь и ложку мёда.',
+          'Взбивайте 45 секунд и при желании процедите напиток.'
+        ]
+      },
+      {
+        title: 'Ежевика и мята',
+        tag: 'berry',
+        emoji: '🫐',
+        kcal: 175,
+        protein: 3.8,
+        fat: 1.4,
+        carb: 37.0,
+        items: ['Ежевика 110 г', 'Мята перечная 10 г', 'Вода кокосовая 150 мл', 'Лимон 10 мл'],
+        steps: [
+          'Налейте охлаждённую кокосовую воду в блендер.',
+          'Добавьте ежевику, свежие листья мяты и сок лимона.',
+          'Взбивайте 40 секунд и подавайте сразу после приготовления.'
+        ]
+      },
+      {
+        title: 'Матча-кокос латте',
+        tag: 'energy',
+        emoji: '🍵',
+        kcal: 235,
+        protein: 5.2,
+        fat: 13.5,
+        carb: 21.0,
+        items: ['Чай матча на воде 100 мл', 'Молоко кокосовое 90 мл', 'Банан спелый 80 г', 'Ваниль стручок 1 г'],
+        steps: [
+          'Приготовьте и слегка остудите порцию чая матча.',
+          'Соедините чай с кокосовым молоком, бананом и ванилью.',
+          'Взбивайте 40 секунд до плотной зелёной пенки.'
+        ]
+      },
+      {
+        title: 'Свёкла и гранат',
+        tag: 'energy',
+        emoji: '🫚',
+        kcal: 180,
+        protein: 3.6,
+        fat: 0.8,
+        carb: 39.0,
+        items: ['Свёкла отварная 70 г', 'Сок гранатовый 120 мл', 'Малина 60 г', 'Лимон 15 мл'],
+        steps: [
+          'Нарежьте охлаждённую свёклу небольшими кубиками.',
+          'Влейте гранатовый сок, добавьте малину и сок лимона.',
+          'Взбивайте 55 секунд до полностью гладкой консистенции.'
+        ]
+      },
+      {
+        title: 'Груша и кардамон',
+        tag: 'detox',
+        emoji: '🍐',
+        kcal: 170,
+        protein: 2.1,
+        fat: 1.1,
+        carb: 38.0,
+        items: ['Груша конференция 130 г', 'Молоко овсяное 150 мл', 'Кардамон 1 г', 'Корица цейлонская 2 г'],
+        steps: [
+          'Удалите сердцевину груши и нарежьте мякоть дольками.',
+          'Влейте овсяное молоко и добавьте кардамон с корицей.',
+          'Взбивайте 40 секунд до мягкого пряного аромата.'
+        ]
+      },
+      {
+        title: 'Конопляный белковый',
+        tag: 'protein',
+        emoji: '🌿',
+        kcal: 340,
+        protein: 26.0,
+        fat: 13.2,
+        carb: 28.0,
+        items: ['Протеин конопляный 30 г', 'Шпинат свежий 40 г', 'Банан спелый 100 г', 'Вода питьевая 180 мл'],
+        steps: [
+          'Налейте воду и добавьте листья свежего шпината.',
+          'Всыпьте конопляный протеин и положите кусочки банана.',
+          'Взбивайте 50 секунд до ровной ореховой консистенции.'
+        ]
+      },
+      {
+        title: 'Арбузно-лаймовый',
+        tag: 'tropics',
+        emoji: '🍉',
+        kcal: 120,
+        protein: 1.9,
+        fat: 0.4,
+        carb: 27.0,
+        items: ['Арбуз без косточек 220 г', 'Лайм 20 мл', 'Мята перечная 10 г', 'Вода питьевая 50 мл'],
+        steps: [
+          'Нарежьте охлаждённую мякоть арбуза крупными кубиками.',
+          'Добавьте свежий сок лайма, листья мяты и воду.',
+          'Взбивайте 30 секунд до лёгкой освежающей пены.'
+        ]
+      },
+      {
+        title: 'Смородиновый заряд',
+        tag: 'berry',
+        emoji: '🍇',
+        kcal: 185,
+        protein: 3.9,
+        fat: 1.2,
+        carb: 40.0,
+        items: ['Смородина чёрная 100 г', 'Банан спелый 90 г', 'Кефир 1% 140 мл'],
+        steps: [
+          'Налейте охлаждённый кефир в чашу блендера.',
+          'Добавьте чёрную смородину и ломтики спелого банана.',
+          'Взбивайте 45 секунд до насыщенного ягодного цвета.'
+        ]
+      },
+      {
+        title: 'Тыквенный пирог',
+        tag: 'tropics',
+        emoji: '🎃',
+        kcal: 245,
+        protein: 6.4,
+        fat: 5.2,
+        carb: 42.0,
+        items: ['Тыква мускатная 110 г', 'Молоко 2.5% 150 мл', 'Корица цейлонская 3 г', 'Мускатный орех 1 г'],
+        steps: [
+          'Подготовьте запечённую или отварную мускатную тыкву.',
+          'Соедините её с молоком, корицей и мускатным орехом.',
+          'Взбивайте 45 секунд до гладкой десертной текстуры.'
+        ]
+      },
+      {
+        title: 'Брокколи-яблоко лайт',
+        tag: 'detox',
+        emoji: '🥦',
+        kcal: 135,
+        protein: 4.8,
+        fat: 0.9,
+        carb: 26.0,
+        items: ['Брокколи соцветия 70 г', 'Яблоко зелёное 120 г', 'Лимон 15 мл', 'Вода питьевая 150 мл'],
+        steps: [
+          'Промойте соцветия брокколи и нарежьте зелёное яблоко.',
+          'Добавьте воду и свежевыжатый лимонный сок.',
+          'Взбивайте 55 секунд до полностью однородной массы.'
+        ]
+      },
+      {
+        title: 'Скир и голубика',
+        tag: 'protein',
+        emoji: '🫐',
+        kcal: 260,
+        protein: 24.2,
+        fat: 1.4,
+        carb: 36.0,
+        items: ['Скир исландский 150 г', 'Голубика 100 г', 'Отруби овсяные 15 г', 'Вода питьевая 80 мл'],
+        steps: [
+          'Выложите исландский скир и воду в чашу блендера.',
+          'Добавьте свежую или замороженную голубику и отруби.',
+          'Взбивайте 45 секунд до густой сытной консистенции.'
+        ]
+      },
+      {
+        title: 'Дыня и базилик',
+        tag: 'tropics',
+        emoji: '🍈',
+        kcal: 140,
+        protein: 2.5,
+        fat: 0.7,
+        carb: 31.0,
+        items: ['Дыня спелая 180 г', 'Базилик зелёный 10 г', 'Лайм 15 мл', 'Вода питьевая 80 мл'],
+        steps: [
+          'Нарежьте охлаждённую мякоть дыни крупными кусочками.',
+          'Добавьте свежие листья зелёного базилика, лайм и воду.',
+          'Взбивайте 35 секунд до лёгкого пряного аромата.'
+        ]
+      },
+      {
+        title: 'Клубничный чизкейк',
+        tag: 'protein',
+        emoji: '🍓',
+        kcal: 310,
+        protein: 22.0,
+        fat: 8.5,
+        carb: 35.0,
+        items: ['Творог мягкий 120 г', 'Клубника 110 г', 'Овсяные хлопья 20 г', 'Ваниль стручок 1 г'],
+        steps: [
+          'Выложите мягкий творог и овсяные хлопья в чашу блендера.',
+          'Добавьте спелую клубнику и немного натуральной ванили.',
+          'Взбивайте 50 секунд до густого десертного крема.'
+        ]
+      },
+      {
+        title: 'Клюква-грейпфрут',
+        tag: 'energy',
+        emoji: '🍊',
+        kcal: 155,
+        protein: 1.8,
+        fat: 0.5,
+        carb: 36.0,
+        items: ['Клюква 80 г', 'Грейпфрут 120 г', 'Мёд цветочный 12 г', 'Вода питьевая 120 мл'],
+        steps: [
+          'Очистите дольки грейпфрута от горьких белых плёнок.',
+          'Соедините цитрус, клюкву, мёд и охлаждённую воду.',
+          'Взбивайте 45 секунд до яркого рубинового оттенка.'
+        ]
+      },
+      {
+        title: 'Кейл и ананас',
+        tag: 'detox',
+        emoji: '🥬',
+        kcal: 165,
+        protein: 4.9,
+        fat: 1.1,
+        carb: 34.0,
+        items: ['Кейл 50 г', 'Ананас свежий 110 г', 'Огурец 80 г', 'Вода кокосовая 150 мл'],
+        steps: [
+          'Удалите жёсткие стебли кейла и порвите листья руками.',
+          'Добавьте ананас, ломтики огурца и кокосовую воду.',
+          'Взбивайте 55 секунд до полностью гладкой структуры.'
+        ]
+      },
+      {
+        title: 'Фисташка и матча',
+        tag: 'protein',
+        emoji: '🥜',
+        kcal: 330,
+        protein: 14.5,
+        fat: 19.0,
+        carb: 25.0,
+        items: ['Молоко фисташковое 160 мл', 'Фисташки очищенные 20 г', 'Чай матча на воде 50 мл', 'Шпинат 30 г'],
+        steps: [
+          'Замочите очищенные фисташки в воде на 15 минут.',
+          'Соедините орехи, фисташковое молоко, чай матча и шпинат.',
+          'Взбивайте 55 секунд до нежной ореховой пенки.'
+        ]
+      },
+      {
+        title: 'Папайя-лайм бриз',
+        tag: 'tropics',
+        emoji: '🥭',
+        kcal: 160,
+        protein: 2.0,
+        fat: 0.8,
+        carb: 36.0,
+        items: ['Папайя спелая 150 г', 'Лайм 20 мл', 'Вода кокосовая 150 мл'],
+        steps: [
+          'Очистите папайю от семян и нарежьте мякоть кубиками.',
+          'Влейте кокосовую воду и свежевыжатый сок лайма.',
+          'Взбивайте 40 секунд и сразу подавайте в высоком бокале.'
+        ]
+      },
+      {
+        title: 'Брусничный тоник',
+        tag: 'berry',
+        emoji: '🍒',
+        kcal: 150,
+        protein: 1.7,
+        fat: 0.7,
+        carb: 34.0,
+        items: ['Брусника 90 г', 'Яблоко красное 120 г', 'Вода питьевая 150 мл'],
+        steps: [
+          'Нарежьте красное яблоко дольками, удалив сердцевину.',
+          'Соедините яблоко, бруснику и холодную питьевую воду.',
+          'Взбивайте 45 секунд до бодрящей ягодной кислинки.'
+        ]
+      },
+      {
+        title: 'Овсяно-яблочный',
+        tag: 'energy',
+        emoji: '🍎',
+        kcal: 255,
+        protein: 6.8,
+        fat: 3.9,
+        carb: 47.0,
+        items: ['Яблоко красное 120 г', 'Овсяные хлопья 25 г', 'Ряженка 150 мл', 'Корица цейлонская 2 г'],
+        steps: [
+          'Залейте овсяные хлопья ряженкой на 5 минут для мягкости.',
+          'Добавьте нарезанное красное яблоко и щепотку корицы.',
+          'Взбивайте 45 секунд до густой питательной консистенции.'
+        ]
+      },
+      {
+        title: 'Огурец и тархун',
+        tag: 'detox',
+        emoji: '🥒',
+        kcal: 95,
+        protein: 2.2,
+        fat: 0.5,
+        carb: 19.0,
+        items: ['Огурец свежий 160 г', 'Тархун 12 г', 'Лимон 20 мл', 'Вода питьевая 150 мл'],
+        steps: [
+          'Нарежьте свежий огурец кружочками и отделите листья тархуна.',
+          'Влейте холодную воду и свежевыжатый лимонный сок.',
+          'Взбивайте 40 секунд и подавайте сразу после приготовления.'
+        ]
+      },
+      {
+        title: 'Соево-банановый',
+        tag: 'protein',
+        emoji: '🍌',
+        kcal: 315,
+        protein: 27.5,
+        fat: 5.1,
+        carb: 38.0,
+        items: ['Молоко соевое 180 мл', 'Протеин соевый 30 г', 'Банан спелый 100 г', 'Какао-порошок 8 г'],
+        steps: [
+          'Влейте охлаждённое соевое молоко в чашу блендера.',
+          'Добавьте соевый протеин, ломтики банана и какао-порошок.',
+          'Взбивайте 45 секунд до ровной шелковистой пенки.'
+        ]
+      },
+      {
+        title: 'Инжир и грецкий орех',
+        tag: 'energy',
+        emoji: '🌰',
+        kcal: 290,
+        protein: 5.8,
+        fat: 13.8,
+        carb: 36.0,
+        items: ['Инжир свежий 90 г', 'Грецкий орех 20 г', 'Молоко миндальное 150 мл', 'Корица цейлонская 1 г'],
+        steps: [
+          'Разрежьте плоды инжира на четвертинки и добавьте орехи.',
+          'Влейте миндальное молоко и всыпьте щепотку корицы.',
+          'Взбивайте 50 секунд до мягкого карамельно-орехового вкуса.'
+        ]
+      },
+      {
+        title: 'Хурма и апельсин',
+        tag: 'tropics',
+        emoji: '🍊',
+        kcal: 210,
+        protein: 2.6,
+        fat: 0.7,
+        carb: 49.0,
+        items: ['Хурма спелая 120 г', 'Сок апельсиновый 150 мл', 'Корица цейлонская 2 г'],
+        steps: [
+          'Удалите плодоножку спелой хурмы и нарежьте мякоть кубиками.',
+          'Добавьте охлаждённый апельсиновый сок и щепотку корицы.',
+          'Взбивайте 40 секунд до бархатистой солнечной текстуры.'
+        ]
+      },
+      {
+        title: 'Щавель и киви',
+        tag: 'detox',
+        emoji: '🌿',
+        kcal: 125,
+        protein: 3.1,
+        fat: 0.9,
+        carb: 25.0,
+        items: ['Щавель свежий 40 г', 'Киви зелёный 100 г', 'Яблоко зелёное 90 г', 'Вода питьевая 150 мл'],
+        steps: [
+          'Промойте листья щавеля и удалите жёсткие черешки.',
+          'Добавьте очищенное киви, зелёное яблоко и холодную воду.',
+          'Взбивайте 45 секунд до яркого изумрудного оттенка.'
+        ]
+      },
+      {
+        title: 'Миндаль и финик',
+        tag: 'energy',
+        emoji: '🌴',
+        kcal: 285,
+        protein: 6.2,
+        fat: 12.4,
+        carb: 38.0,
+        items: ['Молоко миндальное 160 мл', 'Миндаль 20 г', 'Финик без косточки 25 г', 'Ваниль стручок 1 г'],
+        steps: [
+          'Замочите миндаль и финик в тёплой воде на 15 минут.',
+          'Переложите их в блендер, добавьте миндальное молоко и ваниль.',
+          'Взбивайте 55 секунд до нежного марципанового аромата.'
+        ]
+      },
+      {
+        title: 'Крыжовник и мята',
+        tag: 'berry',
+        emoji: '🍏',
+        kcal: 145,
+        protein: 2.4,
+        fat: 0.9,
+        carb: 31.0,
+        items: ['Крыжовник спелый 110 г', 'Мята перечная 10 г', 'Чай зелёный охлаждённый 150 мл', 'Мёд цветочный 10 г'],
+        steps: [
+          'Промойте крыжовник и удалите сухие хвостики ягод.',
+          'Соедините ягоды, листья мяты, мёд и охлаждённый зелёный чай.',
+          'Взбивайте 45 секунд и при желании процедите напиток.'
+        ]
+      },
+      {
+        title: 'Гороховый зелёный шейк',
+        tag: 'protein',
+        emoji: '💪',
+        kcal: 295,
+        protein: 28.0,
+        fat: 4.2,
+        carb: 34.0,
+        items: ['Протеин гороховый 30 г', 'Шпинат свежий 45 г', 'Манго спелое 100 г', 'Вода питьевая 180 мл'],
+        steps: [
+          'Налейте холодную воду в чашу блендера и добавьте шпинат.',
+          'Всыпьте гороховый протеин и положите ломтики манго.',
+          'Взбивайте 50 секунд до гладкой кремовой консистенции.'
+        ]
+      },
+      {
+        title: 'Фейхоа и лайм',
+        tag: 'tropics',
+        emoji: '🥝',
+        kcal: 165,
+        protein: 2.3,
+        fat: 1.1,
+        carb: 36.0,
+        items: ['Фейхоа спелое 100 г', 'Лайм 15 мл', 'Яблоко зелёное 110 г', 'Вода питьевая 130 мл'],
+        steps: [
+          'Срежьте кончики плодов фейхоа и нарежьте их дольками.',
+          'Добавьте зелёное яблоко, сок лайма и холодную воду.',
+          'Взбивайте 45 секунд до яркого землянично-цитрусового аромата.'
+        ]
+      },
+      {
+        title: 'Морковь и куркума',
+        tag: 'detox',
+        emoji: '🥕',
+        kcal: 155,
+        protein: 2.7,
+        fat: 1.2,
+        carb: 33.0,
+        items: ['Морковь молодая 90 г', 'Апельсин 120 г', 'Куркума 3 г', 'Имбирь корень 6 г'],
+        steps: [
+          'Натрите морковь и свежий корень имбиря на мелкой тёрке.',
+          'Добавьте очищенный апельсин, щепотку куркумы и 80 мл воды.',
+          'Взбивайте 55 секунд до однородного золотистого напитка.'
+        ]
+      },
+      {
+        title: 'Черешня и кокос',
+        tag: 'berry',
+        emoji: '🍒',
+        kcal: 240,
+        protein: 3.4,
+        fat: 10.8,
+        carb: 33.0,
+        items: ['Черешня без косточки 120 г', 'Молоко кокосовое 110 мл', 'Вода питьевая 60 мл', 'Ваниль стручок 1 г'],
+        steps: [
+          'Удалите косточки из спелой черешни и сложите ягоды в чашу.',
+          'Влейте кокосовое молоко, воду и добавьте немного ванили.',
+          'Взбивайте 45 секунд до нежной десертной текстуры.'
+        ]
+      },
+      {
+        title: 'Гречнево-ягодный',
+        tag: 'energy',
+        emoji: '🫐',
+        kcal: 250,
+        protein: 6.9,
+        fat: 2.8,
+        carb: 49.0,
+        items: ['Молоко гречневое 160 мл', 'Зелёная гречка замоченная 35 г', 'Черника 90 г', 'Мёд цветочный 10 г'],
+        steps: [
+          'Промойте предварительно замоченную зелёную гречку.',
+          'Соедините крупу с гречневым молоком, черникой и мёдом.',
+          'Взбивайте 55 секунд до густой однородной структуры.'
+        ]
+      },
+      {
+        title: 'Абрикос и кешью',
+        tag: 'tropics',
+        emoji: '🍑',
+        kcal: 245,
+        protein: 6.0,
+        fat: 10.5,
+        carb: 32.0,
+        items: ['Абрикос спелый 120 г', 'Кешью 20 г', 'Сок апельсиновый 140 мл'],
+        steps: [
+          'Замочите орехи кешью в воде на 20 минут и слейте жидкость.',
+          'Соедините кешью с половинками абрикосов и апельсиновым соком.',
+          'Взбивайте 50 секунд до бархатистой солнечной пенки.'
+        ]
+      },
+      {
+        title: 'Спирулина-лайм',
+        tag: 'detox',
+        emoji: '🌊',
+        kcal: 140,
+        protein: 5.5,
+        fat: 0.9,
+        carb: 27.0,
+        items: ['Спирулина 4 г', 'Банан спелый 90 г', 'Лайм 20 мл', 'Вода кокосовая 160 мл'],
+        steps: [
+          'Налейте охлаждённую кокосовую воду и добавьте сок лайма.',
+          'Положите ломтики спелого банана и порошок спирулины.',
+          'Взбивайте 45 секунд до насыщенного изумрудного оттенка.'
+        ]
+      },
+      {
+        title: 'Кэроб и банан',
+        tag: 'energy',
+        emoji: '🍌',
+        kcal: 235,
+        protein: 4.1,
+        fat: 1.5,
+        carb: 52.0,
+        items: ['Кэроб 15 г', 'Банан спелый 110 г', 'Молоко овсяное 160 мл', 'Корица цейлонская 2 г'],
+        steps: [
+          'Влейте овсяное молоко в чашу блендера и всыпьте кэроб.',
+          'Добавьте кусочки спелого банана и щепотку корицы.',
+          'Взбивайте 45 секунд до мягкого шоколадно-карамельного вкуса.'
+        ]
+      },
+      {
+        title: 'Рисовый протеин-манго',
+        tag: 'protein',
+        emoji: '🥭',
+        kcal: 310,
+        protein: 25.5,
+        fat: 2.6,
+        carb: 45.0,
+        items: ['Протеин рисовый 30 г', 'Манго спелое 110 г', 'Молоко рисовое 170 мл', 'Лайм 10 мл'],
+        steps: [
+          'Соедините охлаждённое рисовое молоко и рисовый протеин.',
+          'Добавьте мякоть спелого манго и немного сока лайма.',
+          'Взбивайте 50 секунд до гладкой солнечной консистенции.'
+        ]
+      },
+      {
+        title: 'Гранат и малина',
+        tag: 'berry',
+        emoji: '🍓',
+        kcal: 190,
+        protein: 2.9,
+        fat: 1.1,
+        carb: 42.0,
+        items: ['Сок гранатовый 150 мл', 'Малина 100 г', 'Вода питьевая 50 мл', 'Мята перечная 8 г'],
+        steps: [
+          'Влейте гранатовый сок и холодную воду в чашу блендера.',
+          'Добавьте малину и свежие листья мяты.',
+          'Взбивайте 40 секунд и при желании процедите от косточек.'
+        ]
+      },
+      {
+        title: 'Фенхель и груша',
+        tag: 'detox',
+        emoji: '🍐',
+        kcal: 145,
+        protein: 2.4,
+        fat: 0.6,
+        carb: 32.0,
+        items: ['Фенхель корень 70 г', 'Груша конференция 120 г', 'Лимон 15 мл', 'Вода питьевая 150 мл'],
+        steps: [
+          'Тонко нарежьте свежий корень фенхеля и дольки груши.',
+          'Добавьте лимонный сок и охлаждённую питьевую воду.',
+          'Взбивайте 55 секунд до тонкой освежающей текстуры.'
+        ]
+      },
+      {
+        title: 'Асаи-боул в стакане',
+        tag: 'berry',
+        emoji: '🫐',
+        kcal: 265,
+        protein: 4.8,
+        fat: 9.6,
+        carb: 40.0,
+        items: ['Асаи пюре 60 г', 'Голубика 80 г', 'Банан спелый 90 г', 'Семена чиа 12 г'],
+        steps: [
+          'Сложите пюре асаи, голубику и ломтики банана в блендер.',
+          'Добавьте семена чиа и 90 мл холодной воды.',
+          'Взбивайте 45 секунд до густой насыщенной консистенции.'
+        ]
+      }
+    ];
+    const RECIPES_50 = RECIPE_SEED_LIST.map((entry, index) => ({
+      id: `rec_${index + 1}`,
+      title: entry.title,
+      tag: entry.tag,
+      kcal: entry.kcal,
+      protein: entry.protein,
+      fat: entry.fat,
+      carb: entry.carb,
+      items: entry.items,
+      steps: entry.steps,
+      image: createRecipeCover(entry.emoji, entry.tag, index + 1)
+    }));
+
+    const readJson = (key, fallback) => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    };
+
+    const writeJson = (key, value) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    };
+
+    const escHtml = (str) => String(str).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[ch]));
+
+    let favorites = readJson('smoothielab_v3_favorites', []);
+    let activeTag = 'all';
+    let onlyFav = false;
+
+    const getAllRecipes = () => [...readJson('smoothielab_v3_my_recipes', []), ...RECIPES_50];
+
+    function syncBadges() {
+      document.getElementById('cntRec').textContent = getAllRecipes().length;
+      document.getElementById('cntIng').textContent = 1000 + readJson('smoothielab_v3_custom_ingredients', []).length;
+      document.getElementById('cntShop').textContent = readJson('smoothielab_v3_shop', []).length;
+      document.getElementById('favCnt').textContent = favorites.length;
+    }
+
+    function renderRecipes() {
+      syncBadges();
+      const q = document.getElementById('recQ').value.trim().toLowerCase();
+      const lowOnly = document.getElementById('lowKcal').checked;
+      const list = getAllRecipes().filter((rec) => {
+        if (activeTag !== 'all' && rec.tag !== activeTag) return false;
+        if (onlyFav && !favorites.includes(rec.id)) return false;
+        if (lowOnly && rec.kcal > 200) return false;
+        const hay = `${rec.title} ${rec.items.join(' ')}`.toLowerCase();
+        return !q || hay.includes(q);
+      });
+
+      const box = document.getElementById('recipesContainer');
+      if (!list.length) {
+        box.innerHTML = '<div class="card"><small class="muted">Подходящих рецептов не найдено.</small></div>';
+        return;
+      }
+
+      box.innerHTML = list.map((rec) => {
+        const liked = favorites.includes(rec.id);
+        const cover = rec.image || createRecipeCover('🥤', rec.tag || 'mine', 99);
+        const itemsHtml = rec.items.map((line) => `<li>${escHtml(line)}</li>`).join('');
+        const stepsHtml = (rec.steps || []).map((st) => `<li>${escHtml(st)}</li>`).join('');
+        return `
+          <article class="card recipe-card">
+            <div class="cover-wrap">
+              <img class="cover-img" src="${cover}" alt="${escHtml(rec.title)}">
+              <span class="kcal-badge">${rec.kcal} ккал</span>
+            </div>
+            <div class="rc-body">
+              <div class="rc-macros">Б: ${rec.protein} г · Ж: ${rec.fat} г · У: ${rec.carb} г</div>
+              <div class="rc-title">${escHtml(rec.title)}</div>
+              <details>
+                <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--link);">
+                  Состав и пошаговое приготовление
+                </summary>
+                <ol class="rc-steps">${itemsHtml}</ol>
+                <ol class="rc-steps" style="margin-top:8px;">${stepsHtml}</ol>
+              </details>
+              <div class="rc-foot">
+                <button type="button" class="fav-btn" data-fav="${rec.id}" aria-label="В избранное">
+                  ${liked ? '❤️' : '🤍'}
+                </button>
+                <button type="button" class="tbtn" style="flex:1;" data-shop="${rec.id}">
+                  + В список покупок
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      box.querySelectorAll('[data-fav]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.fav;
+          favorites = favorites.includes(id)
+            ? favorites.filter((x) => x !== id)
+            : [...favorites, id];
+          writeJson('smoothielab_v3_favorites', favorites);
+          renderRecipes();
+        });
+      });
+
+      box.querySelectorAll('[data-shop]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rec = list.find((x) => x.id === btn.dataset.shop);
+          if (!rec) return;
+          const shop = readJson('smoothielab_v3_shop', []);
+          const existing = new Set(shop.map((s) => s.text.toLowerCase()));
+          rec.items.forEach((line) => {
+            if (!existing.has(line.toLowerCase())) {
+              shop.unshift({ text: line, done: false });
+              existing.add(line.toLowerCase());
+            }
+          });
+          writeJson('smoothielab_v3_shop', shop);
+          syncBadges();
+          btn.textContent = 'Добавлено ✓';
+        });
+      });
+    }
+
+    document.querySelectorAll('#tagBar .tag').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTag = btn.dataset.t;
+        document.querySelectorAll('#tagBar .tag').forEach((x) => x.classList.toggle('active', x === btn));
+        renderRecipes();
+      });
+    });
+
+    document.getElementById('favOnlyBtn').addEventListener('click', () => {
+      onlyFav = !onlyFav;
+      renderRecipes();
+    });
+    document.getElementById('lowKcal').addEventListener('change', renderRecipes);
+    document.getElementById('recQ').addEventListener('input', renderRecipes);
+    document.getElementById('ddBtn').addEventListener('click', () => {
+      document.getElementById('dd').classList.toggle('open');
+    });
+    document.getElementById('ddIn').addEventListener('input', (e) => {
+      const v = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.dd-g').forEach((g) => {
+        g.style.display = !v || g.textContent.toLowerCase().includes(v) ? 'block' : 'none';
+      });
+    });
+
+    const LLM_KEY = 'smoothie_real_llm_history_v1';
+    let mem = readJson(LLM_KEY, []);
+    const feed = document.getElementById('feed');
+
+    function paintChat() {
+      const items = mem.length
+        ? mem
+        : [{ role: 'assistant', content: 'Напиши любимые фрукты или лимит ккал — подберу рецепт из каталога.' }];
+      feed.innerHTML = items.map((m) => `<div class="msg ${m.role === 'user' ? 'u' : 'b'}"></div>`).join('');
+      [...feed.children].forEach((el, i) => {
+        el.textContent = items[i].content;
+      });
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    const openModal = () => {
+      document.getElementById('chatModal').classList.add('open');
+      paintChat();
+      document.getElementById('chatIn').focus();
+    };
+
+    document.getElementById('openChat').addEventListener('click', openModal);
+    document.getElementById('topChat').addEventListener('click', openModal);
+    document.getElementById('closeChat').addEventListener('click', () => {
+      document.getElementById('chatModal').classList.remove('open');
+    });
+    document.getElementById('clearChat').addEventListener('click', () => {
+      mem = [];
+      writeJson(LLM_KEY, mem);
+      paintChat();
+    });
+
+    document.getElementById('chatForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('chatIn');
+      const sendBtn = document.getElementById('chatSend');
+      const txt = inp.value.trim();
+      if (!txt || sendBtn.disabled) return;
+      inp.value = '';
+      sendBtn.disabled = true;
+      mem.push({ role: 'user', content: txt });
+      paintChat();
+      try {
+        const res = await fetch('https://pollinations.ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'openai',
+            messages: [
+              { role: 'system', content: 'Ты ассистент SmoothieLab PRO. Отвечай по-русски кратко и по делу.' },
+              ...mem.slice(-10)
+            ]
+          })
+        });
+        const data = await res.json();
+        const rep = (data.choices?.[0]?.message?.content || 'Нет ответа').trim();
+        mem.push({ role: 'assistant', content: rep });
+        writeJson(LLM_KEY, mem.slice(-14));
+        document.getElementById('chatPrev').textContent = 'SmoothieAI ' + rep.replace(/\n/g, ' ').slice(0, 64);
+      } catch {
+        mem.push({ role: 'assistant', content: 'Ошибка сети при обращении к модели.' });
+      } finally {
+        sendBtn.disabled = false;
+      }
+      paintChat();
+    });
+
+    renderRecipes();
+  </script>
+</body>
+</html>
