@@ -6768,3 +6768,445 @@ const $l = (id) => document.getElementById(id);
 })();
 </script>
 <!-- ==================== END PYTHON OPTIMIZER MODULE ==================== -->
+<!-- ==================== WEEKLY PLANNER MODULE ==================== -->
+<script>
+(() => {
+  const nav = document.getElementById('mainNavTabs');
+  const app = document.querySelector('.app');
+  if (!nav || !app || document.getElementById('tab-weekplan')) return;
+
+  const PLAN_KEY = 'smoothielab_v3_weekplan';
+  const DAYS = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+
+  let plan = {};
+  try {
+    plan = JSON.parse(localStorage.getItem(PLAN_KEY)) || {};
+  } catch (e) {
+    plan = {};
+  }
+
+  const savePlan = () => {
+    try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch (e) {}
+  };
+
+  const navBtn = document.createElement('button');
+  navBtn.type = 'button';
+  navBtn.className = 'tab-btn';
+  navBtn.dataset.tab = 'weekplan';
+  navBtn.textContent = 'План на неделю 📅';
+  nav.appendChild(navBtn);
+
+  navBtn.addEventListener('click', () => {
+    document.querySelectorAll('#mainNavTabs .tab-btn').forEach((b) => {
+      b.classList.toggle('active', b === navBtn);
+    });
+    document.querySelectorAll('.section').forEach((sec) => {
+      sec.classList.toggle('active', sec.id === 'tab-weekplan');
+    });
+    renderWeek();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const section = document.createElement('section');
+  section.id = 'tab-weekplan';
+  section.className = 'section';
+  section.innerHTML = `
+    <div class="card">
+      <h2>📅 План смузи на неделю</h2>
+      <p class="muted" style="margin-bottom:10px;">
+        Назначьте рецепт на каждый день, посмотрите суммарное КБЖУ за неделю и перенесите продукты в список покупок.
+      </p>
+      <div class="kbju-panel" style="margin-top:0;">
+        <div class="kbju-head">
+          <span>Итого за выбранные дни:</span>
+          <span id="wpTotalKcal">0 ккал</span>
+        </div>
+        <div class="kbju-macros" id="wpTotalMacros"></div>
+      </div>
+      <div class="list-stack" id="wpDaysList"></div>
+      <div class="chips-row" style="margin-bottom:0;">
+        <button type="button" class="btn btn-accent btn-sm" id="wpAutoBtn">Заполнить случайно</button>
+        <button type="button" class="btn btn-green btn-sm" id="wpShopBtn">🛒 Всю неделю в покупки</button>
+        <button type="button" class="btn btn-soft btn-sm" id="wpClearBtn">Очистить</button>
+      </div>
+    </div>
+  `;
+  app.appendChild(section);
+
+  const $w = (id) => document.getElementById(id);
+
+  function renderWeek() {
+    const recipes = typeof getAllRecipes === 'function' ? getAllRecipes() : [];
+    const byIdMap = new Map(recipes.map((r) => [r.id, r]));
+
+    let kcal = 0;
+    let prot = 0;
+    let fat = 0;
+    let carb = 0;
+    let filled = 0;
+
+    $w('wpDaysList').innerHTML = DAYS.map((day, idx) => {
+      const chosenId = plan[idx] || '';
+      const rec = byIdMap.get(chosenId);
+      if (rec) {
+        kcal += Number(rec.kcal) || 0;
+        prot += Number(rec.protein) || 0;
+        fat += Number(rec.fat) || 0;
+        carb += Number(rec.carb) || 0;
+        filled += 1;
+      }
+
+      const options = [
+        '<option value="">— Не выбрано —</option>',
+        ...recipes.map((r) => (
+          `<option value="${r.id}" ${r.id === chosenId ? 'selected' : ''}>${r.title} (${r.kcal} ккал)</option>`
+        ))
+      ].join('');
+
+      return `
+        <div class="item-row" style="flex-direction:column;align-items:stretch;gap:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;">${day}</strong>
+            <span class="small-note">${rec ? `Б: ${rec.protein} • Ж: ${rec.fat} • У: ${rec.carb}` : 'Выходной'}</span>
+          </div>
+          <select class="select" data-wp-day="${idx}">${options}</select>
+        </div>
+      `;
+    }).join('');
+
+    $w('wpTotalKcal').textContent = `${Math.round(kcal)} ккал (${filled} дн.)`;
+    $w('wpTotalMacros').innerHTML =
+      `<span>Белки: ${prot.toFixed(1)} г</span>` +
+      `<span>Жиры: ${fat.toFixed(1)} г</span>` +
+      `<span>Углеводы: ${carb.toFixed(1)} г</span>`;
+
+    $w('wpDaysList').querySelectorAll('[data-wp-day]').forEach((sel) => {
+      sel.addEventListener('change', () => {
+        const key = sel.dataset.wpDay;
+        if (sel.value) plan[key] = sel.value;
+        else delete plan[key];
+        savePlan();
+        renderWeek();
+      });
+    });
+  }
+
+  $w('wpAutoBtn').addEventListener('click', () => {
+    const recipes = typeof getAllRecipes === 'function' ? getAllRecipes() : [];
+    if (!recipes.length) return;
+    const shuffled = [...recipes].sort(() => Math.random() - 0.5);
+    DAYS.forEach((_, idx) => {
+      plan[idx] = shuffled[idx % shuffled.length].id;
+    });
+    savePlan();
+    renderWeek();
+  });
+
+  $w('wpShopBtn').addEventListener('click', () => {
+    if (typeof appState === 'undefined' || typeof writeStorage !== 'function') return;
+    const recipes = typeof getAllRecipes === 'function' ? getAllRecipes() : [];
+    const byIdMap = new Map(recipes.map((r) => [r.id, r]));
+    const have = new Set(appState.shop.map((s) => s.text.toLowerCase()));
+    let added = 0;
+
+    DAYS.forEach((_, idx) => {
+      const rec = byIdMap.get(plan[idx]);
+      if (!rec) return;
+      rec.items.forEach((line) => {
+        if (!have.has(line.toLowerCase())) {
+          appState.shop.unshift({ text: line, done: false });
+          have.add(line.toLowerCase());
+          added += 1;
+        }
+      });
+    });
+
+    writeStorage('smoothielab_v3_shop', appState.shop);
+    if (typeof renderShopList === 'function') renderShopList();
+    if (typeof showToast === 'function') {
+      showToast(added ? `Добавлено позиций за неделю: ${added}` : 'Все продукты уже в списке');
+    }
+  });
+
+  $w('wpClearBtn').addEventListener('click', () => {
+    plan = {};
+    savePlan();
+    renderWeek();
+  });
+
+  renderWeek();
+})();
+</script>
+<!-- ==================== END WEEKLY PLANNER MODULE ==================== -->
+<!-- ==================== PNG LABEL GENERATOR MODULE ==================== -->
+<script>
+(() => {
+  const nav = document.getElementById('mainNavTabs');
+  const app = document.querySelector('.app');
+  if (!nav || !app || document.getElementById('tab-labelgen')) return;
+
+  const navBtn = document.createElement('button');
+  navBtn.type = 'button';
+  navBtn.className = 'tab-btn';
+  navBtn.dataset.tab = 'labelgen';
+  navBtn.textContent = 'Этикетка PNG 🏷️';
+  nav.appendChild(navBtn);
+
+  navBtn.addEventListener('click', () => {
+    document.querySelectorAll('#mainNavTabs .tab-btn').forEach((b) => {
+      b.classList.toggle('active', b === navBtn);
+    });
+    document.querySelectorAll('.section').forEach((sec) => {
+      sec.classList.toggle('active', sec.id === 'tab-labelgen');
+    });
+    drawLabel();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const section = document.createElement('section');
+  section.id = 'tab-labelgen';
+  section.className = 'section';
+  section.innerHTML = `
+    <div class="card">
+      <h2>🏷️ Этикетка для бутылочки (PNG)</h2>
+      <p class="muted" style="margin-bottom:10px;">
+        Подтягивает состав из вашего стакана в «Конструкторе» и рисует готовую карточку для печати или соцсетей.
+      </p>
+      <div class="form-grid" style="margin-bottom:12px;">
+        <input id="lblTitle" class="input grid-full" value="Ягодный крафт №1" placeholder="Название напитка">
+        <select id="lblTheme" class="select grid-full">
+          <option value="berry">Ягодный градиент</option>
+          <option value="detox">Зелёный детокс</option>
+          <option value="night">Тёмный минимал</option>
+        </select>
+      </div>
+      <canvas id="lblCanvas" width="720" height="440" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--border);display:block;margin-bottom:12px;"></canvas>
+      <button type="button" class="btn btn-accent btn-full" id="lblDownloadBtn">Скачать PNG-этикетку</button>
+    </div>
+  `;
+  app.appendChild(section);
+
+  const $g = (id) => document.getElementById(id);
+
+  function getCupData() {
+    const items = (typeof appState !== 'undefined' && Array.isArray(appState.blender) && appState.blender.length)
+      ? appState.blender
+      : [
+          { name: 'Клубника (свежая)', grams: 120, kcal: 38, protein: 0.8, fat: 0.4, carb: 9.2 },
+          { name: 'Банан спелый (свежий)', grams: 100, kcal: 89, protein: 1.1, fat: 0.3, carb: 22.8 },
+          { name: 'Йогурт греческий (классический)', grams: 120, kcal: 79, protein: 9.6, fat: 2.4, carb: 4.3 }
+        ];
+
+    const totals = items.reduce((acc, i) => ({
+      kcal: acc.kcal + Number(i.kcal || 0),
+      protein: acc.protein + Number(i.protein || 0),
+      fat: acc.fat + Number(i.fat || 0),
+      carb: acc.carb + Number(i.carb || 0),
+      grams: acc.grams + Number(i.grams || 0)
+    }), { kcal: 0, protein: 0, fat: 0, carb: 0, grams: 0 });
+
+    return { items, totals };
+  }
+
+  function drawLabel() {
+    const canvas = $g('lblCanvas');
+    const ctx = canvas.getContext('2d');
+    const theme = $g('lblTheme').value;
+    const title = $g('lblTitle').value.trim() || 'SmoothieLab Mix';
+    const { items, totals } = getCupData();
+
+    const palettes = {
+      berry: ['#f43f5e', '#9f1239', '#ffe4e6'],
+      detox: ['#10b981', '#065f46', '#d1fae5'],
+      night: ['#1e293b', '#090d16', '#f43f5e']
+    };
+    const [c1, c2, badgeBg] = palettes[theme] || palettes.berry;
+
+    const grad = ctx.createLinearGradient(0, 0, 720, 440);
+    grad.addColorStop(0, c1);
+    grad.addColorStop(1, c2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 720, 440);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.beginPath();
+    ctx.roundRect(28, 28, 664, 384, 24);
+    ctx.fill();
+
+    ctx.fillStyle = badgeBg;
+    ctx.beginPath();
+    ctx.roundRect(56, 54, 174, 32, 16);
+    ctx.fill();
+    ctx.fillStyle = theme === 'night' ? '#ffffff' : '#171a21';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('SMOOTHIELAB PRO', 72, 75);
+
+    ctx.fillStyle = '#171a21';
+    ctx.font = 'bold 34px sans-serif';
+    ctx.fillText(title.slice(0, 28), 56, 134);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '18px sans-serif';
+    items.slice(0, 5).forEach((item, idx) => {
+      const line = `• ${item.name} — ${item.grams} г`.slice(0, 52);
+      ctx.fillText(line, 56, 178 + idx * 30);
+    });
+    if (items.length > 5) {
+      ctx.fillText(`• и ещё ${items.length - 5} поз.`, 56, 178 + 5 * 30);
+    }
+
+    ctx.fillStyle = '#f1f5f9';
+    ctx.beginPath();
+    ctx.roundRect(56, 336, 608, 52, 14);
+    ctx.fill();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 19px sans-serif';
+    ctx.fillText(
+      `${Math.round(totals.kcal)} ккал  |  ${totals.grams} г  |  Б ${totals.protein.toFixed(1)}  Ж ${totals.fat.toFixed(1)}  У ${totals.carb.toFixed(1)}`,
+      76,
+      369
+    );
+  }
+
+  $g('lblTitle').addEventListener('input', drawLabel);
+  $g('lblTheme').addEventListener('change', drawLabel);
+
+  $g('lblDownloadBtn').addEventListener('click', () => {
+    drawLabel();
+    const link = document.createElement('a');
+    link.download = 'smoothielab-label.png';
+    link.href = $g('lblCanvas').toDataURL('image/png');
+    link.click();
+    if (typeof showToast === 'function') showToast('PNG-этикетка сохранена');
+  });
+
+  drawLabel();
+})();
+</script>
+<!-- ==================== END PNG LABEL GENERATOR MODULE ==================== -->
+<!-- ==================== LAYER BLENDER TIMER MODULE ==================== -->
+<script>
+(() => {
+  const nav = document.getElementById('mainNavTabs');
+  const app = document.querySelector('.app');
+  if (!nav || !app || document.getElementById('tab-blendtimer')) return;
+
+  const STAGES = [
+    { name: 'Слой 1: Жидкая основа', note: 'Налейте воду, молоко, кефир или сок на дно чаши', sec: 10 },
+    { name: 'Слой 2: Зелень и мягкие добавки', note: 'Добавьте шпинат, мяту, йогурт или протеин и пробейте', sec: 15 },
+    { name: 'Слой 3: Фрукты и ягоды', note: 'Загрузите банан, ягоды и орехи или семена', sec: 20 },
+    { name: 'Слой 4: Заморозка и лёд', note: 'Доведите на высокой скорости до гладкой пенки', sec: 15 }
+  ];
+
+  const navBtn = document.createElement('button');
+  navBtn.type = 'button';
+  navBtn.className = 'tab-btn';
+  navBtn.dataset.tab = 'blendtimer';
+  navBtn.textContent = 'Таймер ⏱️';
+  nav.appendChild(navBtn);
+
+  navBtn.addEventListener('click', () => {
+    document.querySelectorAll('#mainNavTabs .tab-btn').forEach((b) => {
+      b.classList.toggle('active', b === navBtn);
+    });
+    document.querySelectorAll('.section').forEach((sec) => {
+      sec.classList.toggle('active', sec.id === 'tab-blendtimer');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const section = document.createElement('section');
+  section.id = 'tab-blendtimer';
+  section.className = 'section';
+  section.innerHTML = `
+    <div class="card">
+      <h2>⏱️ Пошаговый таймер блендера (60 сек)</h2>
+      <p class="muted" id="btStageTitle">${STAGES[0].name}</p>
+      <p class="small-note" id="btStageNote" style="margin-top:4px;">${STAGES[0].note}</p>
+      <div style="font-size:42px;font-weight:800;text-align:center;margin:14px 0;" id="btClock">00:10</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="btBar"></div>
+      </div>
+      <div class="chips-row" style="margin-bottom:0;">
+        <button type="button" class="btn btn-green btn-sm" id="btStartBtn">Старт</button>
+        <button type="button" class="btn btn-soft btn-sm" id="btPauseBtn">Пауза</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btResetBtn">Сначала</button>
+      </div>
+    </div>
+  `;
+  app.appendChild(section);
+
+  const $t = (id) => document.getElementById(id);
+  let stageIdx = 0;
+  let leftSec = STAGES[0].sec;
+  let tickId = null;
+
+  function beep(freq = 660) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.value = 0.08;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      setTimeout(() => {
+        osc.stop();
+        ctx.close();
+      }, 180);
+    } catch (e) {}
+  }
+
+  function renderTimer() {
+    const st = STAGES[stageIdx];
+    $t('btStageTitle').textContent = st.name;
+    $t('btStageNote').textContent = st.note;
+    $t('btClock').textContent = `00:${String(Math.max(0, leftSec)).padStart(2, '0')}`;
+    const pct = Math.round(((st.sec - leftSec) / st.sec) * 100);
+    $t('btBar').style.width = `${Math.max(0, Math.min(100, pct))}%`;
+  }
+
+  function stopTick() {
+    clearInterval(tickId);
+    tickId = null;
+  }
+
+  $t('btStartBtn').addEventListener('click', () => {
+    if (tickId) return;
+    beep(520);
+    tickId = setInterval(() => {
+      leftSec -= 1;
+      if (leftSec <= 0) {
+        if (stageIdx < STAGES.length - 1) {
+          stageIdx += 1;
+          leftSec = STAGES[stageIdx].sec;
+          beep(700);
+        } else {
+          stopTick();
+          leftSec = 0;
+          beep(880);
+          if (typeof showToast === 'function') showToast('Смузи готов!');
+        }
+      }
+      renderTimer();
+    }, 1000);
+  });
+
+  $t('btPauseBtn').addEventListener('click', stopTick);
+
+  $t('btResetBtn').addEventListener('click', () => {
+    stopTick();
+    stageIdx = 0;
+    leftSec = STAGES[0].sec;
+    renderTimer();
+  });
+
+  renderTimer();
+})();
+</script>
+<!-- ==================== END LAYER BLENDER TIMER MODULE ==================== -->
