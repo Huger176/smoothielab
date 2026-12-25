@@ -3,605 +3,302 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmoothieLab PRO — Умный поиск SmoothieSearch</title>
+  <title>SmoothieLab PRO — Коммерческое отделение и B2B</title>
+  <script>
+    try {
+      if (JSON.parse(localStorage.getItem('smoothielab_v3_theme')) === 'dark') {
+        document.documentElement.classList.add('dark-init');
+      }
+    } catch (e) {}
+  </script>
   <style>
     :root {
-      --bg: #f4f5f7;
+      --bg: #f5f7fb;
       --surface: #ffffff;
-      --soft: #f1f3f6;
-      --text: #1c1e21;
-      --muted: #6c727f;
-      --border: #e5e7eb;
-      --blue: #3b82f6;
-      --blue-hover: #2563eb;
-      --link: #2f6fde;
-      --dark: #1f1f1f;
+      --surface-soft: #f0f3f8;
+      --text: #171a21;
+      --muted: #616977;
+      --border: #e2e6ef;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e6;
       --green: #059669;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    html.dark-init body,
+    body.dark {
+      --bg: #0e1016;
+      --surface: #171a23;
+      --surface-soft: #212634;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2c3244;
+      --accent: #fb7185;
+      --accent-soft: rgba(251, 113, 133, 0.16);
+      --green: #10b981;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.48;
+      line-height: 1.5;
       padding-bottom: 48px;
     }
 
-    .wrap {
-      max-width: 560px;
-      margin: 0 auto;
-    }
+    .app { max-width: 600px; margin: 0 auto; padding: 12px; }
 
-    .hdr {
+    .topbar {
       position: sticky;
-      top: 0;
-      z-index: 40;
-      height: 54px;
-      padding: 0 14px;
+      top: 8px;
+      z-index: 30;
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 12px 16px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 900;
-      font-size: 18px;
-      text-decoration: none;
-      color: #111827;
-    }
-
-    .logo-dot {
-      color: var(--blue);
-      font-style: normal;
-    }
-
-    .h-acts {
-      display: flex;
-      align-items: center;
       gap: 8px;
     }
 
-    .ico {
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 50%;
-      background: transparent;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .ico:hover {
-      background: var(--soft);
-    }
-
-    .ico.rec {
-      background: #ffe4e6;
-      color: #e11d48;
-    }
-
-    .ava {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #111827;
-      color: #ffffff;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-    }
-
-    .dd {
-      display: none;
-      position: sticky;
-      top: 54px;
-      z-index: 39;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px 18px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
-    }
-
-    .dd.open {
-      display: block;
-    }
-
-    .dd-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 10px;
-    }
-
-    .dd-g h4 {
-      font-size: 14px;
+    .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 16px; }
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
       font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .dd-l {
-      font-size: 13px;
-      color: var(--link);
-      line-height: 1.55;
-    }
-
-    .dd-l a {
-      color: var(--link);
-      text-decoration: none;
-    }
-
-    .hero {
-      padding: 18px 14px 20px;
-      background:
-        radial-gradient(circle at 80% 22%, rgba(251, 191, 36, 0.28), transparent 46%),
-        linear-gradient(155deg, #27272a 0%, #3f3f46 54%, #18181b 100%);
-    }
-
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--link);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 9px 14px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
-    .pill span {
-      color: #6b7280;
-      font-size: 12px;
-      font-weight: 500;
-    }
+    .actions { display: flex; align-items: center; gap: 8px; }
 
-    .pill.active {
-      background: var(--dark);
-      color: #ffffff;
-    }
-
-    .pill.active span {
-      color: #d1d5db;
-    }
-
-    .body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
 
-    .c-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .b-ava {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #fee2e2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
-
-    .c-msg {
-      font-size: 14px;
-      margin-bottom: 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .btn-blue {
-      width: 100%;
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #be123c 100%);
+      color: #fff;
       border: none;
-      border-radius: 10px;
-      background: var(--blue);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 11px;
-      cursor: pointer;
-    }
-    .search-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
     }
 
-    .in {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 12px;
-      font-size: 14px;
-      outline: none;
-    }
+    .hero h1 { font-size: 24px; line-height: 1.24; margin-bottom: 8px; }
+    .hero p { font-size: 14px; opacity: 0.94; }
 
-    .in:focus {
-      border-color: var(--blue);
-    }
+    h2 { font-size: 19px; margin-bottom: 8px; }
+    h3 { font-size: 15px; margin-bottom: 4px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .note { color: var(--muted); font-size: 12px; }
 
-    .tbtn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--link);
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 10px;
-      padding: 9px 12px;
-      cursor: pointer;
-      text-decoration: none;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .tbtn.dark {
-      background: var(--dark);
-      color: #ffffff;
-      border-color: var(--dark);
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .tag {
-      border: none;
-      border-radius: 8px;
-      background: var(--soft);
-      color: var(--link);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      cursor: pointer;
-    }
-
-    .tag.active {
-      background: var(--dark);
-      color: #ffffff;
-    }
-
-    .instant-card {
-      border-left: 4px solid var(--blue);
-    }
-
-    .instant-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--link);
-      background: var(--soft);
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .instant-body {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .instant-thumb {
-      width: 76px;
-      height: 76px;
-      border-radius: 12px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-    }
-
-    .engines-grid {
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 8px;
-    }
-
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
       margin-top: 10px;
     }
+    .full { grid-column: 1 / -1; }
 
-    .row {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-    }
-
-    .row-src {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--green);
-      margin-bottom: 3px;
-    }
-
-    .row-link {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--link);
-      text-decoration: none;
-      margin-bottom: 3px;
-    }
-
-    .row-snip {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(15, 23, 42, 0.48);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 10px;
-    }
-
-    .modal.open {
-      display: flex;
-    }
-
-    .sheet {
+    .input, .select, .textarea {
       width: 100%;
-      max-width: 540px;
-      height: 78vh;
-      background: var(--surface);
-      border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
     }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
 
-    .m-head {
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .kpi {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .kpi strong { display: block; font-size: 15px; }
+    .kpi span { font-size: 11px; color: var(--muted); }
+
+    .offer {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
+      margin-top: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
+    .price { font-weight: 800; color: var(--accent); white-space: nowrap; font-size: 14px; }
 
-    .feed {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--bg);
-    }
-
-    .msg {
-      max-width: 90%;
-      padding: 9px 12px;
-      border-radius: 12px;
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-weight: 700;
       font-size: 14px;
-      line-height: 1.5;
-      word-wrap: break-word;
-    }
-
-    .msg.u {
-      align-self: flex-end;
-      background: var(--blue);
-      color: #ffffff;
-    }
-
-    .msg.b {
-      align-self: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
       width: 100%;
     }
-
-    .m-form {
-      padding: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 8px;
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 8px;
     }
 
-    .send {
-      border: none;
-      border-radius: 10px;
-      background: var(--dark);
-      color: #ffffff;
-      padding: 0 14px;
-      font-weight: 700;
-      cursor: pointer;
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
     }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="hdr">
-      <a class="logo" href="index.html"><i class="logo-dot">●</i>SMOOTHIELAB</a>
-      <div class="h-acts">
-        <button type="button" class="ico" id="ddBtn" aria-label="Поиск по разделам">🔍</button>
-        <button type="button" class="ico" id="topChat" aria-label="Открыть чат">💬</button>
-        <a class="ava" href="business.html" aria-label="Кабинет B2B">🥤</a>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">🥤 SmoothieLab <span class="badge">B2B</span></div>
+      <div class="actions">
+        <button type="button" class="pill" id="bizThemeBtn" aria-label="Сменить тему">🌙</button>
+        <a class="pill" href="./index.html">← На главную</a>
       </div>
     </header>
 
-    <div class="dd" id="dd">
-      <input class="in" id="ddIn" type="search" placeholder="Быстрый переход по разделам...">
-      <div style="font-size:12px;font-weight:800;margin-top:10px;">S</div>
-      <div class="dd-grid">
-        <div class="dd-g">
-          <h4>SmoothieLab</h4>
-          <div class="dd-l">
-            <a href="index.html">Главная</a> ·
-            <a href="recipes.html">Рецепты</a> ·
-            <a href="constructor.html">Конструктор</a> ·
-            <a href="shop.html">Покупки</a>
-          </div>
-        </div>
-        <div class="dd-g">
-          <h4>SmoothieLab PRO</h4>
-          <div class="dd-l">
-            <a href="python.html">Python-подбор</a> ·
-            <a href="planner.html">План недели</a> ·
-            <a href="search.html">Умный поиск</a> ·
-            <a href="studio.html">PNG и GPU</a>
-          </div>
-        </div>
-        <div class="dd-g">
-          <h4>Smoothie: Сервис</h4>
-          <div class="dd-l">
-            <a href="tools.html">Трекер воды</a> ·
-            <a href="tools.html#timer">Таймер 60 сек</a> ·
-            <a href="tools.html#games">Мини-игры (5)</a>
-          </div>
-        </div>
-        <div class="dd-g">
-          <h4>Smoothie: B2B</h4>
-          <div class="dd-l">
-            <a href="business.html">Офисы и фитнес</a> ·
-            <a href="business.html#calc">Калькулятор маржи</a>
-          </div>
-        </div>
-      </div>
-    </div>
+    <section class="card hero">
+      <h1>Коммерческое отделение SmoothieLab</h1>
+      <p>Поставки смузи-наборов, выездной витаминный бар для мероприятий, корпоративные подписки для офисов и фитнес-клубов.</p>
+    </section>
 
-    <section class="hero">
-      <div class="pills">
-        <a class="pill" href="index.html">Главная <span>10</span></a>
-        <a class="pill" href="recipes.html">Рецепты <span id="cntRec">50</span></a>
-        <a class="pill" href="constructor.html">Конструктор <span id="cntIng">1000</span></a>
-        <a class="pill" href="python.html">Python-подбор <span>py</span></a>
-        <a class="pill" href="planner.html">План недели <span>7</span></a>
-        <a class="pill active" href="search.html">Умный поиск <span>web</span></a>
-        <a class="pill" href="tools.html">Трекер и игры <span>5</span></a>
-        <a class="pill" href="studio.html">PNG и шейдер <span>GPU</span></a>
-        <a class="pill" href="shop.html">Покупки <span id="cntShop">0</span></a>
-        <a class="pill" href="business.html">Для бизнеса <span>B2B</span></a>
+    <section class="card">
+      <h2>Форматы сотрудничества</h2>
+      <div class="offer">
+        <div>
+          <h3>Офисная подписка</h3>
+          <p class="note">Свежие бутылочки 350 мл по графику 2–5 раз в неделю</p>
+        </div>
+        <span class="price">от 190 ₽ / шт</span>
+      </div>
+      <div class="offer">
+        <div>
+          <h3>Фитнес-бар и студии</h3>
+          <p class="note">Протеиновые и изотонические линейки с готовым КБЖУ</p>
+        </div>
+        <span class="price">от 210 ₽ / шт</span>
+      </div>
+      <div class="offer">
+        <div>
+          <h3>Выездной смузи-бар</h3>
+          <p class="note">Блендеры, бармен, расходники и 5 вкусов на ивент</p>
+        </div>
+        <span class="price">от 18 000 ₽</span>
       </div>
     </section>
 
-    <div class="body">
-      <section class="card">
-        <div class="c-head">
-          <div class="b-ava">🤖</div>
-          <strong>SmoothieAI</strong>
-        </div>
-        <div class="c-msg" id="chatPrev">SmoothieAI Разберу термин, состав продукта или формулу.</div>
-        <button type="button" class="btn-blue" id="openChat">Открыть чат</button>
-      </section>
-
-      <section class="card">
-        <form id="ssForm" class="search-bar">
-          <input id="ssInput" class="in" type="search" list="ssDatalist" placeholder="Спирулина, 250*4 или 250 г в стаканах" autocomplete="off" required>
-          <datalist id="ssDatalist"></datalist>
-          <button type="button" class="ico" id="ssVoiceBtn" title="Голосовой ввод">🎙️</button>
-          <button type="submit" class="tbtn dark">Найти</button>
-        </form>
-        <div class="tags">
-          <button type="button" class="tag" data-preset="Что такое смузи">Что такое смузи</button>
-          <button type="button" class="tag" data-preset="Польза спирулины">Польза спирулины</button>
-          <button type="button" class="tag" data-preset="250 г в стаканах">250 г в стаканах</button>
-          <button type="button" class="tag" data-preset="320 ккал в кдж">320 ккал в кДж</button>
-        </div>
-      </section>
-
-      <div id="ssInstantSlot"></div>
-
-      <section class="card" id="ssEnginesCard" style="display:none;">
-        <strong style="font-size:14px;">Открыть полный поиск в вебе</strong>
-        <div class="engines-grid" id="ssEnginesGrid"></div>
-      </section>
-
-      <section class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong id="ssHeading" style="font-size:15px;">Результаты поиска</strong>
-          <small id="ssMeta" style="color:var(--muted);">Ожидание запроса</small>
-        </div>
-        <div class="tags" id="ssFilters" style="display:none;">
-          <button type="button" class="tag active" data-f="all">Все</button>
-          <button type="button" class="tag" data-f="local">В SmoothieLab</button>
-          <button type="button" class="tag" data-f="wiki">Энциклопедия</button>
-          <button type="button" class="tag" data-f="dict">Словарь</button>
-          <button type="button" class="tag" data-f="food">OpenFoodFacts</button>
-          <button type="button" class="tag" data-f="science">Наука</button>
-        </div>
-        <div class="list" id="ssList">
-          <small style="color:var(--muted);">
-            Введите вопрос, математический пример, перевод мер или название продукта.
-          </small>
-        </div>
-      </section>
-
-      <section class="card" id="ssHistCard" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:14px;">История запросов</strong>
-          <button type="button" class="tag" id="ssHistClear">Очистить</button>
-        </div>
-        <div class="tags" id="ssHistChips"></div>
-      </section>
-    </div>
-  </main>
-
-  <div class="modal" id="chatModal">
-    <div class="sheet">
-      <div class="m-head">
-        <strong>🤖 SmoothieAI</strong>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="tbtn" style="padding:4px 9px;font-size:12px;" id="clearChat">Новый</button>
-          <button type="button" class="ico" id="closeChat" aria-label="Закрыть чат">✕</button>
-        </div>
+    <section class="card">
+      <h2>Калькулятор партии и маржи</h2>
+      <p class="muted">Посчитайте бюджет закупки или прибыль точки продаж и перенесите объём в общий список покупок основного сайта.</p>
+      <div class="grid-2">
+        <label class="note">Линейка напитков
+          <select id="bizLine" class="select">
+            <option value="115">Детокс и зелень (себест. 115 ₽)</option>
+            <option value="130" selected>Ягодная классика (себест. 130 ₽)</option>
+            <option value="165">Протеин PRO (себест. 165 ₽)</option>
+            <option value="150">Тропический микс (себест. 150 ₽)</option>
+          </select>
+        </label>
+        <label class="note">Порций в заказе (350 мл)
+          <input id="bizQty" class="input" type="number" min="10" max="5000" step="10" value="60">
+        </label>
+        <label class="note full">Цена продажи одной порции, ₽
+          <input id="bizSell" class="input" type="number" min="100" max="1500" step="10" value="290">
+        </label>
       </div>
-      <div class="feed" id="feed"></div>
-      <form class="m-form" id="chatForm">
-        <input class="in" id="chatIn" placeholder="Напишите сообщение..." required>
-        <button type="submit" class="send" id="chatSend">→</button>
+
+      <div class="kpi-grid">
+        <div class="kpi"><strong id="kpiCost">0 ₽</strong><span>Закупка / себест.</span></div>
+        <div class="kpi"><strong id="kpiRev">0 ₽</strong><span>Выручка</span></div>
+        <div class="kpi"><strong id="kpiProfit">0 ₽</strong><span>Прибыль</span></div>
+      </div>
+      <p class="note" id="kpiWeight" style="margin-bottom:10px;"></p>
+
+      <button type="button" class="btn btn-green" id="bizPushShopBtn">
+        Перенести партию в «Список покупок» на главной
+      </button>
+    </section>
+
+    <section class="card">
+      <h2>Оставить коммерческую заявку</h2>
+      <form id="bizLeadForm" class="grid-2">
+        <input class="input" name="company" placeholder="Компания или имя" required>
+        <input class="input" name="contact" placeholder="Телефон или @telegram" required>
+        <textarea class="textarea full" name="comment" rows="2" placeholder="Город, формат и желаемый объём"></textarea>
+        <button type="submit" class="btn btn-accent full">Сохранить заявку</button>
       </form>
-    </div>
+      <a class="btn btn-soft" href="https://t.me/smyzi176" target="_blank" rel="noopener noreferrer">
+        Написать напрямую в @smyzi176 ↗
+      </a>
+      <div id="bizLeadsBox" style="margin-top:12px;"></div>
+    </section>
   </div>
+
+  <div class="toast" id="bizToast" role="status" aria-live="polite"></div>
+
   <script>
+    const THEME_KEY = 'smoothielab_v3_theme';
+    const SHOP_KEY = 'smoothielab_v3_shop';
+    const LEADS_KEY = 'smoothielab_v3_b2b_leads';
+
     const readJson = (key, fallback) => {
       try {
         const raw = localStorage.getItem(key);
@@ -612,443 +309,108 @@
     };
 
     const writeJson = (key, value) => {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {}
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
     };
 
-    const escHtml = (str) => String(str).replace(/[&<>"']/g, (ch) => ({
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
       '&': '&amp;',
       '<': '&lt;',
       '>': '&gt;',
       '"': '&quot;',
       "'": '&#39;'
-    }[ch]));
+    }[c]));
 
-    const stripHtml = (html) => {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = html;
-      return tmp.textContent || tmp.innerText || '';
-    };
-
-    document.getElementById('cntRec').textContent = 50 + readJson('smoothielab_v3_my_recipes', []).length;
-    document.getElementById('cntIng').textContent = 1000 + readJson('smoothielab_v3_custom_ingredients', []).length;
-    document.getElementById('cntShop').textContent = readJson('smoothielab_v3_shop', []).length;
-
-    const ssState = {
-      history: readJson('smoothiesearch_ultra_history_v1', []),
-      results: [],
-      filter: 'all'
-    };
-
-    function parseIntent(raw) {
-      const original = raw.trim();
-      const lower = original.toLowerCase();
-      const mathClean = original.replace(/,/g, '.').replace(/\s+/g, '');
-      const isMath = /^[0-9+\-*/().%^]+$/.test(mathClean) && /[+\-*/%^]/.test(mathClean);
-      const convMatch = lower.match(/^(\d+(?:[.,]\d+)?)\s*(г|гр|грамм|мл|л|литр|литров|стакан|стакана|стаканов|ст\.?\s*л|ч\.?\s*л|ккал|кал|кдж)\s+(?:в|to|=)\s+(г|гр|грамм|мл|л|литр|литров|стакан|стакана|стаканов|ст\.?\s*л|ч\.?\s*л|ккал|кал|кдж)$/i);
-      const coreTopic = original
-        .replace(/^(что такое|кто такой|что значит|определение|чем полезен|чем полезна|чем полезны|польза|вред|свойства|калорийность|кбжу|состав|рецепт|рецепты|расскажи про|найди)\s+/i, '')
-        .replace(/[?!.]+$/g, '')
-        .trim() || original;
-      return { original, lower, coreTopic, isMath, mathClean, convMatch };
+    const toastEl = document.getElementById('bizToast');
+    let toastTimer = null;
+    function notify(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
     }
 
-    function runInstantTool(intent) {
-      if (intent.isMath) {
-        try {
-          const val = Function('"use strict"; return (' + intent.mathClean.replace(/\^/g, '**') + ')')();
-          if (Number.isFinite(val)) {
-            const res = Number(val.toFixed(6));
-            return {
-              tag: 'КАЛЬКУЛЯТОР',
-              title: `${intent.original} = ${res}`,
-              text: `Точный результат вычисления: ${res}.`
-            };
-          }
-        } catch (e) {}
-      }
+    const themeBtn = document.getElementById('bizThemeBtn');
+    if (readJson(THEME_KEY, 'light') === 'dark') {
+      document.body.classList.add('dark');
+      themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', () => {
+      const dark = document.body.classList.toggle('dark');
+      document.documentElement.classList.toggle('dark-init', dark);
+      themeBtn.textContent = dark ? '☀️' : '🌙';
+      writeJson(THEME_KEY, dark ? 'dark' : 'light');
+    });
 
-      if (intent.convMatch) {
-        const amount = parseFloat(intent.convMatch[1].replace(',', '.'));
-        const fUnit = intent.convMatch[2].toLowerCase();
-        const tUnit = intent.convMatch[3].toLowerCase();
-        const norm = (u) => {
-          if (/^(г|гр|грамм|мл)$/.test(u)) return 'base';
-          if (/^(л|литр|литров)$/.test(u)) return 'l';
-          if (/^стакан/.test(u)) return 'cup';
-          if (/^ст/.test(u)) return 'tbsp';
-          if (/^ч/.test(u)) return 'tsp';
-          if (/^(ккал|кал)$/.test(u)) return 'kcal';
-          if (/^кдж$/.test(u)) return 'kj';
-          return u;
-        };
-        const u1 = norm(fUnit);
-        const u2 = norm(tUnit);
-        const map = { base: 1, l: 1000, cup: 250, tbsp: 15, tsp: 5 };
-        if (map[u1] && map[u2]) {
-          const out = Number(((amount * map[u1]) / map[u2]).toFixed(2));
-          return {
-            tag: 'КОНВЕРТЕР МЕР',
-            title: `${amount} ${fUnit} = ${out} ${tUnit}`,
-            text: 'Шкала: 1 стакан = 250 мл/г, 1 ст. л. = 15 мл, 1 ч. л. = 5 мл.'
-          };
-        }
-        if ((u1 === 'kcal' && u2 === 'kj') || (u1 === 'kj' && u2 === 'kcal')) {
-          const out = u1 === 'kcal' ? Number((amount * 4.184).toFixed(1)) : Number((amount / 4.184).toFixed(1));
-          return {
-            tag: 'КОНВЕРТЕР ЭНЕРГИИ',
-            title: `${amount} ${fUnit} = ${out} ${tUnit}`,
-            text: 'Соотношение: 1 ккал = 4.184 кДж.'
-          };
-        }
-      }
-      return null;
+    const fmt = (n) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
+    const lineEl = document.getElementById('bizLine');
+    const qtyEl = document.getElementById('bizQty');
+    const sellEl = document.getElementById('bizSell');
+
+    function calcDeal() {
+      const unitCost = Number(lineEl.value) || 0;
+      const qty = Math.max(1, Number(qtyEl.value) || 1);
+      const sell = Math.max(0, Number(sellEl.value) || 0);
+      const totalCost = unitCost * qty;
+      const totalRev = sell * qty;
+      const profit = totalRev - totalCost;
+      const margin = totalRev > 0 ? Math.round((profit / totalRev) * 100) : 0;
+
+      document.getElementById('kpiCost').textContent = fmt(totalCost);
+      document.getElementById('kpiRev').textContent = fmt(totalRev);
+      document.getElementById('kpiProfit').textContent = `${fmt(profit)} (${margin}%)`;
+      document.getElementById('kpiWeight').textContent =
+        `Общий объём сырья: ${((qty * 350) / 1000).toFixed(1)} кг (${qty} порций по 350 мл).`;
     }
 
-    function searchLocal(intent) {
-      const q = intent.coreTopic.toLowerCase();
-      const out = [];
-      readJson('smoothielab_v3_my_recipes', []).forEach((r) => {
-        if ((r.title + ' ' + r.items.join(' ')).toLowerCase().includes(q)) {
-          out.push({
-            type: 'local',
-            source: 'Мой рецепт SmoothieLab',
-            title: `${r.title} (${r.kcal} ккал)`,
-            snippet: r.items.join(', '),
-            url: 'recipes.html'
-          });
-        }
-      });
-      readJson('smoothielab_v3_custom_ingredients', []).forEach((ing) => {
-        if (ing.name.toLowerCase().includes(q)) {
-          out.push({
-            type: 'local',
-            source: 'Мой ингредиент КБЖУ',
-            title: `${ing.name} (${ing.grams} г · ${ing.kcal} ккал)`,
-            snippet: `Б ${ing.protein} · Ж ${ing.fat} · У ${ing.carb}`,
-            url: 'constructor.html'
-          });
-        }
-      });
-      return out;
-    }
+    [lineEl, qtyEl, sellEl].forEach((el) => el.addEventListener('input', calcDeal));
+    calcDeal();
 
-    function renderInstant(card) {
-      const slot = document.getElementById('ssInstantSlot');
-      if (!card) {
-        slot.innerHTML = '';
+    document.getElementById('bizPushShopBtn').addEventListener('click', () => {
+      const label = lineEl.options[lineEl.selectedIndex].text.split(' (')[0];
+      const qty = Math.max(1, Number(qtyEl.value) || 1);
+      const kg = ((qty * 350) / 1000).toFixed(1);
+      const shop = readJson(SHOP_KEY, []);
+      shop.unshift({ text: `B2B-партия: ${label} — ${qty} шт (${kg} кг)`, done: false });
+      writeJson(SHOP_KEY, shop);
+      notify('Партия добавлена в общий список покупок');
+    });
+
+    function renderLeads() {
+      const leads = readJson(LEADS_KEY, []);
+      const box = document.getElementById('bizLeadsBox');
+      if (!leads.length) {
+        box.innerHTML = '';
         return;
       }
-      const thumb = card.thumb ? `<img class="instant-thumb" src="${escHtml(card.thumb)}" alt="">` : '';
-      const link = card.url
-        ? `<a class="tbtn" style="display:inline-block;margin-top:8px;" href="${escHtml(card.url)}" target="_blank" rel="noopener noreferrer">Открыть статью ↗</a>`
-        : '';
-      slot.innerHTML = `
-        <section class="card instant-card">
-          <span class="instant-badge">${escHtml(card.tag)}</span>
-          <div class="instant-body">
-            ${thumb}
-            <div style="min-width:0;flex:1;">
-              <strong style="display:block;font-size:15px;margin-bottom:4px;">${escHtml(card.title)}</strong>
-              <div class="row-snip">${escHtml(card.text)}</div>
-              ${link}
+      box.innerHTML = '<p class="note" style="margin-bottom:6px;">Сохранённые заявки:</p>' +
+        leads.slice(0, 5).map((item) => `
+          <div class="offer">
+            <div>
+              <h3>${esc(item.company)}</h3>
+              <p class="note">${esc(item.contact)}${item.comment ? ' • ' + esc(item.comment) : ''}</p>
             </div>
+            <span class="note">${esc(item.date)}</span>
           </div>
-        </section>
-      `;
+        `).join('');
     }
 
-    function renderFeed() {
-      const box = document.getElementById('ssList');
-      const items = ssState.filter === 'all'
-        ? ssState.results
-        : ssState.results.filter((x) => x.type === ssState.filter);
-      if (!items.length) {
-        box.innerHTML = '<small style="color:var(--muted);">В этой вкладке результатов нет.</small>';
-        return;
-      }
-      box.innerHTML = items.map((item, idx) => `
-        <article class="row">
-          <div class="row-src">${escHtml(item.source)}</div>
-          <a class="row-link" href="${escHtml(item.url || '#')}" ${item.url && item.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-            ${escHtml(item.title)}
-          </a>
-          <div class="row-snip">${escHtml(item.snippet)}</div>
-          ${item.food ? `<button type="button" class="tag" style="margin-top:6px;" data-imp="${idx}">+ В конструктор КБЖУ</button>` : ''}
-        </article>
-      `).join('');
-
-      box.querySelectorAll('[data-imp]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const f = items[Number(btn.dataset.imp)].food;
-          const custom = readJson('smoothielab_v3_custom_ingredients', []);
-          custom.unshift({
-            id: `custom_web_${Date.now()}`,
-            category: 'fruits',
-            baseName: f.name,
-            name: `${f.name} (из поиска)`,
-            grams: 100,
-            kcal: f.kcal,
-            protein: f.protein,
-            fat: f.fat,
-            carb: f.carb,
-            custom: true
-          });
-          writeJson('smoothielab_v3_custom_ingredients', custom);
-          document.getElementById('cntIng').textContent = 1000 + custom.length;
-          btn.disabled = true;
-          btn.textContent = 'Добавлено ✓';
-        });
-      });
-    }
-
-    function renderHistory() {
-      const card = document.getElementById('ssHistCard');
-      const box = document.getElementById('ssHistChips');
-      if (!ssState.history.length) {
-        card.style.display = 'none';
-        return;
-      }
-      card.style.display = 'block';
-      box.innerHTML = ssState.history.map((q) => (
-        `<button type="button" class="tag" data-h="${escHtml(q)}">${escHtml(q)}</button>`
-      )).join('');
-      box.querySelectorAll('[data-h]').forEach((b) => {
-        b.addEventListener('click', () => {
-          document.getElementById('ssInput').value = b.dataset.h;
-          executeSearch(b.dataset.h);
-        });
-      });
-    }
-
-    async function executeSearch(rawQuery) {
-      const clean = rawQuery.trim();
-      if (!clean) return;
-      ssState.history = [clean, ...ssState.history.filter((x) => x.toLowerCase() !== clean.toLowerCase())].slice(0, 10);
-      writeJson('smoothiesearch_ultra_history_v1', ssState.history);
-      renderHistory();
-
-      const enc = encodeURIComponent(clean);
-      document.getElementById('ssEnginesCard').style.display = 'block';
-      document.getElementById('ssEnginesGrid').innerHTML = [
-        ['Яндекс ↗', `https://ya.ru{enc}`],
-        ['Google ↗', `https://google.com{enc}`],
-        ['YouTube ↗', `https://youtube.com{enc}`],
-        ['Картинки ↗', `https://yandex.ru{enc}`]
-      ].map(([label, url]) => `<a class="tbtn" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('');
-
-      const intent = parseIntent(clean);
-      const tEnc = encodeURIComponent(intent.coreTopic);
-      document.getElementById('ssHeading').textContent = `Результаты: «${clean}»`;
-      document.getElementById('ssMeta').textContent = 'Опрос источников...';
-      const toolCard = runInstantTool(intent);
-      renderInstant(toolCard);
-
-      const [wikiData, dictData, foodData, sciData] = await Promise.all([
-        fetch(`https://wikipedia.org{tEnc}`).then((r) => r.json()).catch(() => ({})),
-      const [wikiData, dictData, foodData, sciData] = await Promise.all([
-        fetch(`https://wikipedia.org{tEnc}`).then((r) => r.json()).catch(() => ({})),
-        fetch(`https://wiktionary.org{tEnc}`).then((r) => r.json()).catch(() => ({})),
-        fetch(`https://openfoodfacts.org{tEnc}&search_simple=1&action=process&json=1&page_size=4`).then((r) => r.json()).catch(() => ({})),
-        fetch(`https://openalex.org{tEnc}&per-page=3`).then((r) => r.json()).catch(() => ({}))
-      ]);
-
-      const wikiHits = wikiData.query?.search || [];
-      if (!toolCard && wikiHits.length) {
-        const sum = await fetch(`https://wikipedia.org{encodeURIComponent(wikiHits[0].title)}`)
-          .then((r) => (r.ok ? r.json() : null))
-          .catch(() => null);
-        if (sum && sum.extract) {
-          renderInstant({
-            tag: 'ЭНЦИКЛОПЕДИЯ',
-            title: sum.title || wikiHits[0].title,
-            text: sum.extract,
-            thumb: sum.thumbnail?.source || null,
-            url: sum.content_urls?.desktop?.page || `https://wikipedia.org{encodeURIComponent(wikiHits[0].title.replace(/ /g, '_'))}`
-          });
-        }
-      }
-
-      const wikiRows = wikiHits.map((h) => ({
-        type: 'wiki',
-        source: 'Википедия (RU)',
-        title: h.title,
-        snippet: stripHtml(h.snippet) + '...',
-        url: `https://wikipedia.org{encodeURIComponent(h.title.replace(/ /g, '_'))}`
-      }));
-
-      const dictRows = (dictData.query?.search || []).map((h) => ({
-        type: 'dict',
-        source: 'Викисловарь',
-        title: h.title,
-        snippet: stripHtml(h.snippet) + '...',
-        url: `https://wiktionary.org{encodeURIComponent(h.title.replace(/ /g, '_'))}`
-      }));
-
-      const foodRows = (foodData.products || [])
-        .filter((p) => p.product_name && p.product_name.trim())
-        .map((p) => {
-          const n = p.nutriments || {};
-          const kcal = Math.round(Number(n['energy-kcal_100g']) || 0);
-          const protein = +(Number(n.proteins_100g) || 0).toFixed(1);
-          const fat = +(Number(n.fat_100g) || 0).toFixed(1);
-          const carb = +(Number(n.carbohydrates_100g) || 0).toFixed(1);
-          return {
-            type: 'food',
-            source: 'OpenFoodFacts',
-            title: p.product_name.trim(),
-            snippet: kcal > 0 ? `На 100 г: ${kcal} ккал · Б ${protein} · Ж ${fat} · У ${carb}` : 'КБЖУ не указано',
-            url: p.url || `https://openfoodfacts.org{p.code || ''}`,
-            food: kcal > 0 ? { name: p.product_name.trim().slice(0, 44), kcal, protein, fat, carb } : null
-          };
-        });
-
-      const sciRows = (sciData.results || []).map((w) => ({
-        type: 'science',
-        source: `OpenAlex (${w.publication_year || 'н/д'})`,
-        title: w.title || 'Научная публикация',
-        snippet: `Цитирований: ${w.cited_by_count || 0}`,
-        url: w.doi || w.id
-      }));
-
-      ssState.results = [...searchLocal(intent), ...wikiRows, ...dictRows, ...foodRows, ...sciRows];
-      ssState.filter = 'all';
-      document.getElementById('ssFilters').style.display = ssState.results.length ? 'flex' : 'none';
-      document.getElementById('ssMeta').textContent = `Найдено: ${ssState.results.length}`;
-      renderFeed();
-    }
-
-    let sugTimer = null;
-    document.getElementById('ssInput').addEventListener('input', (e) => {
-      clearTimeout(sugTimer);
-      const q = e.target.value.trim();
-      if (q.length < 2) return;
-      sugTimer = setTimeout(async () => {
-        const res = await fetch(`https://wikipedia.org{encodeURIComponent(q)}`)
-          .then((r) => r.json())
-          .catch(() => []);
-        const list = Array.isArray(res[1]) ? res[1] : [];
-        document.getElementById('ssDatalist').innerHTML = list.map((x) => `<option value="${escHtml(x)}">`).join('');
-      }, 240);
-    });
-
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const voiceBtn = document.getElementById('ssVoiceBtn');
-    if (SpeechRec) {
-      const rec = new SpeechRec();
-      rec.lang = 'ru-RU';
-      voiceBtn.addEventListener('click', () => {
-        voiceBtn.classList.add('rec');
-        try { rec.start(); } catch (e) { voiceBtn.classList.remove('rec'); }
-      });
-      rec.onresult = (ev) => {
-        const spoken = ev.results[0][0].transcript;
-        document.getElementById('ssInput').value = spoken;
-        executeSearch(spoken);
-      };
-      rec.onend = () => voiceBtn.classList.remove('rec');
-      rec.onerror = () => voiceBtn.classList.remove('rec');
-    } else {
-      voiceBtn.style.display = 'none';
-    }
-
-    document.getElementById('ssForm').addEventListener('submit', (e) => {
+    document.getElementById('bizLeadForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      executeSearch(document.getElementById('ssInput').value);
-    });
-    document.querySelectorAll('[data-preset]').forEach((b) => {
-      b.addEventListener('click', () => {
-        document.getElementById('ssInput').value = b.dataset.preset;
-        executeSearch(b.dataset.preset);
+      const fd = new FormData(e.target);
+      const leads = readJson(LEADS_KEY, []);
+      leads.unshift({
+        company: String(fd.get('company') || '').trim(),
+        contact: String(fd.get('contact') || '').trim(),
+        comment: String(fd.get('comment') || '').trim(),
+        date: new Date().toLocaleDateString('ru-RU')
       });
-    });
-    document.querySelectorAll('#ssFilters .tag').forEach((b) => {
-      b.addEventListener('click', () => {
-        ssState.filter = b.dataset.f;
-        document.querySelectorAll('#ssFilters .tag').forEach((x) => x.classList.toggle('active', x === b));
-        renderFeed();
-      });
-    });
-    document.getElementById('ssHistClear').addEventListener('click', () => {
-      ssState.history = [];
-      writeJson('smoothiesearch_ultra_history_v1', []);
-      renderHistory();
-    });
-    document.getElementById('ddBtn').addEventListener('click', () => {
-      document.getElementById('dd').classList.toggle('open');
-    });
-    document.getElementById('ddIn').addEventListener('input', (e) => {
-      const v = e.target.value.trim().toLowerCase();
-      document.querySelectorAll('.dd-g').forEach((g) => {
-        g.style.display = !v || g.textContent.toLowerCase().includes(v) ? 'block' : 'none';
-      });
+      writeJson(LEADS_KEY, leads);
+      e.target.reset();
+      renderLeads();
+      notify('Заявка сохранена в браузере');
     });
 
-    const LLM_KEY = 'smoothie_real_llm_history_v1';
-    let mem = readJson(LLM_KEY, []);
-    const feed = document.getElementById('feed');
-
-    function paintChat() {
-      const items = mem.length ? mem : [{ role: 'assistant', content: 'Спроси термин, продукт или расчёт КБЖУ.' }];
-      feed.innerHTML = items.map((m) => `<div class="msg ${m.role === 'user' ? 'u' : 'b'}"></div>`).join('');
-      [...feed.children].forEach((el, i) => {
-        el.textContent = items[i].content;
-      });
-      feed.scrollTop = feed.scrollHeight;
-    }
-
-    const openModal = () => {
-      document.getElementById('chatModal').classList.add('open');
-      paintChat();
-      document.getElementById('chatIn').focus();
-    };
-    document.getElementById('openChat').addEventListener('click', openModal);
-    document.getElementById('topChat').addEventListener('click', openModal);
-    document.getElementById('closeChat').addEventListener('click', () => {
-      document.getElementById('chatModal').classList.remove('open');
-    });
-    document.getElementById('clearChat').addEventListener('click', () => {
-      mem = [];
-      writeJson(LLM_KEY, mem);
-      paintChat();
-    });
-    document.getElementById('chatForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const inp = document.getElementById('chatIn');
-      const sendBtn = document.getElementById('chatSend');
-      const txt = inp.value.trim();
-      if (!txt || sendBtn.disabled) return;
-      inp.value = '';
-      sendBtn.disabled = true;
-      mem.push({ role: 'user', content: txt });
-      paintChat();
-      try {
-        const res = await fetch('https://pollinations.ai', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model: 'openai',
-            messages: [
-              { role: 'system', content: 'Ты ассистент SmoothieLab PRO. Отвечай по-русски кратко.' },
-              ...mem.slice(-10)
-            ]
-          })
-        });
-        const data = await res.json();
-        const rep = (data.choices?.[0]?.message?.content || 'Нет ответа').trim();
-        mem.push({ role: 'assistant', content: rep });
-        writeJson(LLM_KEY, mem.slice(-14));
-        document.getElementById('chatPrev').textContent = 'SmoothieAI ' + rep.replace(/\n/g, ' ').slice(0, 64);
-      } catch {
-        mem.push({ role: 'assistant', content: 'Ошибка сети.' });
-      } finally {
-        sendBtn.disabled = false;
-      }
-      paintChat();
-    });
-
-    renderHistory();
+    renderLeads();
   </script>
 </body>
 </html>
