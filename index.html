@@ -7533,10 +7533,10 @@ LIMIT 12;</textarea>
   const $s = (id) => document.getElementById(id);
   let sqlEngine = null;
 
-  function getSqlCdnBase() {
-    const parts = ['https:/', 'cdn.jsdelivr.net', 'npm', 'sql.js@1.10.3', 'dist', ''];
-    return parts.join('/');
-  }
+    const SQL_CDN_MIRRORS = [
+    ['https:/', 'cdn.jsdelivr.net', 'npm', 'sql.js@1.10.3', 'dist', ''].join('/'),
+    ['https:/', 'cdnjs' + '.cloudflare.com', 'ajax', 'libs', 'sql.js', '1.10.3', ''].join('/')
+  ];
 
   function loadSqlScript(url) {
     return new Promise((resolve, reject) => {
@@ -7544,21 +7544,35 @@ LIMIT 12;</textarea>
       const script = document.createElement('script');
       script.src = url;
       script.onload = resolve;
-      script.onerror = () => reject(new Error('Не удалось загрузить SQLite WASM с CDN'));
+      script.onerror = () => {
+        script.remove();
+        reject(new Error('CDN недоступен'));
+      };
       document.head.appendChild(script);
     });
   }
 
   async function buildFreshDatabase() {
-    const cdnBase = getSqlCdnBase();
     if (!sqlEngine) {
-      await loadSqlScript(cdnBase + 'sql-wasm.js');
-      sqlEngine = await window.initSqlJs({
-        locateFile: (file) => cdnBase + file
-      });
+      let loaded = false;
+      for (const base of SQL_CDN_MIRRORS) {
+        try {
+          await loadSqlScript(base + 'sql-wasm.js');
+          sqlEngine = await window.initSqlJs({
+            locateFile: (file) => base + file
+          });
+          loaded = true;
+          break;
+        } catch (e) {}
+      }
+      if (!loaded || !sqlEngine) {
+        throw new Error('Оба зеркала CDN недоступны.');
+      }
     }
 
     const db = new sqlEngine.Database();
+
+  
     db.run(`
       CREATE TABLE ingredients (
         id TEXT,
