@@ -7701,3 +7701,160 @@ LIMIT 12;</textarea>
 })();
 </script>
 <!-- ==================== END SQLITE WASM ANALYTICS MODULE ==================== -->
+<!-- ==================== RUSSIAN NL-TO-SQL TRANSLATOR MODULE ==================== -->
+<script>
+(() => {
+  const sqlSec = document.getElementById('tab-sqlengine');
+  const sqlInput = document.getElementById('sqlQueryInput');
+  const runBtn = document.getElementById('sqlRunBtn');
+  if (!sqlSec || !sqlInput || !runBtn || document.getElementById('nlSqlBox')) return;
+
+  const firstCard = sqlSec.querySelector('.card');
+  const nlBox = document.createElement('div');
+  nlBox.id = 'nlSqlBox';
+  nlBox.style.cssText = 'background:var(--surface-soft);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:12px;';
+  nlBox.innerHTML = `
+    <div style="font-size:13px;font-weight:800;margin-bottom:6px;color:var(--accent);">
+      🗣️ Спросить базу на обычном русском языке
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <input id="nlSqlInput" class="input" style="flex:1;min-width:200px;background:var(--surface);" placeholder="Например: покажи 5 самых белковых продуктов">
+      <button type="button" id="nlSqlGoBtn" class="btn btn-accent btn-sm">Перевести и найти ✨</button>
+    </div>
+    <p class="small-note" id="nlSqlHint" style="margin-top:6px;">
+      Понимает числа, категории, сортировки («самые калорийные», «минимум сахара») и сложные вопросы через ИИ.
+    </p>
+  `;
+
+  const chipsRow = firstCard.querySelector('.chips-row');
+  firstCard.insertBefore(nlBox, chipsRow || sqlInput);
+
+  const \$n = (id) => document.getElementById(id);
+
+  function localRussianToSql(raw) {
+    const q = raw.toLowerCase().trim();
+    if (!q) return null;
+
+    if (/сводк|статистик|по категор|сколько в каждой/.test(q)) {
+      return `SELECT category AS Категория, COUNT(*) AS Позиций, ROUND(AVG(kcal), 1) AS Средние_ккал, ROUND(AVG(protein), 1) AS Средний_белок FROM ingredients GROUP BY category;`;
+    }
+
+    const isRecipe = /рецепт|смузи|напиток|напитки|микс/.test(q);
+    const limitMatch = q.match(/(?:топ|покажи|выведи|найди|дай|первые|последние)?\s*(\d{1,2})\s+(?:сам|продукт|ингредиент|рецепт|смузи|ягод|фрукт|овощ|орех|основ)/);
+    const limit = limitMatch ? Math.min(50, Math.max(1, Number(limitMatch[1]))) : 12;
+
+    let catFilter = '';
+    if (/ягод|фрукт/.test(q)) catFilter = `category = 'fruits'`;
+    else if (/зелен|овощ/.test(q)) catFilter = `category = 'greens'`;
+    else if (/суперфуд|орех|семен/.test(q)) catFilter = `category = 'superfoods'`;
+    else if (/основ|молок|йогурт|кефир|сок/.test(q)) catFilter = `category = 'base'`;
+
+    const conditions = [];
+    if (catFilter && !isRecipe) conditions.push(catFilter);
+
+    const maxKcal = q.match(/(?:до|меньше|менее|ниже|<)\s*(\d+)\s*(?:ккал|калор)/);
+    const minKcal = q.match(/(?:от|больше|более|выше|>)\s*(\d+)\s*(?:ккал|калор)/);
+    const minProt = q.match(/(?:белк[а-я]*\s*(?:от|больше|более|>)|(?:от|больше|более|>)\s*(\d+)\s*(?:г|гр)?\s*белк)/);
+    const maxCarb = q.match(/(?:углевод[а-я]*\s*(?:до|меньше|<)|сахар[а-я]*\s*(?:до|меньше|<)|(?:до|меньше|<)\s*(\d+)\s*(?:г|гр)?\s*(?:углевод|сахар))/);
+
+    if (maxKcal) conditions.push(`kcal <= ${Number(maxKcal[1])}`);
+    if (minKcal) conditions.push(`kcal >= ${Number(minKcal[1])}`);
+
+    const protNum = q.match(/(?:от|больше|более|>)\s*(\d+)\s*(?:г|гр)?\s*белк/) || q.match(/белк[а-я]*\s*(?:от|больше|более|>)\s*(\d+)/);
+    if (protNum) conditions.push(`protein >= ${Number(protNum[1])}`);
+
+    const carbNum = q.match(/(?:до|меньше|менее|<)\s*(\d+)\s*(?:г|гр)?\s*(?:углевод|сахар)/) || q.match(/(?:углевод|сахар)[а-я]*\s*(?:до|меньше|менее|<)\s*(\d+)/);
+    if (carbNum) conditions.push(`carb <= ${Number(carbNum[1])}`);
+
+    let orderBy = '';
+    const isDesc = /сам[а-я]*\s+(?:высок|больш|калорийн|белков|жирн|сладк)|больше всего|максимум|топ/.test(q);
+    const isAsc = /сам[а-я]*\s+(?:низк|лёгк|легк|малокалорийн|нежирн)|меньше всего|минимум/.test(q);
+
+    if (/белк|протеин/.test(q)) orderBy = `ORDER BY protein ${isAsc ? 'ASC' : 'DESC'}`;
+    else if (/жир/.test(q)) orderBy = `ORDER BY fat ${isAsc ? 'ASC' : 'DESC'}`;
+    else if (/углевод|сахар/.test(q)) orderBy = `ORDER BY carb ${isDesc ? 'DESC' : 'ASC'}`;
+    else if (/калор|ккал|лёгк|легк/.test(q)) orderBy = `ORDER BY kcal ${isAsc ? 'ASC' : 'DESC'}`;
+
+    const hasExplicitRule = conditions.length > 0 || orderBy !== '';
+    if (!hasExplicitRule) {
+      const stopWords = /^(покажи|найди|выведи|дай|все|мне|пожалуйста|где|есть|со|с|из|и|в|на|продукт|продукты|ингредиент|ингредиенты|рецепт|рецепты|смузи)\$/i;
+      const keywords = q
+        .replace(/[?!.,"]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !stopWords.test(w));
+
+      if (keywords.length === 1) {
+        const safeWord = keywords[0].replace(/'/g, '');
+        if (isRecipe) {
+          return `SELECT title AS Рецепт, tag AS Тег, kcal AS Ккал, protein AS Белок_г FROM recipes WHERE LOWER(title) LIKE '%${safeWord}%' LIMIT ${limit};`;
+        }
+        return `SELECT name AS Продукт, grams AS Вес_г, kcal AS Ккал, protein AS Белок_г, carb AS Углеводы_г FROM ingredients WHERE LOWER(name) LIKE '%${safeWord}%' LIMIT ${limit};`;
+      }
+      return null;
+    }
+
+    const whereSql = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+    if (isRecipe) {
+      return `SELECT title AS Рецепт, tag AS Тег, kcal AS Ккал, protein AS Белок_г, fat AS Жиры_г, carb AS Углеводы_г FROM recipes ${whereSql} ${orderBy} LIMIT ${limit};`;
+    }
+    return `SELECT name AS Продукт, grams AS Вес_г, kcal AS Ккал, protein AS Белок_г, fat AS Жиры_г, carb AS Углеводы_г FROM ingredients ${whereSql} ${orderBy} LIMIT ${limit};`;
+  }
+
+  async function aiRussianToSql(russianText) {
+    const schemaPrompt = [
+      'Ты транслятор запросов на русском языке в валидный SQLite SQL. Верни ТОЛЬКО чистый SQL-запрос без markdown, без ```sql и без пояснений.',
+      'Доступны 2 таблицы:',
+      '1) ingredients (id TEXT, category TEXT, baseName TEXT, name TEXT, grams INTEGER, kcal REAL, protein REAL, fat REAL, carb REAL, custom INTEGER) — значения category: "base", "fruits", "greens", "superfoods".',
+      '2) recipes (id TEXT, title TEXT, tag TEXT, kcal REAL, protein REAL, fat REAL, carb REAL) — значения tag: "detox", "energy", "protein", "berry", "tropics", "mine".',
+      'Используй русские псевдонимы столбцов через AS (например: name AS Продукт, kcal AS Ккал).',
+      'Запрос пользователя: ' + russianText
+    ].join('\n');
+
+    const url = ['https:/', 'text.pollinations.ai', ''].join('/') + encodeURIComponent(schemaPrompt);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Сервер ИИ временно недоступен');
+    let sql = (await res.text()).trim();
+    sql = sql.replace(/^```[a-z]*\s*/i, '').replace(/```$/i, '').trim();
+    if (!/^select\b/i.test(sql)) {
+      throw new Error('Не удалось преобразовать фразу в SELECT-запрос');
+    }
+    return sql;
+  }
+
+  async function handleRussianTranslate() {
+    const text = $n('nlSqlInput').value.trim();
+    if (!text) return;
+
+    const goBtn = $n('nlSqlGoBtn');
+    const hint = $n('nlSqlHint');
+    goBtn.disabled = true;
+
+    try {
+      let generatedSql = localRussianToSql(text);
+      if (generatedSql) {
+        hint.textContent = '⚡ Переведено мгновенно локальным парсером.';
+      } else {
+        hint.textContent = '⏳ Перевожу сложный запрос в SQL через ИИ...';
+        generatedSql = await aiRussianToSql(text);
+        hint.textContent = '✨ Запрос переведён через ИИ и выполнен.';
+      }
+
+      sqlInput.value = generatedSql;
+      runBtn.click();
+    } catch (err) {
+      hint.textContent = `⚠️ ${err.message}. Попробуйте сформулировать проще (например: «топ 10 по белку»).`;
+    } finally {
+      goBtn.disabled = false;
+    }
+  }
+
+  $n('nlSqlGoBtn').addEventListener('click', handleRussianTranslate);
+  $n('nlSqlInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleRussianTranslate();
+    }
+  });
+})();
+</script>
+<!-- ==================== END RUSSIAN NL-TO-SQL TRANSLATOR MODULE ==================== -->
