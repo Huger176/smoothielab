@@ -7783,14 +7783,16 @@ LIMIT 12;</textarea>
         .split(/\s+/)
         .filter((w) => w.length >= 3 && !stopWords.test(w));
 
-      if (keywords.length === 1) {
-        const safeWord = keywords[0].replace(/'/g, '');
+            if (keywords.length >= 1) {
+        const stem = keywords[0].replace(/'/g, '').replace(/[аяуюоеыи]$/i, '');
+        const capStem = stem.charAt(0).toUpperCase() + stem.slice(1);
         if (isRecipe) {
-          return `SELECT title AS Рецепт, tag AS Тег, kcal AS Ккал, protein AS Белок_г FROM recipes WHERE LOWER(title) LIKE '%${safeWord}%' LIMIT ${limit};`;
+          return `SELECT title AS Рецепт, tag AS Тег, kcal AS Ккал, protein AS Белок_г FROM recipes WHERE title LIKE '%${stem}%' OR title LIKE '%${capStem}%' LIMIT ${limit};`;
         }
-        return `SELECT name AS Продукт, grams AS Вес_г, kcal AS Ккал, protein AS Белок_г, carb AS Углеводы_г FROM ingredients WHERE LOWER(name) LIKE '%${safeWord}%' LIMIT ${limit};`;
+        return `SELECT name AS Продукт, grams AS Вес_г, kcal AS Ккал, protein AS Белок_г, carb AS Углеводы_г FROM ingredients WHERE name LIKE '%${stem}%' OR name LIKE '%${capStem}%' LIMIT ${limit};`;
       }
       return null;
+
     }
 
     const whereSql = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
