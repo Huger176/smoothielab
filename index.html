@@ -7487,3 +7487,203 @@ const $l = (id) => document.getElementById(id);
 })();
 </script>
 <!-- ==================== END GLSL GPU SHADER MODULE ==================== -->
+<!-- ==================== SQLITE WASM ANALYTICS MODULE ==================== -->
+<script>
+(() => {
+  const nav = document.getElementById('mainNavTabs');
+  const app = document.querySelector('.app');
+  if (!nav || !app || document.getElementById('tab-sqlengine')) return;
+
+  const navBtn = document.createElement('button');
+  navBtn.type = 'button';
+  navBtn.className = 'tab-btn';
+  navBtn.dataset.tab = 'sqlengine';
+  navBtn.textContent = 'SQL-аналитика 🗄️';
+  nav.appendChild(navBtn);
+
+  const section = document.createElement('section');
+  section.id = 'tab-sqlengine';
+  section.className = 'section';
+  section.innerHTML = `
+    <div class="card">
+      <h2>🗄️ SQL-движок базы продуктов (SQLite WASM)</h2>
+      <p class="muted" style="margin-bottom:10px;">
+        Настоящая реляционная БД в памяти браузера. Доступны таблицы <code>ingredients</code> (1000+ позиций) и <code>recipes</code> (50+ рецептов).
+      </p>
+      <div class="chips-row" style="margin-top:0;">
+        <button type="button" class="chip" data-sql-preset="SELECT name AS Продукт, grams AS Вес_г, kcal AS Ккал, protein AS Белок_г FROM ingredients WHERE protein >= 15 ORDER BY protein DESC LIMIT 12;">💪 Топ по белку</button>
+        <button type="button" class="chip" data-sql-preset="SELECT category AS Категория, COUNT(*) AS Позиций, ROUND(AVG(kcal), 1) AS Средние_ккал, ROUND(AVG(protein), 1) AS Средний_белок FROM ingredients GROUP BY category;">📊 Сводка по категориям</button>
+        <button type="button" class="chip" data-sql-preset="SELECT title AS Рецепт, tag AS Тег, kcal AS Ккал, protein AS Белок_г FROM recipes WHERE kcal <= 180 ORDER BY kcal ASC;">🥗 Лёгкие смузи (≤180 ккал)</button>
+        <button type="button" class="chip" data-sql-preset="SELECT name AS Продукт, kcal AS Ккал, carb AS Углеводы_г FROM ingredients WHERE category = 'fruits' AND carb <= 10 ORDER BY kcal ASC LIMIT 10;">🍓 Ягоды с минимумом сахара</button>
+      </div>
+      <textarea id="sqlQueryInput" class="input" rows="4" style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;resize:vertical;" spellcheck="false">SELECT name AS Продукт, grams AS Вес_г, kcal AS Ккал, protein AS Белок_г
+FROM ingredients
+WHERE protein >= 15
+ORDER BY protein DESC
+LIMIT 12;</textarea>
+      <button type="button" id="sqlRunBtn" class="btn btn-green btn-full" style="margin-top:10px;">
+        Выполнить SQL-запрос ▶
+      </button>
+      <p class="small-note" id="sqlStatus" style="margin-top:8px;"></p>
+    </div>
+    <div id="sqlOutputCard" class="card" style="display:none;overflow-x:auto;"></div>
+  `;
+  app.appendChild(section);
+
+  const $s = (id) => document.getElementById(id);
+  let sqlEngine = null;
+
+  function getSqlCdnBase() {
+    const parts = ['https:/', 'cdn.jsdelivr.net', 'npm', 'sql.js@1.10.3', 'dist', ''];
+    return parts.join('/');
+  }
+
+  function loadSqlScript(url) {
+    return new Promise((resolve, reject) => {
+      if (window.initSqlJs) return resolve();
+      const script = document.createElement('script');
+      script.src = url;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error('Не удалось загрузить SQLite WASM с CDN'));
+      document.head.appendChild(script);
+    });
+  }
+
+  async function buildFreshDatabase() {
+    const cdnBase = getSqlCdnBase();
+    if (!sqlEngine) {
+      await loadSqlScript(cdnBase + 'sql-wasm.js');
+      sqlEngine = await window.initSqlJs({
+        locateFile: (file) => cdnBase + file
+      });
+    }
+
+    const db = new sqlEngine.Database();
+    db.run(`
+      CREATE TABLE ingredients (
+        id TEXT,
+        category TEXT,
+        baseName TEXT,
+        name TEXT,
+        grams INTEGER,
+        kcal REAL,
+        protein REAL,
+        fat REAL,
+        carb REAL,
+        custom INTEGER
+      );
+      CREATE TABLE recipes (
+        id TEXT,
+        title TEXT,
+        tag TEXT,
+        kcal REAL,
+        protein REAL,
+        fat REAL,
+        carb REAL
+      );
+    `);
+
+    const ingList = (typeof getAllIngredients === 'function')
+      ? getAllIngredients()
+      : (typeof CATALOG_1000 !== 'undefined' ? CATALOG_1000 : []);
+
+    const stmtIng = db.prepare('INSERT INTO ingredients VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    ingList.forEach((i) => {
+      stmtIng.run([
+        i.id, i.category, i.baseName, i.name,
+        Number(i.grams) || 0, Number(i.kcal) || 0,
+        Number(i.protein) || 0, Number(i.fat) || 0, Number(i.carb) || 0,
+        i.custom ? 1 : 0
+      ]);
+    });
+    stmtIng.free();
+
+    const recList = (typeof getAllRecipes === 'function')
+      ? getAllRecipes()
+      : (typeof RECIPES_50 !== 'undefined' ? RECIPES_50 : []);
+
+    const stmtRec = db.prepare('INSERT INTO recipes VALUES (?, ?, ?, ?, ?, ?, ?)');
+    recList.forEach((r) => {
+      stmtRec.run([
+        r.id, r.title, r.tag,
+        Number(r.kcal) || 0, Number(r.protein) || 0,
+        Number(r.fat) || 0, Number(r.carb) || 0
+      ]);
+    });
+    stmtRec.free();
+
+    return db;
+  }
+
+  function escapeSqlCell(val) {
+    return String(val === null || val === undefined ? 'NULL' : val).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  async function executeUserSql() {
+    const btn = $s('sqlRunBtn');
+    const status = $s('sqlStatus');
+    const outCard = $s('sqlOutputCard');
+    const query = $s('sqlQueryInput').value.trim();
+
+    if (!query) return;
+    btn.disabled = true;
+    status.textContent = '⏳ Выполнение SQL-запроса...';
+
+    let db = null;
+    try {
+      const t0 = performance.now();
+      db = await buildFreshDatabase();
+      const results = db.exec(query);
+      const elapsed = (performance.now() - t0).toFixed(1);
+
+      if (!results.length) {
+        status.textContent = `✅ Запрос выполнен за ${elapsed} мс (пустая выборка).`;
+        outCard.style.display = 'none';
+        return;
+      }
+
+      const { columns, values } = results[0];
+      status.textContent = `✅ Найдено строк: ${values.length} (за ${elapsed} мс).`;
+      outCard.style.display = 'block';
+      outCard.innerHTML = `
+        <table class="records-table" style="margin-top:0;">
+          <thead>
+            <tr>${columns.map((c) => `<th>${escapeSqlCell(c)}</th>`).join('')}</tr>
+          </thead>
+          <tbody>
+            ${values.map((row) => `<tr>${row.map((cell) => `<td>${escapeSqlCell(cell)}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      `;
+    } catch (err) {
+      status.textContent = `❌ Ошибка SQL: ${err.message}`;
+      outCard.style.display = 'none';
+    } finally {
+      if (db) db.close();
+      btn.disabled = false;
+    }
+  }
+
+  navBtn.addEventListener('click', () => {
+    document.querySelectorAll('#mainNavTabs .tab-btn').forEach((b) => {
+      b.classList.toggle('active', b === navBtn);
+    });
+    document.querySelectorAll('.section').forEach((sec) => {
+      sec.classList.toggle('active', sec.id === 'tab-sqlengine');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  section.querySelectorAll('[data-sql-preset]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      $s('sqlQueryInput').value = chip.dataset.sqlPreset;
+      executeUserSql();
+    });
+  });
+
+  $s('sqlRunBtn').addEventListener('click', executeUserSql);
+})();
+</script>
+<!-- ==================== END SQLITE WASM ANALYTICS MODULE ==================== -->
